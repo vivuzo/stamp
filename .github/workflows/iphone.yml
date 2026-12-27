@@ -15,6 +15,7 @@ env:
 
 jobs:
   iphone:
+    if: vars.IPHONE == 'bat'   # tạm dừng từ 27/12/2026, xem apk.yml
     strategy: { fail-fast: false, matrix: { may: [macos-26-intel] } }
     runs-on: ${{ matrix.may }}   # máy arm64 của GitHub hay hết chỗ
     timeout-minutes: 75

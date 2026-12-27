@@ -57,8 +57,9 @@ jobs:
         if: always()
         with: { name: "anh-thu-${{ matrix.luot }}", path: anh/ }
 
-  # iPhone: build, thử, đóng gói .ipa. Xem iphone.yml
+  # iPhone: tạm dừng từ 27/12/2026 cho tới khi bản Android ổn định. Mở lại: đặt biến IPHONE = bat ở Settings > Secrets and variables > Actions > Variables
   thu-ios:
+    if: vars.IPHONE == 'bat'
     uses: ./.github/workflows/iphone.yml
 
   # Đi hết đường phát hành bằng khóa tạm dùng một lần, không đăng gì
@@ -99,7 +100,7 @@ jobs:
 
   # Đính tệp iPhone vào bản vừa phát hành. Tách riêng để lỗi bên iPhone không chặn bản Android
   phat-hanh-ios:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    if: vars.IPHONE == 'bat' && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     needs: [phat-hanh, thu-ios]
     runs-on: ubuntu-latest
     timeout-minutes: 10

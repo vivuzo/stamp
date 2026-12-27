@@ -9,9 +9,9 @@
 Camera in giờ, ngày và địa điểm lên ảnh, kèm bộ quét giấy tờ và xử lý PDF.<br>
 Miễn phí, không quảng cáo, không cần tài khoản.
 
-[**Tải bản mới nhất**](../../releases/latest) · [Cài trên iPhone](https://dangngocson.com/ung-dung/ghi-dau/#cai-iphone) · [Cách dùng](#cách-dùng) · [English](#english)
+[**Tải bản mới nhất**](../../releases/latest) · [Cách dùng](#cách-dùng) · [English](#english)
 
-Android 7 trở lên · iPhone, iPad iOS 16.4 trở lên · 8 ngôn ngữ: Việt, Anh, Trung, Hàn, Nhật, Thái, Indonesia, Tây Ban Nha
+Android 7 trở lên · iPhone, iPad đang phát triển · 8 ngôn ngữ: Việt, Anh, Trung, Hàn, Nhật, Thái, Indonesia, Tây Ban Nha
 
 </div>
 
@@ -64,9 +64,7 @@ Android 7 trở lên · iPhone, iPad iOS 16.4 trở lên · 8 ngôn ngữ: Việ
 
 **iPhone, iPad**
 
-Ghi Dấu chưa có trên App Store nên phải cài bằng máy tính: tải tệp `.ipa`, mở bằng Sideloadly và ký bằng Apple ID của bạn. Với Apple ID miễn phí, ứng dụng chạy 7 ngày rồi phải cài lại. [Hướng dẫn 9 bước có hình](https://dangngocson.com/ung-dung/ghi-dau/#cai-iphone).
-
-Bản iPhone đang thử nghiệm: đã bấm thử trên máy ảo iPhone, chưa thử với camera của iPhone thật. Mã xác thực trên iPhone cho biết tệp có bị sửa không, nhưng chưa xác nhận được ứng dụng và thiết bị như trên Android.
+Đang phát triển, sẽ ra mắt sau khi bản Android chạy ổn định. Hiện chưa có bản để tải.
 
 Chỉ tải từ trang này. Bản Android có mã SHA-256 để đối chiếu.
 
@@ -103,7 +101,7 @@ Bấm dấu **?** ở góc trên trang chủ để xem hướng dẫn này trong
 
 ## English
 
-Ghi Dấu is a free, ad-free timestamp camera for Android 7 and later, with an experimental build for iOS 16.4 and later (sideloading only). It prints the time, date and place on your photos, builds PDF reports from several photos, scans documents and handles everyday PDF jobs on the device. No account needed. The app is available in English and seven other languages. [Download the latest release](../../releases/latest).
+Ghi Dấu is a free, ad-free timestamp camera for Android 7 and later. The iPhone and iPad version is still in development. It prints the time, date and place on your photos, builds PDF reports from several photos, scans documents and handles everyday PDF jobs on the device. No account needed. The app is available in English and seven other languages. [Download the latest release](../../releases/latest).
 
 ## Góp ý và liên hệ
 
@@ -115,7 +113,7 @@ Gặp lỗi hoặc muốn thêm tính năng: mở [Issues](../../issues) hoặc 
 <summary>Dành cho người phát triển</summary>
 
 - `web/` toàn bộ ứng dụng. `android-app/` phần đóng gói Android. `ios-app/` phần Swift và đóng gói iPhone, `tools/thu_ios.py` bài thử trên máy ảo iPhone. `tools/` bài thử và ký.
-- Đẩy mã lên `main`: GitHub tự build và bấm thử trên máy ảo Android và iPhone. Nhánh `iphone-thu` chỉ chạy phần iPhone.
+- Đẩy mã lên `main`: GitHub tự build và bấm thử trên máy ảo Android. Phần iPhone tạm dừng, mở lại bằng biến `IPHONE` = `bat`.
 - Tự sửa lỗi: quy trình trong [TU-SUA-LOI.md](TU-SUA-LOI.md), mã nhận báo lỗi trong `thu-log/`.
 - Phát hành: sửa `android-app/thay-doi.txt`, rồi bấm Actions > Ghi Dấu > Run workflow.
 - Giấy phép thư viện: `web/lib/GIAY-PHEP.txt`.
