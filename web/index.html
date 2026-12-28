@@ -47,7 +47,7 @@ video{object-fit:cover}#frz{object-fit:contain;background:#0f2424}#bay{position:
 .hint{position:absolute;left:10px;top:62px;max-width:72%;background:#fff;color:#0f2424;border-radius:10px;padding:6px 12px;font-size:14px}
 .on{color:var(--redink)}.top h1 svg:first-child{width:34px;height:34px}.top h1 svg:last-child{height:32px;width:auto}
 @media(max-width:360px){.top{gap:0;padding:6px 4px}.top button{min-width:40px;padding:0 8px}}
-.qk{position:absolute;left:10px;top:10px;display:flex;flex-wrap:wrap;gap:8px;max-width:calc(100% - 20px)}.qk span:empty{display:none}.qk button{background:#0f2424b8;color:#fff;border-radius:22px;padding:0 11px;height:44px;min-height:44px;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px}.qk #qS{background:var(--red)}.qk [hidden]{display:none}.qk svg.i{margin:0;flex:none}.qk svg.i{width:20px;height:20px}.qk [aria-pressed=true]{background:#fff;color:#0f2424}
+.qk{position:absolute;left:10px;top:10px;display:flex;flex-wrap:wrap;gap:8px;max-width:calc(74% - 10px)}.qk span:empty{display:none}.qk button{background:#0f2424b8;color:#fff;border-radius:22px;padding:0 11px;height:44px;min-height:44px;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px}.qk #qS{background:var(--red)}.qk [hidden]{display:none}.qk svg.i{margin:0;flex:none}.qk svg.i{width:20px;height:20px}.qk [aria-pressed=true]{background:#fff;color:#0f2424}
 #count{position:absolute;inset:0;margin:auto;width:fit-content;height:fit-content;color:#fff;font-size:120px;font-weight:700;line-height:1;text-shadow:0 2px 24px #000a}
 </style>
 <header class="top">
@@ -519,12 +519,12 @@ function ve(c,W,H,d,fit=1){const st=sx;
   }
   c.restore();
   if(logo){const m=17*Math.min(W,H)/100*st.ls/100,k=Math.min(m*1.6/logo.width,m/logo.height),lw=logo.width*k,lh=logo.height*k;c.globalAlpha=st.lo/100;const lx=right?pad:W-pad-lw,ly=top?H-pad-lh:right?pad:res;/* logo góc trên phải nằm dưới vivuzo.com */c.drawImage(logo,lx,ly,lw,lh);c.globalAlpha=1}
-  dauWeb(c,W,pad,wmH,d.chua||0);/* chua: chừa hàng nút nổi trên khung ngắm */
+  dauWeb(c,W,pad,wmH);/* khung ngắm vẽ đúng như ảnh lưu */
 }
 /* Biểu tượng Vivuzo và tên web: luôn ở góc trên phải, không tắt được. Dấu và logo riêng chừa chỗ cho nó */
 const WM_V=new Path2D("M22 32L42 70C47 80 55 79 59 68C64 54 68 45 74 39");
-function dauWeb(c,W,pad,h,chua){const ic=h*.76,g=h*.12,chu="vivuzo.com";c.save();c.font=`700 ${h*.52}px ${FF}`;c.textBaseline="middle";c.textAlign="left";
-  const w=g+ic+h*.2+c.measureText(chu).width+h*.3,x=W-pad-w,y=pad+chua;
+function dauWeb(c,W,pad,h){const ic=h*.76,g=h*.12,chu="vivuzo.com";c.save();c.font=`700 ${h*.52}px ${FF}`;c.textBaseline="middle";c.textAlign="left";
+  const w=g+ic+h*.2+c.measureText(chu).width+h*.3,x=W-pad-w,y=pad;
   c.fillStyle="#00000073";c.beginPath();c.roundRect(x,y,w,h,h*.26);c.fill();c.fillStyle="#fff";c.fillText(chu,x+g+ic+h*.2,y+h*.54);
   c.translate(x+g,y+g);c.scale(ic/100,ic/100);c.fillStyle="#FF6A45";c.beginPath();c.roundRect(0,0,100,100,26);c.fill();c.strokeStyle="#fff";c.lineWidth=13;c.lineCap=c.lineJoin="round";c.stroke(WM_V);c.fillStyle="#FFC53D";c.beginPath();c.arc(80,23,8,0,7);c.fill();c.restore()}
 
@@ -549,7 +549,7 @@ const V=$("video");
 const ro=new ResizeObserver(layout);
 function layout(){const a=$("view"),ap=$("app"),cs=getComputedStyle(ap),aw=a.clientWidth,ah=ap.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-document.querySelector(".top").offsetHeight-$("tabs").offsetHeight-108;if(!aw||ah<60)return;const land=innerWidth>innerHeight&&innerHeight<560,q0=st.ratio.split(":"),r0=q0[0]/q0[1],R=land?1/r0:r0;let w=aw,h=w/R;if(h>ah){h=ah;w=h*R}
   const b=$("box");b.style.width=w+"px";b.style.height=h+"px";$("ov").style.width=w+"px";$("ov").style.height=h+"px";a.style.height=h+"px";$("ov").classList.toggle("thap",h<212);const p=Math.min(devicePixelRatio||1,2.5);for(const i of["scene","over"]){$(i).width=w*p;$(i).height=h*p}scene();draw()}
-function draw(){if(nha)return hero();const o=$("over"),c=o.getContext("2d");c.clearRect(0,0,o.width,o.height);const g=stream?tiltNow():0,sw=g%180,OW=sw?o.height:o.width,OH=sw?o.width:o.height;c.save();c.translate(o.width/2,o.height/2);c.rotate(-g*Math.PI/180);c.translate(-OW/2,-OH/2);stamp(c,OW,OH,{...luc(),giay:vid,chua:o.clientWidth?62*o.width/o.clientWidth:0});c.restore();if(st.oGrid){const W=o.width,H=o.height;c.strokeStyle="#ffffffa0";c.lineWidth=devicePixelRatio||1;c.beginPath();for(const f of[1/3,2/3]){c.moveTo(W*f,0);c.lineTo(W*f,H);c.moveTo(0,H*f);c.lineTo(W,H*f)}c.stroke()}if($("dSty").open)styDraw()}
+function draw(){if(nha)return hero();const o=$("over"),c=o.getContext("2d");c.clearRect(0,0,o.width,o.height);const g=stream?tiltNow():0,sw=g%180,OW=sw?o.height:o.width,OH=sw?o.width:o.height;c.save();c.translate(o.width/2,o.height/2);c.rotate(-g*Math.PI/180);c.translate(-OW/2,-OH/2);stamp(c,OW,OH,{...luc(),giay:vid});c.restore();if(st.oGrid){const W=o.width,H=o.height;c.strokeStyle="#ffffffa0";c.lineWidth=devicePixelRatio||1;c.beginPath();for(const f of[1/3,2/3]){c.moveTo(W*f,0);c.lineTo(W*f,H);c.moveTo(0,H*f);c.lineTo(W,H*f)}c.stroke()}if($("dSty").open)styDraw()}
 /* Safari không có ctx.filter. Pha màu bằng các phép trộn có sẵn (nhanh, chính xác như bộ lọc CSS); riêng đậm màu phải tính từng điểm ảnh.
    Gọi ngay sau khi vẽ ảnh kín khung W × H */
 const coLoc="filter"in CanvasRenderingContext2D.prototype;
