@@ -245,7 +245,7 @@ Chọn công cụ ở nhóm **Xử lý PDF**, rồi chọn tệp trong máy.
 | | Âm thanh chụp | Tắt |
 | **Video** | Chất lượng video | 720p |
 | | Ghi âm thanh khi quay | Bật |
-| **Lưu ảnh** | Lưu thêm ảnh gốc, tức mỗi lần chụp có thêm một ảnh không dấu | Tắt |
+| **Lưu ảnh** | Lưu thêm ảnh gốc, tức mỗi lần chụp có thêm một ảnh không dấu (vẫn có vivuzo.com) | Tắt |
 | | Chữ đầu tên tệp, thêm tên công việc hoặc địa điểm vào tên tệp | `VivuzoStamp` |
 | **Về Vivuzo Stamp** | Tự gửi báo lỗi. Không gửi ảnh, vị trí, tài liệu hay chữ bạn nhập | Tắt |
 

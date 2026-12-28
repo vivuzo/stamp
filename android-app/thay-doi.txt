@@ -4,4 +4,4 @@
 - Ảnh, video, PDF mới lưu vào thư mục VivuzoStamp. Tệp cũ vẫn ở thư mục GhiDau.
 - Giao diện đổi sang màu xanh theo biểu tượng mới.
 - Ảnh chụp luôn được lưu vào thư viện của máy.
-- Ảnh, video có thêm biểu tượng và tên vivuzo.com ở góc.
+- Ảnh, video, kể cả ảnh gốc không dấu, có biểu tượng và tên vivuzo.com ở góc.
