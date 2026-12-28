@@ -522,6 +522,8 @@ function ve(c,W,H,d,fit=1){const st=sx;
   dauWeb(c,W,pad,wmH);/* khung ngắm vẽ đúng như ảnh lưu */
 }
 /* Biểu tượng Vivuzo và tên web: luôn ở góc trên phải, không tắt được. Dấu và logo riêng chừa chỗ cho nó */
+/* Ảnh gốc: không dấu nhưng vẫn có vivuzo.com. Vẽ lên bản chép, vì raw còn dùng để đóng dấu lại khi sửa ghi chú */
+function banGoc(raw){const e=document.createElement("canvas"),W=raw.width,H=raw.height,m=Math.min(W,H);e.width=W;e.height=H;const c=e.getContext("2d");c.drawImage(raw,0,0);dauWeb(c,W,m*.04,m*.052);return e}
 const WM_V=new Path2D("M22 32L42 70C47 80 55 79 59 68C64 54 68 45 74 39");
 function dauWeb(c,W,pad,h){const ic=h*.76,g=h*.12,chu="vivuzo.com";c.save();c.font=`700 ${h*.52}px ${FF}`;c.textBaseline="middle";c.textAlign="left";
   const w=g+ic+h*.2+c.measureText(chu).width+h*.3,x=W-pad-w,y=pad;
@@ -651,7 +653,7 @@ async function render(src,sx,sy,sw,sh,mir,d,first=true,rot=0){await fontReady();
 let seq=0;
 async function commit(res,d,open=true){const id=Math.max(+now()*100+(seq++%100),(mem[0]?.id||0)+2),p={id,z:d.z,nk:!!d.imported,ky:d.ky?d.ma:"",cho:NAT?1:0,name:nameOf(d.t||now(),d.z||(d.t?"":mui()),d.dc)+(d.t&&!d.imported?"":"_"+String(id).slice(-5))+".jpg",blob:res.blob,th:res.th,nt:!d.t,note:d.note,ts:d.t?+d.t:0};
   if(st.place&&!st.places.includes(st.place)){st.places=[st.place,...st.places].slice(0,20);keep();places()}
-  if(st.oOrig){const b=await new Promise(r=>res.raw.toBlob(r,"image/jpeg",QL[st.ql][1])).then(b=>b&&ganExif(b,d)).then(b=>b&&kyAnh(b,d,true));if(b)await put({id:id-1,z:p.z,nk:p.nk,cho:p.cho,ky:p.ky,name:p.name.replace(/\.jpg$/,"_goc.jpg"),blob:b,nt:p.nt,note:p.note,ts:p.ts})}
+  if(st.oOrig){const b=await new Promise(r=>banGoc(res.raw).toBlob(r,"image/jpeg",QL[st.ql][1])).then(b=>b&&ganExif(b,d)).then(b=>b&&kyAnh(b,d,true));if(b)await put({id:id-1,z:p.z,nk:p.nk,cho:p.cho,ky:p.ky,name:p.name.replace(/\.jpg$/,"_goc.jpg"),blob:b,nt:p.nt,note:p.note,ts:p.ts})}
   await put(p);last1={id:p.id,b:{raw:res.raw,d}};const both=()=>{autoSave(p);const g=mem.find(x=>x.id===p.id-1);g&&autoSave(g)};
   if(open!=="shot"){if(open)show(p,last1.b);both();return}
   both();fly(p)}
