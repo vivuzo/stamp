@@ -35,6 +35,7 @@ function xoaCu() {
     var ss = SpreadsheetApp.getActive(), han = Date.now() - LUU_NGAY * 86400000;
     xoaDong(ss.getSheetByName('Log'), 0, 1, han);
     xoaDong(ss.getSheetByName(TAB.ghidau), 5, 1, han);
+    SpreadsheetApp.flush();   // xóa xong hẳn rồi mới nhả khóa cho doPost
   } finally {
     lock.releaseLock();
   }

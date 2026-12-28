@@ -15,7 +15,7 @@ let khoa = 0, lich = [{ getHandlerFunction: () => "xoaCu" }, { getHandlerFunctio
 const moi = { timeBased: () => moi, everyDays: () => moi, atHour: () => moi, create: () => lich.push({ getHandlerFunction: () => "xoaCu" }) };
 const g = vm.createContext({
   LockService: { getScriptLock: () => ({ waitLock: () => khoa++, releaseLock: () => khoa-- }) },
-  SpreadsheetApp: { getActive: () => ({ getSheetByName: t => ({ Log: log, GhiDau: gd, TongHop: th })[t] }) },
+  SpreadsheetApp: { flush: () => dung.equal(khoa, 1), getActive: () => ({ getSheetByName: t => ({ Log: log, GhiDau: gd, TongHop: th })[t] }) },
   ScriptApp: { getProjectTriggers: () => [...lich], deleteTrigger: t => { lich = lich.filter(x => x !== t); }, newTrigger: t => { dung.equal(t, "xoaCu"); return moi; } },
 });
 vm.runInContext(fs.readFileSync(path.join(__dirname, "../thu-log/Code.gs"), "utf8"), g);
