@@ -76,9 +76,9 @@ Vivuzo Stamp is a free, ad-free timestamp camera for Android 7 and later. It pri
 
 ## Góp ý và liên hệ
 
-Gặp lỗi hoặc muốn thêm tính năng: mở [Issues](../../issues) hoặc viết cho sondn3105@gmail.com.
+Gặp lỗi hoặc muốn thêm tính năng: mở [Issues](../../issues) hoặc viết cho support@vivuzo.com.
 
-**Đặng Ngọc Sơn**, nhà phát triển cá nhân tại Việt Nam. Đây là dự án cá nhân, không thuộc công ty nào.
+**Vivuzo Team**. Đây là dự án độc lập, không thuộc công ty nào.
 
 <details>
 <summary>Dành cho người phát triển</summary>

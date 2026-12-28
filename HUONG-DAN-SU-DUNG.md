@@ -267,4 +267,4 @@ Chọn **Chỉ giữ trong Album** thì ảnh sẽ mất khi gỡ ứng dụng.
 | Quét ra màu không đúng | Mở trang đó, bấm **Cắt và lọc**, chọn lại kiểu ảnh |
 | Không mở được PDF | Tệp có thể hỏng hoặc đang có mật khẩu. Mở khóa tệp trước rồi thử lại |
 
-Chưa xử lý được, mở [Issues](../../issues) hoặc viết cho sondn3105@gmail.com, kèm đời máy, số phiên bản ở cuối mục Cài đặt và ảnh màn hình.
+Chưa xử lý được, mở [Issues](../../issues) hoặc viết cho support@vivuzo.com, kèm đời máy, số phiên bản ở cuối mục Cài đặt và ảnh màn hình.
