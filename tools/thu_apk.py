@@ -91,7 +91,7 @@ js("""window.E=i=>document.getElementById(i);window.D=t=>new Promise(r=>setTimeo
 window.C=async(f,n,t=60000)=>{const e=Date.now()+t;while(Date.now()<e){if(await f())return true;await D(250)}throw new Error('Hết giờ: '+n)};
 localStorage.setItem("ghidau.huongdan","1");E("lang").value="vi";E("lang").dispatchEvent(new Event("change"));window.X=()=>document.querySelectorAll('dialog[open]').forEach(d=>d.close());return 1""")
 
-def tep(): return adb("shell", "ls", "-R", "/sdcard/Pictures/GhiDau", "/sdcard/Download/GhiDau")
+def tep(): return adb("shell", "ls", "-R", "/sdcard/Pictures/VivuzoStamp", "/sdcard/Download/VivuzoStamp")
 def co(mau, n=1):
     for _ in range(20):
         if len(re.findall(mau, tep())) >= n: return re.findall(mau, tep())
@@ -104,11 +104,11 @@ js("E('hShot').click();return 1")
 buoc("camera tự mở", lambda: js("await C(()=>E('video').videoWidth>0&&!E('video').hidden,'camera');return E('video').videoWidth+'x'+E('video').videoHeight"))
 buoc("màu nền, chữ đọc được", lambda: js("""const bad=[];for(const d of document.querySelectorAll('dialog')){d.showModal();const c=getComputedStyle(d),m=c.backgroundColor.match(/[\\d.]+/g).map(Number),t=c.color.match(/[\\d.]+/g).map(Number),l=x=>.3*x[0]+.59*x[1]+.11*x[2];if(m[3]===0||Math.abs(l(m)-l(t))<120)bad.push(d.id+' '+c.backgroundColor+' '+c.color);d.close()}if(bad.length)throw new Error(bad.join('; '));for(const i of ['toast','cover'])if(E(i).offsetHeight)throw new Error(i+' hiện sẵn');return navigator.userAgent.match(/Chrome\\/\\d+/)[0]"""))
 buoc("vị trí", lambda: js("await C(()=>E('gps').classList.contains('on'),'gps',40000);await D(4000);const l=GD.luc();if(l.z!=='Asia/Ho_Chi_Minh')throw new Error('múi giờ '+l.z);return (l.dc||'(máy ảo không trả địa chỉ)')+' | '+l.z"))
-buoc("chụp và tự lưu", lambda: js("const n=document.querySelectorAll('#grid button').length;E('shot').click();await C(()=>document.querySelectorAll('#grid button').length===n+1,'vào album');await D(2500);if(document.querySelector('dialog[open]')||E('video').hidden)throw new Error('Không quay lại chụp');E('album').click();document.querySelector('#grid button').click();await C(()=>E('pv').naturalWidth>500&&E('pv').getBoundingClientRect().height>100,'ảnh trong màn hình xem');await D(500);return E('vT').textContent") + " " + str(co(r"GhiDau_\d{8}_\d{6}[^\s]*\.jpg"))); anh("2-chup")
+buoc("chụp và tự lưu", lambda: js("const n=document.querySelectorAll('#grid button').length;E('shot').click();await C(()=>document.querySelectorAll('#grid button').length===n+1,'vào album');await D(2500);if(document.querySelector('dialog[open]')||E('video').hidden)throw new Error('Không quay lại chụp');E('album').click();document.querySelector('#grid button').click();await C(()=>E('pv').naturalWidth>500&&E('pv').getBoundingClientRect().height>100,'ảnh trong màn hình xem');await D(500);return E('vT').textContent") + " " + str(co(r"VivuzoStamp_\d{8}_\d{6}[^\s]*\.jpg"))); anh("2-chup")
 def mot_anh():
-    co_cu = adb("shell", "stat", "-c", "%s", "/sdcard/Pictures/GhiDau/*.jpg").split()
+    co_cu = adb("shell", "stat", "-c", "%s", "/sdcard/Pictures/VivuzoStamp/*.jpg").split()
     js("E('vNote').value='Thử ghi chú';E('vNote').dispatchEvent(new Event('change'));await D(5000);X();return 1")
-    t = [x for x in tep().splitlines() if x.endswith(".jpg")]; moi = adb("shell", "stat", "-c", "%s", "/sdcard/Pictures/GhiDau/*.jpg").split()
+    t = [x for x in tep().splitlines() if x.endswith(".jpg")]; moi = adb("shell", "stat", "-c", "%s", "/sdcard/Pictures/VivuzoStamp/*.jpg").split()
     if len(t) != 1 or co_cu == moi: raise RuntimeError(f"{t} {co_cu} {moi}")
     return f"{t[0]}: {co_cu[0]} -> {moi[0]} byte"
 buoc("sửa ghi chú ghi đè đúng ảnh", mot_anh)
@@ -129,7 +129,7 @@ def ma_xac_thuc():
     """Khóa thật trong AndroidKeyStore. Máy ảo không có chip bảo mật nên phải ra 'chưa bị sửa, có lưu ý'."""
     v = js("""X();E('album').click();document.querySelector('#grid button').click();await C(()=>E('pv').naturalWidth>500,'ảnh');await D(500);const f=await(await fetch(E('pv').src)).blob(),r=await XT.kiem(f);if(r.kq!=='vua'||!r.w.includes('phanmem')&&!r.w.includes('khacban'))throw new Error(JSON.stringify(r).slice(0,300));
 const u=new Uint8Array(await f.arrayBuffer());u[u.length-3000]^=1;if((await XT.kiem(new Blob([u]))).kq!=='sua')throw new Error('không nhận ra ảnh bị sửa');const t=performance.now(),k=await NAT.ky('thử');X();return `${r.d.ma}, lưu ý: ${r.w.join()}, ${k.cc.length} chứng thư, ký ${Math.round(performance.now()-t)} ms`""")
-    import tempfile; ten = [x for x in adb("shell", "ls", "-t", "/sdcard/Pictures/GhiDau").split() if x.endswith(".jpg")][0]; d = tempfile.mkdtemp(); adb("pull", f"/sdcard/Pictures/GhiDau/{ten}", d + "/a.jpg")
+    import tempfile; ten = [x for x in adb("shell", "ls", "-t", "/sdcard/Pictures/VivuzoStamp").split() if x.endswith(".jpg")][0]; d = tempfile.mkdtemp(); adb("pull", f"/sdcard/Pictures/VivuzoStamp/{ten}", d + "/a.jpg")
     if b"GHIDAU1" not in pathlib.Path(d + "/a.jpg").read_bytes(): raise RuntimeError("tệp trong thư viện không có mã")
     return v
 buoc("mã xác thực ảnh", ma_xac_thuc)
@@ -146,7 +146,7 @@ def quay(tieng):
     js("X();GD.st.oMic=" + ("true" if tieng else "false") + ";if(!E('app').classList.contains('vid')){E('mV').click();await D(4000)}window.__n=document.querySelectorAll('#grid button').length;const tt=()=>JSON.stringify({cam:!!GD.x.stream,rong:GD.x.V.videoWidth,che:E('app').className,bao:E('toast').textContent});const t0=tt();E('shot').click();try{await C(()=>E('app').classList.contains('quay'),'',30000)}catch{throw new Error('Không bắt đầu quay. Trước: '+t0+' Sau: '+tt())};return 1")
     print("     đang quay", "có tiếng" if tieng else "không tiếng", flush=True); time.sleep(8)
     js("E('shot').click();await C(()=>document.querySelectorAll('#grid button').length===__n+1,'lưu video: '+E('toast').textContent,60000);await D(1000);return 1")
-    ten = [x for x in adb("shell", "ls", "-t", "/sdcard/Movies/GhiDau").split() if x.endswith(".mp4")][0]; d = tempfile.mkdtemp(); adb("pull", f"/sdcard/Movies/GhiDau/{ten}", d + "/a.mp4"); r = mp4(d + "/a.mp4"); (A / f"video-{int(tieng)}.mp4").write_bytes(pathlib.Path(d + "/a.mp4").read_bytes())
+    ten = [x for x in adb("shell", "ls", "-t", "/sdcard/Movies/VivuzoStamp").split() if x.endswith(".mp4")][0]; d = tempfile.mkdtemp(); adb("pull", f"/sdcard/Movies/VivuzoStamp/{ten}", d + "/a.mp4"); r = mp4(d + "/a.mp4"); (A / f"video-{int(tieng)}.mp4").write_bytes(pathlib.Path(d + "/a.mp4").read_bytes())
     if not r["hinh"] or not r["ma"] or r["dai"] < 5 or r["mau"][0] < 20 or tieng and r["tieng"] != "AAC": raise RuntimeError(f"{r} {js('return localStorage.getItem(`ghidau.loi`)')}")
     kq = js("""const f=await(await fetch(NAT.nguon(await new Promise(ok=>{const q=indexedDB.open('ghidau',1);q.onsuccess=()=>{const g=q.result.transaction('p').objectStore('p').getAll();g.onsuccess=()=>ok(g.result.sort((a,b)=>b.id-a.id)[0].uri)}})))).blob();const r=await XT.kiem(f);return r.kq+' '+(r.w||[]).join()""")
     if not kq.startswith("vua"): raise RuntimeError(kq)
@@ -193,7 +193,7 @@ def vi_tri_gia():
 buoc("chỉnh giờ máy, đổi múi giờ", gio_gian); buoc("vị trí giả lập", vi_tri_gia)
 buoc("chia sẻ nhiều ảnh", lambda: js("X();E('album').click();E('aSel').click();const b=document.querySelectorAll('#grid button');b[0].click();b[1].click();E('aSh').click();await D(3000);if(E('toast').textContent===GD.tr('fail'))throw new Error('hỏng');X();return 'đã mở bảng chia sẻ'")); time.sleep(1); anh("4d-chiase"); adb("shell", "input", "keyevent", "4"); time.sleep(2)
 buoc("nút Quay lại đóng bảng", lambda: (js("E('set').click();return 1"), adb("shell", "input", "keyevent", "4"), time.sleep(1.5), js("if(E('dSet').open)throw new Error('còn mở');return 'đã đóng'"))[-1])
-buoc("báo cáo PDF", lambda: (js("E('album').click();E('rep').click();E('rAll').click();E('rGo').click();await C(()=>E('dPdf').open,'pdf');E('pSave').click();await D(2500);return 1"), co(r"GhiDau_BaoCao[^\s]*\.pdf"))[1]); anh("3-baocao")
+buoc("báo cáo PDF", lambda: (js("E('album').click();E('rep').click();E('rAll').click();E('rGo').click();await C(()=>E('dPdf').open,'pdf');E('pSave').click();await D(2500);return 1"), co(r"VivuzoStamp_BaoCao[^\s]*\.pdf"))[1]); anh("3-baocao")
 buoc("chia sẻ", lambda: (js("E('pShare').click();await D(3000);return 1"), "Chooser" in adb("shell", "dumpsys", "activity", "activities") or (_ for _ in ()).throw(RuntimeError("Không mở bảng chia sẻ")))[1]); anh("4-chiase")
 adb("shell", "input", "keyevent", "4"); time.sleep(2)
 buoc("in", lambda: (js("E('pPrint').click();await D(4000);return 1"), "printspooler" in adb("shell", "dumpsys", "activity", "activities") or (_ for _ in ()).throw(RuntimeError("Không mở bảng in")))[1]); anh("5-in")

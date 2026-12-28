@@ -1,4 +1,4 @@
-# Chính sách quyền riêng tư của Ghi Dấu
+# Chính sách quyền riêng tư của Vivuzo Stamp
 
 Cập nhật: 26/12/2026
 

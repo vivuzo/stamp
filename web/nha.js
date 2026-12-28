@@ -1,4 +1,4 @@
-/* Ghi Dấu: trang chủ. Mọi chức năng nằm trên một màn hình, camera chỉ bật khi người dùng chọn chụp. */
+/* Vivuzo Stamp: trang chủ. Mọi chức năng nằm trên một màn hình, camera chỉ bật khi người dùng chọn chụp. */
 {
 const {$,S,st,tr,ui,vaoCam,mem,anhN,xem,aUI}=window.GD,CC=window.CC;
 /* vi, en, zh, ko, ja, th, id, es */

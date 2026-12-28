@@ -1,4 +1,4 @@
-/* Ghi Dấu: quay video có dấu. Mỗi khung hình được vẽ kèm dấu rồi nén H.264 bằng chip của máy, âm thanh AAC, đóng gói MP4.
+/* Vivuzo Stamp: quay video có dấu. Mỗi khung hình được vẽ kèm dấu rồi nén H.264 bằng chip của máy, âm thanh AAC, đóng gói MP4.
    Trên Android tệp được ghi dần xuống bộ nhớ trong lúc quay, nên video dài không làm đầy RAM. */
 {
 const G=window.GD,{$,st,tr,toast,store}=G,X=G.x,NAT=window.NAT,V=X.V,TOI=600;let q=null,dangLuu=false;

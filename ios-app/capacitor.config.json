@@ -1,6 +1,6 @@
 {
   "appId": "vn.ghidau.app",
-  "appName": "Ghi Dấu",
+  "appName": "Vivuzo Stamp",
   "webDir": "www",
   "loggingBehavior": "none",
   "ios": { "backgroundColor": "#241212", "contentInset": "never", "allowsLinkPreview": false, "webContentsDebuggingEnabled": false }

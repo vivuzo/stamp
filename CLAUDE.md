@@ -1,4 +1,4 @@
-# Ghi Dấu: chỉ dẫn cho agent
+# Vivuzo Stamp: chỉ dẫn cho agent
 
 Camera đóng dấu giờ, địa điểm; quét giấy tờ, PDF. Android, Capacitor 8. Mã giao diện trong `web/`, phần gốc trong `android-app/`.
 

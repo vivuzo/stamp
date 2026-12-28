@@ -272,9 +272,9 @@ public class GhiDauPlugin extends Plugin implements LocationListener {
         File f = null;
         try {
             f = tam(call);
-            String ten = sach(call.getString("name"), "GhiDau");
+            String ten = sach(call.getString("name"), "VivuzoStamp");
             String mime = call.getString("mime", "application/octet-stream");
-            String muc = sach(call.getString("folder"), "GhiDau");
+            String muc = sach(call.getString("folder"), "VivuzoStamp");
             boolean anh = mime.startsWith("image/"), phim = mime.startsWith("video/");
             String goc = anh ? Environment.DIRECTORY_PICTURES : phim ? Environment.DIRECTORY_MOVIES : Environment.DIRECTORY_DOWNLOADS;
             Uri uri = ghiDe(f, call.getString("replace", ""));
@@ -328,7 +328,7 @@ public class GhiDauPlugin extends Plugin implements LocationListener {
                 // Giữ tên tệp thật để người nhận thấy đúng tên
                 File d = new File(thuMuc(), "gui_" + System.currentTimeMillis());
                 d.mkdirs();
-                File o = new File(d, sach(call.getString("name"), "GhiDau"));
+                File o = new File(d, sach(call.getString("name"), "VivuzoStamp"));
                 if (!tam(call).renameTo(o)) throw new IOException("rename");
                 Uri u = FileProvider.getUriForFile(getContext(), getContext().getPackageName() + ".fileprovider", o);
                 Intent i = new Intent(Intent.ACTION_SEND);
@@ -355,7 +355,7 @@ public class GhiDauPlugin extends Plugin implements LocationListener {
             call.reject("Không in được", e);
             return;
         }
-        final String ten = sach(call.getString("name"), "GhiDau.pdf");
+        final String ten = sach(call.getString("name"), "VivuzoStamp.pdf");
         getActivity().runOnUiThread(() -> {
             PrintManager m = (PrintManager) getActivity().getSystemService(Context.PRINT_SERVICE);
             if (m == null) {
@@ -576,7 +576,7 @@ public class GhiDauPlugin extends Plugin implements LocationListener {
                     coAnh = true;
                     String id = x.getString("id");
                     if (!id.matches("[A-Za-z0-9_]{1,60}")) throw new IOException("id");
-                    File o = new File(d, sach(x.getString("name"), "GhiDau.jpg"));
+                    File o = new File(d, sach(x.getString("name"), "VivuzoStamp.jpg"));
                     if (!new File(thuMuc(), id).renameTo(o)) throw new IOException("rename");
                     Uri u = FileProvider.getUriForFile(getContext(), getContext().getPackageName() + ".fileprovider", o);
                     us.add(u);

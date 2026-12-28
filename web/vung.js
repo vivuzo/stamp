@@ -1,4 +1,4 @@
-/* Ghi Dấu: tìm múi giờ theo tọa độ, chạy trên máy, không cần mạng.
+/* Vivuzo Stamp: tìm múi giờ theo tọa độ, chạy trên máy, không cần mạng.
    Phần chung: @photostructure/tz-lookup 11.8.0 (CC0), sai số vài km nên xếp nhầm Móng Cái vào giờ Trung Quốc.
    Vì vậy vùng biên Việt - Trung dùng đường biên chi tiết khoảng 30 m rút từ dữ liệu OpenStreetMap (ODbL). */
 (()=>{
