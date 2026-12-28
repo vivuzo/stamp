@@ -199,7 +199,7 @@ input[type=range]{width:100%;accent-color:var(--red);min-height:44px;padding:0;b
 <p class="note" data-t="a1"></p><p class="note" data-t="a2"></p>
 <p class="note nat" data-t="autoPN"></p>
 <label class="sw nat"><span data-t="erS"></span><input type="checkbox" id="erS"></label><p class="note nat" data-t="erN"></p>
-<p class="note nat" id="ver"></p><a class="go nat" id="upd" hidden target="_blank" rel="noopener" style="display:grid;place-items:center;min-height:44px;border-radius:12px;text-decoration:none" href="https://github.com/future-edu-vn/ghi-dau/releases/latest"></a>
+<p class="note nat" id="ver"></p><a class="go nat" id="upd" hidden target="_blank" rel="noopener" style="display:grid;place-items:center;min-height:44px;border-radius:12px;text-decoration:none" href="https://github.com/vivuzo/stamp/releases/latest"></a>
 </section>
 </div></dialog>
 <dialog id="dAlbum" class="full"><div class="head"><h2 data-t="album"></h2><button data-x data-a="close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="body">
@@ -804,7 +804,7 @@ window.gdBack=()=>{if(window.VD?.dang()){VD.dung();return true}if(countdown.stop
 const gdTop=[],sm=HTMLDialogElement.prototype.showModal;HTMLDialogElement.prototype.showModal=function(){const i=gdTop.indexOf(this);if(i>=0)gdTop.splice(i,1);gdTop.push(this);return sm.call(this)};
 if(st.moCam)vaoCam();
 if(NAT){$("ver").textContent=`${tr("ver")} 1.0.${NAT.info.build}`;dongGio().then(draw);if(store.get("ghidau.huongdan",0))locate(true);else{setTimeout(()=>{if(!document.querySelector("dialog[open]"))guide()},700);$("dGuide").addEventListener("close",()=>locate(true),{once:true})}
-  if(NAT.info.channel==="apk"&&NAT.info.build&&Date.now()-store.get("ghidau.upd",0)>72e6)fetch("https://api.github.com/repos/future-edu-vn/ghi-dau/releases/latest",{referrerPolicy:"no-referrer",credentials:"omit"}).then(r=>r.ok?r.json():null).then(j=>{store.set("ghidau.upd",Date.now());const n=+(/^v1\.0\.(\d+)$/.exec(j?.tag_name||"")||[])[1];if(n>NAT.info.build){const a=$("upd");a.hidden=false;a.textContent=`${tr("upd")} 1.0.${n}`;toast(a.textContent)}}).catch(()=>{})}
+  if(NAT.info.channel==="apk"&&NAT.info.build&&Date.now()-store.get("ghidau.upd",0)>72e6)fetch("https://api.github.com/repos/vivuzo/stamp/releases/latest",{referrerPolicy:"no-referrer",credentials:"omit"}).then(r=>r.ok?r.json():null).then(j=>{store.set("ghidau.upd",Date.now());const n=+(/^v1\.0\.(\d+)$/.exec(j?.tag_name||"")||[])[1];if(n>NAT.info.build){const a=$("upd");a.hidden=false;a.textContent=`${tr("upd")} 1.0.${n}`;toast(a.textContent)}}).catch(()=>{})}
 else if(store.get("ghidau.gps",0)){locate(true)}setInterval(()=>{if(document.hidden)return;if(NAT)dongGio().then(draw);else if(gps)locate(true)},30000);
 tx("readonly",s=>s.getAll()).then(a=>{mem=[...mem,...a.sort((x,y)=>y.id-x.id)];grid();/* Ảnh chưa kịp vào thư viện lần trước thì lưu lại */setTimeout(()=>mem.filter(p=>p.cho&&!p.uri).forEach(autoSave),4000)}).catch(()=>{});
 window.GD={x:{V,stamp,FLT,locTay,gmNow:()=>!!gm,nameOf,mui,luuV,loi,ban,get zoom(){return zoom},get facing(){return facing},get stream(){return stream},get logo(){return logo},tiltNow},now,luc,ganExif,exif,camSau,chupTinh,vaoCam,veNha,mem:()=>mem,anhN,aUI,xem:p=>show(p,last1?.id===p.id?last1.b:null),$,S,LK,LANG,st,store,keep,tr,sl,toast,saveFile,shareFile,btns,wrap,FF,RED,put,ui,commit,clock,day,seqId:()=>Date.now()*100+(seq++%100),get canShare(){return canShare}};
