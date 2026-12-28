@@ -33,7 +33,7 @@
 | Vị trí | In tọa độ, địa chỉ, xác định múi giờ | Ảnh ghi "Chưa xác định vị trí" |
 | Micro | Ghi tiếng khi quay video | Video không có tiếng |
 
-**Cập nhật:** khi có bản mới, ứng dụng báo và hiện nút **Tải bản mới** ở cuối mục **Cài đặt**. Cài đè lên bản đang dùng. Không gỡ bản cũ, vì gỡ sẽ mất ảnh chỉ giữ trong Album và các tài liệu đã quét.
+**Cập nhật:** khi có bản mới, ứng dụng báo và hiện nút **Tải bản mới** ở cuối mục **Cài đặt**. Cài đè lên bản đang dùng. Không gỡ bản cũ, vì gỡ sẽ mất ảnh trong Album và các tài liệu đã quét.
 
 ## 2. Trang chủ
 
@@ -52,7 +52,7 @@
 
 1. Ở trang chủ, bấm **Chụp ảnh**.
 2. Đợi địa chỉ hiện trên khung ngắm. Chưa thấy thì bấm biểu tượng vị trí ở góc trên bên phải.
-3. Bấm nút đỏ. Ảnh bay về Album và bạn chụp tiếp được ngay.
+3. Bấm nút chụp. Ảnh bay về Album và bạn chụp tiếp được ngay.
 
 Các nút trên màn hình chụp:
 
@@ -97,7 +97,7 @@ Chọn mẫu ở nhóm **Chụp theo mẫu** trên trang chủ, hoặc vuốt h�
 | **Trước / Sau** | So sánh hiện trạng: **Trước**, **Đang làm**, **Sau** |
 | **Một dòng** | Muốn dấu chiếm ít diện tích ảnh |
 
-Với mẫu Chấm công và Trước / Sau, chạm nút đỏ ở **góc trên bên trái khung ngắm** để đổi trạng thái. Nên nhìn lại nút này trước khi chụp.
+Với mẫu Chấm công và Trước / Sau, chạm nút trạng thái ở **góc trên bên trái khung ngắm** để đổi trạng thái. Nên nhìn lại nút này trước khi chụp.
 
 ## 5. Sửa nội dung và kiểu dấu
 
@@ -120,6 +120,7 @@ Nội dung đã nhập được giữ cho các tấm sau. Khi chuyển sang vi�
 - Màu chữ, màu nhấn, bật hoặc tắt nền tối sau chữ.
 - Vị trí dấu ở một trong bốn góc.
 - **Thêm logo**, chỉnh cỡ và độ đậm. Logo này cũng in ở đầu báo cáo PDF.
+- **Gắn vivuzo.com lên ảnh, video**, bật sẵn.
 - **Về mặc định** đưa kiểu dấu về ban đầu.
 
 ## 6. Quay video có dấu
@@ -127,7 +128,7 @@ Nội dung đã nhập được giữ cho các tấm sau. Khi chuyển sang vi�
 <img src="docs/huong-dan/video.jpg" width="240" alt="Màn hình quay video">
 
 1. Ở trang chủ, bấm **Quay video**. Đang ở màn hình chụp thì chạm biểu tượng máy quay cạnh hàng mẫu.
-2. Bấm nút đỏ để quay, bấm lần nữa để dừng.
+2. Bấm nút chụp để quay, bấm lần nữa để dừng.
 3. Đợi dòng "Đang lưu video" kết thúc. Video nằm trong thư viện của máy và trong Album.
 
 - Giờ trên video chạy theo từng giây, vị trí cập nhật khi bạn di chuyển.
@@ -245,12 +246,11 @@ Chọn công cụ ở nhóm **Xử lý PDF**, rồi chọn tệp trong máy.
 | | Âm thanh chụp | Tắt |
 | **Video** | Chất lượng video | 720p |
 | | Ghi âm thanh khi quay | Bật |
-| **Lưu ảnh** | Sau khi chụp: **Tự lưu vào thư viện**, **Hỏi mỗi lần**, **Chỉ giữ trong Album** | Tự lưu |
-| | Lưu thêm ảnh gốc, tức mỗi lần chụp có thêm một ảnh không dấu | Tắt |
+| **Lưu ảnh** | Lưu thêm ảnh gốc, tức mỗi lần chụp có thêm một ảnh không dấu | Tắt |
 | | Chữ đầu tên tệp, thêm tên công việc hoặc địa điểm vào tên tệp | `VivuzoStamp` |
 | **Về Vivuzo Stamp** | Tự gửi báo lỗi. Không gửi ảnh, vị trí, tài liệu hay chữ bạn nhập | Tắt |
 
-Chọn **Chỉ giữ trong Album** thì ảnh sẽ mất khi gỡ ứng dụng.
+Ảnh chụp luôn được lưu vào thư viện của máy. Ảnh, video có thêm biểu tượng và tên **vivuzo.com** ở một góc. Muốn tắt: **Sửa dấu** > **Kiểu chữ và màu** > **Gắn vivuzo.com lên ảnh, video**.
 
 ## 14. Xử lý tình huống thường gặp
 
@@ -260,7 +260,7 @@ Chọn **Chỉ giữ trong Album** thì ảnh sẽ mất khi gỡ ứng dụng.
 | Có tọa độ nhưng không có địa chỉ | Kiểm tra mạng. Trong **Sửa dấu**, bật **Tự điền địa chỉ theo vị trí** và **Hiện địa điểm** |
 | Ảnh ghi "Giờ máy, chưa đối chiếu" | Bật mạng hoặc định vị, đợi vài giây rồi chụp lại |
 | Báo "Đồng hồ điện thoại đang sai" | Ảnh vẫn ghi giờ chuẩn. Nên chỉnh lại đồng hồ của máy |
-| Không thấy ảnh trong thư viện | Xem **Cài đặt** > **Sau khi chụp**. Mở ảnh trong Album, bấm **Lưu về máy** |
+| Không thấy ảnh trong thư viện | Mở ảnh trong Album, bấm **Lưu về máy** |
 | Video không có tiếng | Cấp quyền micro và bật **Ghi âm thanh khi quay** |
 | Báo máy chưa hỗ trợ quay video | Thử cập nhật Android System WebView trên CH Play. Vẫn không được thì máy chưa hỗ trợ |
 | Người nhận kiểm tra báo không có mã | Gửi lại tệp gốc dưới dạng tệp, không gửi dạng ảnh |

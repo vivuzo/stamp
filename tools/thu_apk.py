@@ -121,10 +121,15 @@ def don_tai():
     if pid() != a or len(t) != n + 1: raise RuntimeError(f"pid {a} -> {pid()}, {len(t)} ảnh")
     return f"{n} lần chụp và sửa, {len(t)} ảnh, bộ nhớ {int(ram[1]) // 1024 if ram else '?'} MB"
 buoc("chụp và sửa liên tục", don_tai)
-buoc("hỏi lưu, bỏ ảnh, nhớ lựa chọn", lambda: js("""X();const N=()=>document.querySelectorAll('#grid button').length,n=N();E('set').click();document.querySelectorAll('#after button')[1].click();E('dSet').close();
-E('shot').click();await C(()=>E('dAsk').open,'hỏi');if(E('frz').hidden)throw new Error('Ảnh không đứng yên');E('askN').click();await C(()=>N()===n&&!E('dAsk').open,'bỏ ảnh');await D(500);
-E('shot').click();await C(()=>E('dAsk').open,'hỏi 2');E('askR').checked=true;E('askA').click();await D(900);if(N()!==n+1||GD.st.after!=='app')throw new Error('Không nhớ');
-E('set').click();document.querySelectorAll('#after button')[0].click();E('dSet').close();return 'đạt'"""))
+def luon_luu():
+    """Ảnh nào chụp ra cũng phải nằm trong thư viện của máy, không còn hỏi và không còn chỉ giữ trong Album."""
+    dem = lambda: len([x for x in adb("shell", "ls", "/sdcard/Pictures/VivuzoStamp").split() if x.endswith(".jpg")])
+    truoc = dem()
+    js("X();if(E('after')||E('dAsk'))throw new Error('còn lựa chọn lưu ảnh');const n=document.querySelectorAll('#grid button').length;E('shot').click();await C(()=>document.querySelectorAll('#grid button').length===n+1,'vào album');await D(2500);return 1")
+    sau = dem()
+    if sau != truoc + 1: raise RuntimeError(f"thư viện {truoc} -> {sau}")
+    return f"thư viện {truoc} -> {sau}"
+buoc("ảnh luôn lưu vào máy", luon_luu)
 def ma_xac_thuc():
     """Khóa thật trong AndroidKeyStore. Máy ảo không có chip bảo mật nên phải ra 'chưa bị sửa, có lưu ý'."""
     v = js("""X();E('album').click();document.querySelector('#grid button').click();await C(()=>E('pv').naturalWidth>500,'ảnh');await D(500);const f=await(await fetch(E('pv').src)).blob(),r=await XT.kiem(f);if(r.kq!=='vua'||!r.w.includes('phanmem')&&!r.w.includes('khacban'))throw new Error(JSON.stringify(r).slice(0,300));
