@@ -331,8 +331,9 @@ async function khung(){const v=$("cV"),t=cam.luong().getVideoTracks()[0],net=tha
 let dangC=false;$("cS").onclick=async()=>{if(dangC||!cam)return;$("cW").animate?.([{opacity:.15},{opacity:1}],{duration:180});
   if(!loat()){if(!$("cV").videoWidth)return;dangC=true;$("cS").disabled=true;try{const f=await khung();if(!$("dCam").open)return;$("dCam").close();work(()=>motAnh(f))}catch(e){console.warn(e);toast(tr("fail"))}finally{dangC=false;$("cS").disabled=!cam}return}
   if(!$("cV").videoWidth)return;const d=doc,h={u:""};hang.push(h);cho++;const k=khung();camUI();if(thap()){$("cS").disabled=dangC=true;k.catch(()=>{}).finally(()=>{dangC=false;$("cS").disabled=!cam})}h.p=k.then(async f=>{if(hang.includes(h)){h.u=URL.createObjectURL(f);camUI()}const v=await run("page",{raw:f,scan:true,f:1});return{k:"img",raw:f,q:v.q,f:v.f,rot:0,or:0,signs:[],out:v.out,th:v.th}}).catch(e=>{window.NAT?.bao("handled","tools quet",e);return null}).finally(()=>cho--);
-  /* Xử lý xong trang nào thì ghi ngay trang đó vào tài liệu, đúng thứ tự chụp: Android tắt WebView lúc đang chụp thì các trang trước vẫn còn */
-  h.luu=nap=nap.then(()=>h.p).then(p=>{if(p){d.pages.push(p);if(doc===d){save();flush()}}return!!p})};
+  /* Chụp được trang nào ghi ngay ảnh gốc trang đó, đúng thứ tự chụp; xử lý xong thì thay tại chỗ. Android tắt WebView lúc đang chụp thì không mất trang */
+  const ghi=()=>{if(doc===d){save();flush()}},tho=nap=nap.then(()=>k).then(f=>{const p={k:"img",raw:f,q:FULL(),f:0,rot:0,or:0,signs:[],out:f,th:f};d.pages.push(p);ghi();return p}).catch(()=>null);
+  h.luu=Promise.all([tho,h.p]).then(([p,v])=>{if(p&&v){Object.assign(p,v,{url:null});ghi()}return!!v})};
 /* Đóng bằng nút X hay Quay lại khi đã chụp hàng loạt vẫn giữ ảnh đã chụp */
 const gom=()=>{const hs=hang;hang=[];if(!hs.length)return;const d=doc;work(async()=>{let hong=0;for(let i=0;i<hs.length;i++){cover(`${tr("busy")} ${i+1}/${hs.length}`);if(!await hs[i].luu)hong++}if(hong)toast(tr("fail"));if(doc===d){changed();next()}})};
 $("cE").onclick=()=>$("dCam").close();$("dCam").addEventListener("close",gom);

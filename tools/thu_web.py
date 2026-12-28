@@ -34,6 +34,13 @@ with sync_playwright() as p:
     g = quet(); g.reload(); g.wait_for_timeout(1500); t = g.evaluate(LAY)
     t == [3] or loi.append(f"{nhan}: nạp lại khi camera đang mở, còn {t} trang, cần [3]")
     g.context.close()
+    # Tắt lúc còn đang xử lý: ảnh gốc của mọi trang đã chụp vẫn phải còn
+    g = mo(); g.evaluate("const r=run;window.run=(op,a,t)=>op==='page'?new Promise(()=>{}):r(op,a,t);GD.store.set('ghidau.quet',1);document.querySelector('[data-k=doc]').click()")
+    g.wait_for_selector("#dCam #cS:not([disabled])", timeout=15000)
+    for _ in range(3): g.click("#cS"); g.wait_for_timeout(300)
+    g.wait_for_timeout(2000); g.reload(); g.wait_for_timeout(1500); t = g.evaluate(LAY)
+    t == [3] or loi.append(f"{nhan}: tắt lúc đang xử lý, còn {t} trang, cần [3]")
+    g.context.close()
     g = quet(); g.click("#cE"); g.wait_for_timeout(3000); t = g.evaluate(LAY)
     t == [3] or loi.append(f"{nhan}: chụp xong, lưu {t} trang, cần [3]")
     g.context.close()
