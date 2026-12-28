@@ -311,7 +311,7 @@ async function motAnh(f){const p=await addImg(f,true,f0(),true);changed();at=doc
 function sauCat(){if(mode==="idc"&&doc.pages.length===1)return openCam();if(mode==="doc"&&doc.pages.length===1)openExp()}
 
 /* ---------- Camera quét ---------- */
-let cam=null,hang=[],cho=0,cLo=false;const loat=()=>mode!=="idc"&&window.GD.store.get("ghidau.quet",0)===1;
+let cam=null,hang=[],cho=0,cLo=false,nap=Promise.resolve();const loat=()=>mode!=="idc"&&window.GD.store.get("ghidau.quet",0)===1;
 function camUI(){$("cM").hidden=mode==="idc";btns($("cM"),[[0,"one"],[1,"many"]],()=>loat()?1:0,v=>{window.GD.store.set("ghidau.quet",v);camUI()});$("cM").querySelectorAll("button").forEach(b=>b.disabled=!!hang.length);$("cH").textContent=tr(mode==="idc"?doc.pages.length?"backS":"front":loat()?"manyH":"camH");
   const n=hang.length;$("cE").hidden=!n;$("cI").hidden=!!n;if(n){$("cE").querySelector("span").textContent=`${tr("fin")} (${n})`;const i=$("cE").querySelector("img"),p=hang.findLast?.(h=>h.u)||hang.find(h=>h.u);i.hidden=!p;if(p&&p.u!==i.src)i.src=p.u}}
 async function openCam(){$("cS").ariaLabel=tr("shotP");$("cI").ariaLabel=tr("addI");hang=[];cho=0;camUI();$("cQ").firstChild.removeAttribute("points");$("dCam").showModal();$("cS").disabled=true;try{const c=await window.GD.camSau();if(!$("dCam").open)return c.xong();cam=c;await gan();soi(c)}catch{$("dCam").close();$("fShot").click()}}
@@ -330,9 +330,11 @@ async function khung(){const v=$("cV"),t=cam.luong().getVideoTracks()[0],net=tha
 /* Hàng loạt: mỗi lần bấm giữ ngay khung hình lúc đó, nén và xử lý phía sau, nên bấm nhanh không mất trang */
 let dangC=false;$("cS").onclick=async()=>{if(dangC||!cam)return;$("cW").animate?.([{opacity:.15},{opacity:1}],{duration:180});
   if(!loat()){if(!$("cV").videoWidth)return;dangC=true;$("cS").disabled=true;try{const f=await khung();if(!$("dCam").open)return;$("dCam").close();work(()=>motAnh(f))}catch(e){console.warn(e);toast(tr("fail"))}finally{dangC=false;$("cS").disabled=!cam}return}
-  if(!$("cV").videoWidth)return;const h={u:""};hang.push(h);cho++;const k=khung();camUI();if(thap()){$("cS").disabled=dangC=true;k.catch(()=>{}).finally(()=>{dangC=false;$("cS").disabled=!cam})}h.p=k.then(async f=>{if(hang.includes(h)){h.u=URL.createObjectURL(f);camUI()}const v=await run("page",{raw:f,scan:true,f:1});return{k:"img",raw:f,q:v.q,f:v.f,rot:0,or:0,signs:[],out:v.out,th:v.th}}).catch(e=>{window.NAT?.bao("handled","tools quet",e);return null}).finally(()=>cho--)};
+  if(!$("cV").videoWidth)return;const d=doc,h={u:""};hang.push(h);cho++;const k=khung();camUI();if(thap()){$("cS").disabled=dangC=true;k.catch(()=>{}).finally(()=>{dangC=false;$("cS").disabled=!cam})}h.p=k.then(async f=>{if(hang.includes(h)){h.u=URL.createObjectURL(f);camUI()}const v=await run("page",{raw:f,scan:true,f:1});return{k:"img",raw:f,q:v.q,f:v.f,rot:0,or:0,signs:[],out:v.out,th:v.th}}).catch(e=>{window.NAT?.bao("handled","tools quet",e);return null}).finally(()=>cho--);
+  /* Xử lý xong trang nào thì ghi ngay trang đó vào tài liệu, đúng thứ tự chụp: Android tắt WebView lúc đang chụp thì các trang trước vẫn còn */
+  h.luu=nap=nap.then(()=>h.p).then(p=>{if(p){d.pages.push(p);if(doc===d){save();flush()}}return!!p})};
 /* Đóng bằng nút X hay Quay lại khi đã chụp hàng loạt vẫn giữ ảnh đã chụp */
-const gom=()=>{const hs=hang;hang=[];if(!hs.length)return;const d=doc;work(async()=>{const ps=[];for(let i=0;i<hs.length;i++){cover(`${tr("busy")} ${i+1}/${hs.length}`);const p=await hs[i].p;if(p)ps.push(p)}if(ps.length<hs.length)toast(tr("fail"));d.pages.push(...ps);if(doc===d){changed();next()}})};
+const gom=()=>{const hs=hang;hang=[];if(!hs.length)return;const d=doc;work(async()=>{let hong=0;for(let i=0;i<hs.length;i++){cover(`${tr("busy")} ${i+1}/${hs.length}`);if(!await hs[i].luu)hong++}if(hong)toast(tr("fail"));if(doc===d){changed();next()}})};
 $("cE").onclick=()=>$("dCam").close();$("dCam").addEventListener("close",gom);
 $("fPdf").onchange=e=>{const fs=[...e.target.files];e.target.value="";if(fs.length)work(async()=>{try{for(const f of fs)f.type==="application/pdf"||/\.pdf$/i.test(f.name)?await addPdf(f):await addImg(f,false)}finally{changed()}next()})};
 $("dCrop").addEventListener("close",()=>{if(mode==="ocr"&&doc?.pages.length&&!$("dPage").open)openOcr(doc.pages)});

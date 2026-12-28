@@ -5,3 +5,4 @@
 - Giao diện đổi sang màu xanh theo biểu tượng mới.
 - Ảnh chụp luôn được lưu vào thư viện của máy.
 - Ảnh, video, kể cả ảnh gốc không dấu, có biểu tượng và tên vivuzo.com ở góc.
+- Quét nhiều trang: trang nào xử lý xong được lưu ngay, ứng dụng bị hệ thống tắt giữa chừng vẫn còn.
