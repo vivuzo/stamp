@@ -7,6 +7,7 @@ var COT_LOG = ['Thời gian', 'App', 'Phiên bản', 'Hệ điều hành', 'Máy
 var COT_TH = ['Mã lỗi', 'App', 'Loại', 'Vị trí', 'Số lần', 'Lần đầu', 'Lần cuối', 'Phiên bản mới nhất', 'Máy gặp gần nhất', 'Trạng thái', 'Ghi chú sửa', 'Chi tiết'];
 var TAB = { mobile: 'TongHop', pc: 'TongHop', ghidau: 'GhiDau' };
 var TOI_DA_MOI_GIO = 300, TOI_DA_LOG = 5000;
+var LUU_NGAY = 360;   // Chính sách quyền riêng tư: báo lỗi của Vivuzo Stamp giữ tối đa 12 tháng
 
 /** Chạy hàm này MỘT LẦN trước khi triển khai. */
 function caiDat() {
@@ -16,6 +17,40 @@ function caiDat() {
     sh.getRange(1, 1, 1, x[1].length).setValues([x[1]]).setFontWeight('bold');
     sh.setFrozenRows(1);
   });
+}
+
+/** Chạy hàm này MỘT LẦN để bật tự xóa mỗi đêm. Chạy lại cũng không tạo thêm lịch thứ hai. */
+function batTuXoa() {
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'xoaCu') ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('xoaCu').timeBased().everyDays(1).atHour(3).create();
+  xoaCu();
+}
+
+/** Xóa báo lỗi của Vivuzo Stamp đã quá hạn. Không đụng tới dòng của ứng dụng khác.
+ *  Tab GhiDau tính theo Lần đầu, vì cột Chi tiết giữ nội dung của lần đầu. Lỗi còn xảy ra sẽ tự ghi lại thành dòng mới. */
+function xoaCu() {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try {
+    var ss = SpreadsheetApp.getActive(), han = Date.now() - LUU_NGAY * 86400000;
+    xoaDong(ss.getSheetByName('Log'), 0, 1, han);
+    xoaDong(ss.getSheetByName(TAB.ghidau), 5, 1, han);
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/** Xóa các dòng của app ghidau có ngày ở cột cotNgay cũ hơn han. Ô không phải ngày thì giữ lại. Số cột tính từ 0. */
+function xoaDong(sh, cotNgay, cotApp, han) {
+  var last = sh.getLastRow();
+  if (last < 2) return;
+  var ds = sh.getRange(2, 1, last - 1, Math.max(cotNgay, cotApp) + 1).getValues();
+  // Google Sheet không cho xóa hết các dòng dưới dòng tiêu đề cố định
+  if (sh.getMaxRows() === last) sh.insertRowAfter(last);
+  for (var i = ds.length - 1; i >= 0; i--) {
+    var d = ds[i][cotNgay];
+    if (ds[i][cotApp] === 'ghidau' && Object.prototype.toString.call(d) === '[object Date]' && d.getTime() < han) sh.deleteRow(i + 2);
+  }
 }
 
 function sach(v, dai) {

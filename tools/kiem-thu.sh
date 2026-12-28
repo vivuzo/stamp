@@ -7,5 +7,6 @@ can() { for c in "$@"; do command -v "$c" >/dev/null || { echo "Máy này thiế
 can node python3 google-chrome
 bai cu-phap bash -c 'for f in web/*.js ios-app/*.js; do node --check "$f" || exit 1; done'
 bai xac-thuc-trung-khop cmp web/xacthuc.js docs/xacthuc.js
+bai tu-xoa-bao-loi node tools/thu_log.js
 bai web python3 tools/thu_web.py
 exit $HONG
