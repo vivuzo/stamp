@@ -6,7 +6,7 @@ Cập nhật: 28/12/2026
 
 - **Không thu thập:** ứng dụng không có tài khoản, quảng cáo hay thống kê. Nhà phát triển không nhận ảnh, vị trí, tài liệu hay nội dung bạn nhập.
 - **Báo lỗi, chỉ khi bạn đồng ý:** gồm nội dung lỗi, vị trí lỗi trong mã, đời máy, phiên bản hệ điều hành, WebView và ứng dụng. Báo lỗi gửi tới một Google Sheet của nhà phát triển và chỉ dùng để sửa lỗi. Đổi lại được trong Cài đặt: khi tắt, báo lỗi chưa gửi bị xóa khỏi máy.
-- **Thời gian lưu báo lỗi:** tối đa 12 tháng, sau đó bị xóa. Báo lỗi được gửi qua kết nối mã hóa HTTPS, không kèm tên, email hay mã nhận dạng của bạn, nên nhà phát triển không tìm được báo lỗi theo từng người.
+- **Thời gian lưu báo lỗi:** tối đa 12 tháng, sau đó bị xóa. Báo lỗi được gửi qua kết nối mã hóa HTTPS, không kèm tên, email hay mã nhận dạng của bạn, nên nhà phát triển không tìm được báo lỗi theo từng người. Như mọi kết nối mạng, Google thấy địa chỉ IP khi nhận báo lỗi.
 - **Lưu trên máy:** ảnh, tài liệu, chữ ký, cài đặt nằm trong điện thoại của bạn. Gỡ ứng dụng sẽ xóa phần lưu bên trong ứng dụng; tệp đã lưu vào thư viện hoặc thư mục Tải xuống vẫn còn cho tới khi bạn tự xóa.
 - **Micro:** chỉ dùng khi bạn quay video và đang bật "Ghi âm thanh khi quay". Âm thanh nằm trong tệp video trên máy bạn, ứng dụng không gửi đi.
 - **Camera:** dùng để chụp ảnh, quay video, quét tài liệu và mã QR.
@@ -14,7 +14,7 @@ Cập nhật: 28/12/2026
 - **Giờ chuẩn:** ứng dụng hỏi giờ từ máy chủ giờ công cộng (time.android.com của Google hoặc time.apple.com của Apple, time.cloudflare.com; mạng chặn thì hỏi trang của Cloudflare hoặc Google), không kèm dữ liệu của bạn. Như mọi kết nối mạng, máy chủ thấy địa chỉ IP.
 - **Tự điền địa chỉ:** dùng dịch vụ địa chỉ có sẵn của điện thoại. Dịch vụ này có thể gửi tọa độ tới nhà cung cấp (thường là Google trên Android, Apple trên iPhone). Tắt được trong Sửa dấu.
 - **Kiểm tra bản mới:** chỉ bản tải từ GitHub hỏi GitHub về phiên bản mới, tối đa khoảng một lần mỗi ngày, không kèm dữ liệu của bạn. Như mọi kết nối mạng, GitHub thấy địa chỉ IP.
-- **Mã xác thực:** ảnh chụp và báo cáo mang theo chữ ký số, giờ, tọa độ, địa chỉ (trừ phần bạn đã ẩn) và chứng thư khóa của máy. Các tệp ký trên cùng một máy có chung chứng thư, nên người có nhiều tệp có thể nhận ra chúng cùng một máy. Android có thể kết nối Google để cấp chứng thư khóa. Trên iPhone, khóa và chứng thư tạo ngay trên máy.
+- **Mã xác thực:** ảnh, video và báo cáo mang theo chữ ký số, giờ, tọa độ, địa chỉ (trừ phần bạn đã ẩn) và chứng thư khóa của máy. Các tệp ký trên cùng một máy có chung chứng thư, nên người có nhiều tệp có thể nhận ra chúng cùng một máy. Android có thể kết nối Google để cấp chứng thư khóa. Trên iPhone, khóa và chứng thư tạo ngay trên máy.
 - **Chia sẻ, in:** chỉ gửi tệp khi bạn tự bấm và tự chọn nơi nhận.
 
 Liên hệ: Đặng Ngọc Sơn, sondn3105@gmail.com
@@ -27,7 +27,7 @@ Updated: 28 December 2026
 
 - **No accounts, ads or analytics:** the developer does not receive your photos, location, documents or the text you enter.
 - **Error reports, only with your consent:** they contain the error, its position in the code, the device model, and the versions of the operating system, WebView and app. They are sent over HTTPS to a Google Sheet owned by the developer and are used only to fix errors. You can change this in Settings. Turning it off deletes unsent reports from your phone.
-- **Retention:** error reports are kept for up to 12 months, then deleted. They carry no name, email or identifier, so the developer cannot look them up by person.
+- **Retention:** error reports are kept for up to 12 months, then deleted. They carry no name, email or identifier, so the developer cannot look them up by person. As with any network connection, Google sees your IP address when it receives a report.
 - **Stored on your device:** photos, documents, signatures and settings stay on your phone. Uninstalling the app removes what is stored inside it. Files saved to your gallery or Downloads folder remain until you delete them.
 - **Camera:** used to take photos, record video, and scan documents and QR codes.
 - **Microphone:** used only while recording video with sound turned on. The audio stays in the video file on your device.
@@ -48,7 +48,7 @@ Diperbarui: 28 Desember 2026
 
 - **Tanpa akun, iklan, atau analitik:** pengembang tidak menerima foto, lokasi, dokumen, atau teks yang Anda masukkan.
 - **Laporan kesalahan, hanya dengan persetujuan Anda:** berisi kesalahan, posisinya dalam kode, model ponsel, serta versi sistem operasi, WebView, dan aplikasi. Laporan dikirim melalui HTTPS ke Google Sheet milik pengembang dan hanya digunakan untuk memperbaiki kesalahan. Anda dapat mengubahnya di Setelan. Jika dimatikan, laporan yang belum terkirim dihapus dari ponsel.
-- **Masa penyimpanan:** laporan kesalahan disimpan paling lama 12 bulan, lalu dihapus. Laporan tidak memuat nama, email, atau pengenal, sehingga pengembang tidak dapat mencarinya berdasarkan orang.
+- **Masa penyimpanan:** laporan kesalahan disimpan paling lama 12 bulan, lalu dihapus. Laporan tidak memuat nama, email, atau pengenal, sehingga pengembang tidak dapat mencarinya berdasarkan orang. Seperti koneksi jaringan lainnya, Google melihat alamat IP Anda saat menerima laporan.
 - **Disimpan di ponsel:** foto, dokumen, tanda tangan, dan setelan tetap berada di ponsel Anda. Menghapus aplikasi akan menghapus data di dalamnya. File yang disimpan ke galeri atau folder Download tetap ada sampai Anda menghapusnya.
 - **Kamera:** digunakan untuk memotret, merekam video, serta memindai dokumen dan kode QR.
 - **Mikrofon:** hanya digunakan saat merekam video dengan suara. Suara tetap berada dalam file video di ponsel Anda.
