@@ -120,7 +120,6 @@ Nội dung đã nhập được giữ cho các tấm sau. Khi chuyển sang vi�
 - Màu chữ, màu nhấn, bật hoặc tắt nền tối sau chữ.
 - Vị trí dấu ở một trong bốn góc.
 - **Thêm logo**, chỉnh cỡ và độ đậm. Logo này cũng in ở đầu báo cáo PDF.
-- **Gắn vivuzo.com lên ảnh, video**, bật sẵn.
 - **Về mặc định** đưa kiểu dấu về ban đầu.
 
 ## 6. Quay video có dấu
@@ -250,7 +249,7 @@ Chọn công cụ ở nhóm **Xử lý PDF**, rồi chọn tệp trong máy.
 | | Chữ đầu tên tệp, thêm tên công việc hoặc địa điểm vào tên tệp | `VivuzoStamp` |
 | **Về Vivuzo Stamp** | Tự gửi báo lỗi. Không gửi ảnh, vị trí, tài liệu hay chữ bạn nhập | Tắt |
 
-Ảnh chụp luôn được lưu vào thư viện của máy. Ảnh, video có thêm biểu tượng và tên **vivuzo.com** ở một góc. Muốn tắt: **Sửa dấu** > **Kiểu chữ và màu** > **Gắn vivuzo.com lên ảnh, video**.
+Ảnh chụp luôn được lưu vào thư viện của máy. Ảnh, video có thêm biểu tượng và tên **vivuzo.com** ở góc trên bên phải.
 
 ## 14. Xử lý tình huống thường gặp
 
