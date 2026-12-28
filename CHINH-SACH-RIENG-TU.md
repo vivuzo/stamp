@@ -14,4 +14,4 @@ Cập nhật: 26/12/2026
 - **Mã xác thực:** ảnh chụp và báo cáo mang theo chữ ký số, giờ, tọa độ, địa chỉ (trừ phần bạn đã ẩn) và chứng thư khóa của máy. Các tệp ký trên cùng một máy có chung chứng thư, nên người có nhiều tệp có thể nhận ra chúng cùng một máy. Android có thể kết nối Google để cấp chứng thư khóa. Trên iPhone, khóa và chứng thư tạo ngay trên máy.
 - **Chia sẻ, in:** chỉ gửi tệp khi bạn tự bấm và tự chọn nơi nhận.
 
-Liên hệ: Đặng Ngọc Sơn, sondn3105@gmail.com
+Liên hệ: Vivuzo Team, support@vivuzo.com

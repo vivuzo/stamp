@@ -13,4 +13,4 @@
 - `docs/xacthuc.js` là bản sao của `web/xacthuc.js`; hai tệp phải giống nhau, bản dựng sẽ dừng nếu khác.
 
 ## Báo lỗ hổng
-Gửi email tới sondn3105@gmail.com. Xin đừng đăng công khai trước khi có bản sửa.
+Gửi email tới support@vivuzo.com. Xin đừng đăng công khai trước khi có bản sửa.
