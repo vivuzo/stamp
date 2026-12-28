@@ -1,6 +1,6 @@
 # Hướng dẫn sử dụng Vivuzo Stamp
 
-Áp dụng cho bản Android. Trên điện thoại, ứng dụng hiện mang tên **Ghi Dấu**. Cảnh phố, địa chỉ và tên người trong hình là minh họa.
+Áp dụng cho bản Android. Cảnh phố, địa chỉ và tên người trong hình là minh họa.
 
 **Mục lục**
 
@@ -37,7 +37,7 @@
 
 ## 2. Trang chủ
 
-<img src="docs/trangchu.jpg" width="240" alt="Trang chủ">
+<img src="docs/huong-dan/trangchu.jpg" width="240" alt="Trang chủ">
 
 - **Ô tìm chức năng:** gõ việc cần làm, không cần dấu. Ví dụ: `ky ten`, `quet`, `nen`.
 - **Khung giờ và địa điểm:** chạm vào để lấy lại vị trí.
@@ -48,7 +48,7 @@
 
 ## 3. Chụp ảnh có dấu
 
-<img src="docs/chup.jpg" width="240" alt="Màn hình chụp ảnh">
+<img src="docs/huong-dan/chup.jpg" width="240" alt="Màn hình chụp ảnh">
 
 1. Ở trang chủ, bấm **Chụp ảnh**.
 2. Đợi địa chỉ hiện trên khung ngắm. Chưa thấy thì bấm biểu tượng vị trí ở góc trên bên phải.
@@ -87,7 +87,7 @@ Chọn mẫu ở nhóm **Chụp theo mẫu** trên trang chủ, hoặc vuốt h�
 
 | Công việc | Chấm công | Trước / Sau | Một dòng |
 |:---:|:---:|:---:|:---:|
-| <img src="docs/congviec.jpg" width="190" alt="Mẫu Công việc"> | <img src="docs/hd-chamcong.jpg" width="190" alt="Mẫu Chấm công"> | <img src="docs/hd-truocsau.jpg" width="190" alt="Mẫu Trước / Sau"> | <img src="docs/hd-motdong.jpg" width="190" alt="Mẫu Một dòng"> |
+| <img src="docs/huong-dan/congviec.jpg" width="190" alt="Mẫu Công việc"> | <img src="docs/huong-dan/chamcong.jpg" width="190" alt="Mẫu Chấm công"> | <img src="docs/huong-dan/truocsau.jpg" width="190" alt="Mẫu Trước / Sau"> | <img src="docs/huong-dan/motdong.jpg" width="190" alt="Mẫu Một dòng"> |
 
 | Mẫu | Phù hợp khi |
 |---|---|
@@ -103,7 +103,7 @@ Với mẫu Chấm công và Trước / Sau, chạm nút đỏ ở **góc trên 
 
 | Sửa dấu | Kiểu chữ và màu |
 |:---:|:---:|
-| <img src="docs/hd-suadau.jpg" width="220" alt="Bảng Sửa dấu"> | <img src="docs/hd-kieuchu.jpg" width="220" alt="Bảng Kiểu chữ và màu"> |
+| <img src="docs/huong-dan/suadau.jpg" width="220" alt="Bảng Sửa dấu"> | <img src="docs/huong-dan/kieuchu.jpg" width="220" alt="Bảng Kiểu chữ và màu"> |
 
 **Nội dung:** bấm **Sửa dấu** ở màn hình chụp, rồi nhập:
 
@@ -124,7 +124,7 @@ Nội dung đã nhập được giữ cho các tấm sau. Khi chuyển sang vi�
 
 ## 6. Quay video có dấu
 
-<img src="docs/hd-video.jpg" width="240" alt="Màn hình quay video">
+<img src="docs/huong-dan/video.jpg" width="240" alt="Màn hình quay video">
 
 1. Ở trang chủ, bấm **Quay video**. Đang ở màn hình chụp thì chạm biểu tượng máy quay cạnh hàng mẫu.
 2. Bấm nút đỏ để quay, bấm lần nữa để dừng.
@@ -138,7 +138,7 @@ Nội dung đã nhập được giữ cho các tấm sau. Khi chuyển sang vi�
 
 | Album | Xem ảnh |
 |:---:|:---:|
-| <img src="docs/album.jpg" width="220" alt="Album"> | <img src="docs/hd-xemanh.jpg" width="220" alt="Xem một ảnh"> |
+| <img src="docs/huong-dan/album.jpg" width="220" alt="Album"> | <img src="docs/huong-dan/xemanh.jpg" width="220" alt="Xem một ảnh"> |
 
 - **Một ảnh:** chạm vào ảnh để **Lưu về máy**, **Chia sẻ** hoặc **Xóa**.
 - **Nhiều ảnh:** bấm **Chọn nhiều**, chạm từng ảnh, rồi chia sẻ hoặc xóa một lượt.
@@ -146,7 +146,7 @@ Nội dung đã nhập được giữ cho các tấm sau. Khi chuyển sang vi�
 - **Xóa** cần bấm hai lần. Xóa trong Album không xóa bản đã lưu vào thư viện.
 - Video phát thẳng từ thư viện. Xóa video khỏi thư viện thì Album không mở được nữa.
 
-**Tệp nằm ở đâu:** ảnh ở `Pictures/GhiDau`, video ở `Movies/GhiDau`, PDF và Word ở `Download/GhiDau`. Tên thư mục đổi được trong Cài đặt.
+**Tệp nằm ở đâu:** ảnh ở `Pictures/VivuzoStamp`, video ở `Movies/VivuzoStamp`, PDF và Word ở `Download/VivuzoStamp`. Tên thư mục đổi được trong Cài đặt.
 
 ## 8. Đóng dấu ảnh có sẵn
 
@@ -159,7 +159,7 @@ Nội dung đã nhập được giữ cho các tấm sau. Khi chuyển sang vi�
 
 | Chọn ảnh | Kết quả |
 |:---:|:---:|
-| <img src="docs/hd-lapbaocao.jpg" width="220" alt="Nhập thông tin và chọn ảnh"> | <img src="docs/baocao.jpg" width="220" alt="Báo cáo đã tạo"> |
+| <img src="docs/huong-dan/lapbaocao.jpg" width="220" alt="Nhập thông tin và chọn ảnh"> | <img src="docs/huong-dan/baocao.jpg" width="220" alt="Báo cáo đã tạo"> |
 
 1. Ở trang chủ, bấm **Báo cáo PDF**.
 2. Nhập **Tên báo cáo**, **Người lập, đơn vị**, **Nội dung, nhận xét**. Bỏ trống tên thì báo cáo dùng tên "Báo cáo hình ảnh hiện trường".
@@ -172,7 +172,7 @@ Báo cáo tự ghi ngày lập, số ảnh và số trang. Video được chọn
 
 ## 10. Kiểm chứng ảnh, video, báo cáo
 
-<img src="docs/hd-kiemchung.jpg" width="240" alt="Màn hình kiểm tra tệp">
+<img src="docs/huong-dan/kiemchung.jpg" width="240" alt="Màn hình kiểm tra tệp">
 
 Ảnh, video quay chụp trong ứng dụng và báo cáo PDF mang **mã xác thực** do điện thoại ký. Người nhận cài ứng dụng là kiểm tra được:
 
@@ -194,7 +194,7 @@ Báo cáo tự ghi ngày lập, số ảnh và số trang. Video được chọn
 
 | Ngắm | Cắt và lọc | Xuất tệp |
 |:---:|:---:|:---:|
-| <img src="docs/hd-quet.jpg" width="200" alt="Màn hình quét, viền đỏ bám mép giấy"> | <img src="docs/hd-catloc.jpg" width="200" alt="Chỉnh bốn góc và chọn bộ lọc"> | <img src="docs/hd-xuattep.jpg" width="200" alt="Bảng xuất tệp và tùy chọn thêm"> |
+| <img src="docs/huong-dan/quet.jpg" width="200" alt="Màn hình quét, viền đỏ bám mép giấy"> | <img src="docs/huong-dan/catloc.jpg" width="200" alt="Chỉnh bốn góc và chọn bộ lọc"> | <img src="docs/huong-dan/xuattep.jpg" width="200" alt="Bảng xuất tệp và tùy chọn thêm"> |
 
 **Quét một trang**
 
@@ -234,7 +234,7 @@ Chọn công cụ ở nhóm **Xử lý PDF**, rồi chọn tệp trong máy.
 
 ## 13. Cài đặt
 
-<img src="docs/hd-caidat.jpg" width="240" alt="Cài đặt, nhóm Lưu ảnh">
+<img src="docs/huong-dan/caidat.jpg" width="240" alt="Cài đặt, nhóm Lưu ảnh">
 
 | Nhóm | Mục đáng chú ý | Mặc định |
 |---|---|---|
@@ -247,8 +247,8 @@ Chọn công cụ ở nhóm **Xử lý PDF**, rồi chọn tệp trong máy.
 | | Ghi âm thanh khi quay | Bật |
 | **Lưu ảnh** | Sau khi chụp: **Tự lưu vào thư viện**, **Hỏi mỗi lần**, **Chỉ giữ trong Album** | Tự lưu |
 | | Lưu thêm ảnh gốc, tức mỗi lần chụp có thêm một ảnh không dấu | Tắt |
-| | Chữ đầu tên tệp, thêm tên công việc hoặc địa điểm vào tên tệp | `GhiDau` |
-| **Về Ghi Dấu** | Tự gửi báo lỗi. Không gửi ảnh, vị trí, tài liệu hay chữ bạn nhập | Tắt |
+| | Chữ đầu tên tệp, thêm tên công việc hoặc địa điểm vào tên tệp | `VivuzoStamp` |
+| **Về Vivuzo Stamp** | Tự gửi báo lỗi. Không gửi ảnh, vị trí, tài liệu hay chữ bạn nhập | Tắt |
 
 Chọn **Chỉ giữ trong Album** thì ảnh sẽ mất khi gỡ ứng dụng.
 

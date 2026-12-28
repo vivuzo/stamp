@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="logo.svg" width="112" alt="Logo ứng dụng">
+<img src="docs/logo-vivuzo-stamp.svg" width="112" alt="Logo Vivuzo Stamp">
 
 # Vivuzo Stamp
 
@@ -15,13 +15,11 @@ Android 7 trở lên · 8 ngôn ngữ: Việt, Anh, Trung, Hàn, Nhật, Thái, 
 
 </div>
 
-> Vivuzo Stamp là tên mới của **Ghi Dấu**. Sau khi cài, ứng dụng trên điện thoại hiện vẫn mang tên và biểu tượng Ghi Dấu.
-
 | Trang chủ | Chụp có dấu | Mẫu công việc | Báo cáo PDF |
 |:---:|:---:|:---:|:---:|
-| <img src="docs/trangchu.jpg" width="200" alt="Trang chủ với ô tìm kiếm, nút chụp ảnh, quay video và các nhóm chức năng"> | <img src="docs/chup.jpg" width="200" alt="Màn hình chụp, giờ và địa điểm in ở góc dưới"> | <img src="docs/congviec.jpg" width="200" alt="Mẫu dấu công việc có tên việc, địa điểm, người thực hiện"> | <img src="docs/baocao.jpg" width="200" alt="Báo cáo hình ảnh nhiều trang"> |
+| <img src="docs/huong-dan/trangchu.jpg" width="200" alt="Trang chủ với ô tìm kiếm, nút chụp ảnh, quay video và các nhóm chức năng"> | <img src="docs/huong-dan/chup.jpg" width="200" alt="Màn hình chụp, giờ và địa điểm in ở góc dưới"> | <img src="docs/huong-dan/congviec.jpg" width="200" alt="Mẫu dấu công việc có tên việc, địa điểm, người thực hiện"> | <img src="docs/huong-dan/baocao.jpg" width="200" alt="Báo cáo hình ảnh nhiều trang"> |
 
-*Giao diện thật của ứng dụng. Cảnh phố, địa chỉ và tên người là minh họa.*
+*Giao diện theo tên và logo mới. Cảnh phố, địa chỉ và tên người là minh họa.*
 
 ## Dùng vào việc gì
 
@@ -74,7 +72,7 @@ Từng chức năng có hình minh họa trong [Hướng dẫn sử dụng](HUON
 
 ## English
 
-Vivuzo Stamp (formerly Ghi Dấu, and still shown under that name on your phone) is a free, ad-free timestamp camera for Android 7 and later. It prints the time, date and place on photos and videos, builds PDF reports from several photos, scans documents and handles everyday PDF jobs on the device. No account needed. The app is available in English and seven other languages. Development of the iPhone and iPad version is paused. [Download the latest release](../../releases/latest).
+Vivuzo Stamp is a free, ad-free timestamp camera for Android 7 and later. It prints the time, date and place on photos and videos, builds PDF reports from several photos, scans documents and handles everyday PDF jobs on the device. No account needed. The app is available in English and seven other languages. Development of the iPhone and iPad version is paused. [Download the latest release](../../releases/latest).
 
 ## Góp ý và liên hệ
 
@@ -89,7 +87,7 @@ Gặp lỗi hoặc muốn thêm tính năng: mở [Issues](../../issues) hoặc 
 - Kiểm thử nhanh trên Linux: `bash tools/kiem-thu.sh`, cần Node, Python kèm Playwright và Google Chrome.
 - Đẩy mã lên `main`: GitHub tự build và bấm thử trên máy ảo Android. Phần iPhone tạm dừng, mở lại bằng biến `IPHONE` = `bat`.
 - Tự sửa lỗi: quy trình trong [TU-SUA-LOI.md](TU-SUA-LOI.md), mã nhận báo lỗi trong `thu-log/`.
-- Phát hành: sửa `android-app/thay-doi.txt`, rồi bấm Actions > Ghi Dấu > Run workflow.
+- Phát hành: sửa `android-app/thay-doi.txt`, rồi vào Actions, chọn quy trình của tệp `apk.yml`, bấm Run workflow.
 - Giấy phép thư viện: `web/lib/GIAY-PHEP.txt`.
 
 </details>
