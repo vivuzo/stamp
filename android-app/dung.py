@@ -62,5 +62,5 @@ x = '<?xml version="1.0" encoding="utf-8"?>\n<adaptive-icon xmlns:android="http:
 for t in ("ic_launcher", "ic_launcher_round"): (R / f"mipmap-anydpi-v26/{t}.xml").write_text(x)
 (R / "values/nen_bieu_tuong.xml").write_text('<?xml version="1.0" encoding="utf-8"?>\n<resources><color name="nen_bieu_tuong">#0C8582</color></resources>\n')
 for f in R.glob("drawable*/splash.png"):
-    z = Image.open(f).size; c = Image.new("RGB", z, "#241212"); q = min(z) // 4; l = src.resize((q, q), Image.LANCZOS); c.paste(l, ((z[0] - q) // 2, (z[1] - q) // 2), l); c.save(f)
+    z = Image.open(f).size; c = Image.new("RGB", z, "#0f2424"); q = min(z) // 4; l = src.resize((q, q), Image.LANCZOS); c.paste(l, ((z[0] - q) // 2, (z[1] - q) // 2), l); c.save(f)
 print("Đã dựng dự án Android", B, K, "bản thử" if THU else "")

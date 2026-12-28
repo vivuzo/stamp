@@ -3,5 +3,5 @@
   "appName": "Vivuzo Stamp",
   "webDir": "www",
   "loggingBehavior": "none",
-  "android": { "allowMixedContent": false, "backgroundColor": "#241212", "webContentsDebuggingEnabled": false }
+  "android": { "allowMixedContent": false, "backgroundColor": "#0f2424", "webContentsDebuggingEnabled": false }
 }

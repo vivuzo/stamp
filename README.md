@@ -55,7 +55,7 @@ Bản iPhone, iPad đang tạm dừng phát triển và chưa có tệp để t�
 1. Bật định vị và mạng để ứng dụng lấy đúng giờ, đúng địa chỉ.
 2. Ở trang chủ, chọn một mẫu trong **Chụp theo mẫu**, hoặc bấm **Chụp ảnh**.
 3. Bấm **Sửa dấu** để nhập tên công việc, người thực hiện, ghi chú.
-4. Bấm nút đỏ để chụp. Ảnh vào Album và thư viện của máy, chụp tiếp được ngay.
+4. Bấm nút chụp để chụp. Ảnh vào Album và thư viện của máy, chụp tiếp được ngay.
 5. Cần gửi báo cáo, bấm **Báo cáo PDF** ở trang chủ, chọn ảnh rồi bấm **Tạo PDF**.
 
 Từng chức năng có hình minh họa trong [Hướng dẫn sử dụng](HUONG-DAN-SU-DUNG.md).

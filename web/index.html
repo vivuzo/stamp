@@ -14,9 +14,9 @@ if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.protot
 <style>.cu [popover]{display:none;z-index:9}.cu [popover].hien{display:block}</style>
 <script src="app.js"></script>
 <style>
-:root{color-scheme:light;--red:#d4291c;--bg:#ffffff;--ink:#241212;--soft:#f8e9e6;--mute:#7a5a56;--redink:#b81f13;--c2:#157347;--c3:#1257b8;--c4:#9a4d00;--hc:#241212;--page:#f6f1f0;--card:#ffffff;--st:var(--safe-area-inset-top,env(safe-area-inset-top,0px));--sb:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px))}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1111;--ink:#fbeeec;--soft:#33201f;--mute:#c9a6a1;--redink:#ff8a7c;--c2:#6fd6a0;--c3:#8fbcff;--c4:#ffbe73;--hc:#3a2422;--page:#140c0c;--card:#231616}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#1b1111;--ink:#fbeeec;--soft:#33201f;--mute:#c9a6a1;--redink:#ff8a7c;--c2:#6fd6a0;--c3:#8fbcff;--c4:#ffbe73;--hc:#3a2422;--page:#140c0c;--card:#231616}
+:root{color-scheme:light;--red:#0b7a77;--bg:#ffffff;--ink:#0f2424;--soft:#e2f2f1;--mute:#4f6b69;--redink:#0a6664;--c2:#157347;--c3:#1257b8;--c4:#9a4d00;--hc:#0f2424;--page:#eff6f5;--card:#ffffff;--st:var(--safe-area-inset-top,env(safe-area-inset-top,0px));--sb:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px))}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d1716;--ink:#eaf7f6;--soft:#1b302f;--mute:#9fc0be;--redink:#6fd8d3;--c2:#6fd6a0;--c3:#8fbcff;--c4:#ffbe73;--hc:#1d3533;--page:#081110;--card:#132221}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d1716;--ink:#eaf7f6;--soft:#1b302f;--mute:#9fc0be;--redink:#6fd8d3;--c2:#6fd6a0;--c3:#8fbcff;--c4:#ffbe73;--hc:#1d3533;--page:#081110;--card:#132221}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Be Vietnam Pro",system-ui,"Noto Sans",sans-serif;overflow:hidden}
@@ -40,14 +40,14 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .ov{position:absolute;inset:0;margin:auto;pointer-events:none}.ov>*{pointer-events:auto}.thap .zoom{top:58px;gap:3px}.thap .zoom button{width:36px;height:36px;min-width:36px;min-height:36px}
 .box{position:absolute;overflow:hidden;inset:0;margin:auto}
 .box>*{position:absolute;inset:0;width:100%;height:100%}
-video{object-fit:cover}#frz{object-fit:contain;background:#241212}#bay{position:fixed;z-index:8;object-fit:cover;pointer-events:none;border-radius:6px;box-shadow:0 6px 24px #0006}
+video{object-fit:cover}#frz{object-fit:contain;background:#0f2424}#bay{position:fixed;z-index:8;object-fit:cover;pointer-events:none;border-radius:6px;box-shadow:0 6px 24px #0006}
 .zoom{position:absolute;right:10px;top:max(64px,calc(50% - 72px));display:flex;flex-direction:column;gap:8px}
-.zoom button{width:44px;height:44px;min-height:44px;background:#241212b8;color:#fff;border-radius:50%;padding:0;font-size:14px;font-weight:600}
-.zoom [aria-pressed=true]{background:#fff;color:#241212}
-.hint{position:absolute;left:10px;top:62px;max-width:72%;background:#fff;color:#241212;border-radius:10px;padding:6px 12px;font-size:14px}
+.zoom button{width:44px;height:44px;min-height:44px;background:#0f2424b8;color:#fff;border-radius:50%;padding:0;font-size:14px;font-weight:600}
+.zoom [aria-pressed=true]{background:#fff;color:#0f2424}
+.hint{position:absolute;left:10px;top:62px;max-width:72%;background:#fff;color:#0f2424;border-radius:10px;padding:6px 12px;font-size:14px}
 .on{color:var(--redink)}.top h1 svg:first-child{width:34px;height:34px}.top h1 svg:last-child{height:32px;width:auto}
 @media(max-width:360px){.top{gap:0;padding:6px 4px}.top button{min-width:40px;padding:0 8px}}
-.qk{position:absolute;left:10px;top:10px;display:flex;flex-wrap:wrap;gap:8px;max-width:calc(100% - 20px)}.qk span:empty{display:none}.qk button{background:#241212b8;color:#fff;border-radius:22px;padding:0 11px;height:44px;min-height:44px;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px}.qk #qS{background:var(--red)}.qk [hidden]{display:none}.qk svg.i{margin:0;flex:none}.qk svg.i{width:20px;height:20px}.qk [aria-pressed=true]{background:#fff;color:#241212}
+.qk{position:absolute;left:10px;top:10px;display:flex;flex-wrap:wrap;gap:8px;max-width:calc(100% - 20px)}.qk span:empty{display:none}.qk button{background:#0f2424b8;color:#fff;border-radius:22px;padding:0 11px;height:44px;min-height:44px;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px}.qk #qS{background:var(--red)}.qk [hidden]{display:none}.qk svg.i{margin:0;flex:none}.qk svg.i{width:20px;height:20px}.qk [aria-pressed=true]{background:#fff;color:#0f2424}
 #count{position:absolute;inset:0;margin:auto;width:fit-content;height:fit-content;color:#fff;font-size:120px;font-weight:700;line-height:1;text-shadow:0 2px 24px #000a}
 </style>
 <header class="top">
@@ -63,8 +63,8 @@ video{object-fit:cover}#frz{object-fit:contain;background:#241212}#bay{position:
 <style>
 .tr{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end}.mo{display:flex;margin:10px 0 4px 12px;background:var(--soft);border-radius:22px}.mo button{display:flex;align-items:center;gap:6px;border-radius:22px;padding:0 11px;font-size:14px;font-weight:600}.mo svg.i{margin:0;width:22px;height:22px}.mo button:not([aria-pressed=true]) span{display:none}.mo [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .vid #shot svg{display:none}.vid #shot{display:grid;place-items:center}.vid #shot::after{content:"";width:34px;height:34px;border-radius:50%;background:#fff;margin:auto;transition:.15s}.quay #shot::after{border-radius:7px;width:28px;height:28px}.quay .top,.quay .tr,.quay .side,.quay .qk{opacity:.3;pointer-events:none}
-#vT0{position:absolute;top:12px;left:0;right:0;margin:auto;width:fit-content;background:var(--red);color:#fff;border-radius:18px;padding:5px 14px;font-weight:700;font-size:17px;font-variant-numeric:tabular-nums}.quay .qk{display:none}
-.grid .vd{position:relative}.grid .vd i{position:absolute;left:5px;bottom:5px;background:#241212c8;color:#fff;border-radius:9px;padding:1px 7px;font-style:normal;font-size:12px;font-weight:600}#vv{display:block;width:100%;max-height:62vh;background:#000;border-radius:6px}
+#vT0{position:absolute;top:12px;left:0;right:0;margin:auto;width:fit-content;background:#d4291c;color:#fff;border-radius:18px;padding:5px 14px;font-weight:700;font-size:17px;font-variant-numeric:tabular-nums}.quay .qk{display:none}
+.grid .vd{position:relative}.grid .vd i{position:absolute;left:5px;bottom:5px;background:#0f2424c8;color:#fff;border-radius:9px;padding:1px 7px;font-style:normal;font-size:12px;font-weight:600}#vv{display:block;width:100%;max-height:62vh;background:#000;border-radius:6px}
 .tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 12px 4px;scrollbar-width:none}
 .tabs button{flex:none;background:var(--soft);padding:0 16px;font-weight:500}
 .tabs [aria-pressed=true],.seg [aria-pressed=true]{background:var(--red);color:#fff}
@@ -110,7 +110,7 @@ video{object-fit:cover}#frz{object-fit:contain;background:#241212}#bay{position:
 
 <style>
 dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:100%;max-width:760px;margin:auto auto 0;border-radius:22px 22px 0 0;max-height:88%;overflow:auto}
-dialog::backdrop{background:#24121299}
+dialog::backdrop{background:#0f242499}
 dialog{padding-bottom:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px))}dialog.full>.head{padding-top:calc(8px + var(--st))}dialog.full{height:100%;max-height:100%;border-radius:0;margin:auto}
 .head{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;align-items:center;padding:8px 8px 8px 18px}
 .head h2{font-size:20px;margin:0 auto 0 0}
@@ -132,7 +132,7 @@ label.f{display:grid;gap:4px;font-size:14px;font-weight:500}
 .fonts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.fonts button{background:var(--soft);padding:6px;display:grid;gap:0;font-size:14px;line-height:1.3}.fonts b{font-size:20px;white-space:nowrap}.fonts [aria-pressed=true]{background:var(--red);color:#fff}
 .sws{display:flex;flex-wrap:wrap;gap:12px}.sws button,.sws label{width:48px;height:48px;min-width:44px;padding:0;border-radius:50%;border:1.500px solid var(--mute);position:relative;overflow:hidden}.sws [aria-pressed=true]{outline:3px solid var(--redink);outline-offset:2px;overflow:visible}.sws label{background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red)}.sws input{position:absolute;inset:0;width:100%;height:100%;opacity:0}
 input[type=range]{width:100%;accent-color:var(--red);min-height:44px;padding:0;border:0}.val{float:right;font-weight:600}
-#styP{position:sticky;top:calc(60px + var(--st));z-index:1;background:#241212;margin:0 -18px}#styP canvas{display:block;margin:auto;max-width:100%}
+#styP{position:sticky;top:calc(60px + var(--st));z-index:1;background:#0f2424;margin:0 -18px}#styP canvas{display:block;margin:auto;max-width:100%}
 #pages{display:grid;gap:14px}#pages img{width:100%;border:1px solid var(--mute)}
 .grid button{padding:0;aspect-ratio:3/4;border-radius:6px;overflow:hidden}.grid img{width:100%;height:100%;object-fit:cover;display:block}
 #aBar{position:sticky;bottom:0;background:var(--bg);padding:10px 0 4px;display:flex;align-items:center;gap:8px}#aBar[hidden]{display:none}#aBar b{flex:1}#aBar button{padding:0 18px}
@@ -162,6 +162,7 @@ input[type=range]{width:100%;accent-color:var(--red);min-height:44px;padding:0;b
 <div class="f"><b class="note" data-t="cText"></b><div class="sws" id="cInk"></div></div>
 <div class="f"><b class="note" data-t="cAcc"></b><div class="sws" id="cAcc"></div></div>
 <label class="sw"><span data-t="shade"></span><input type="checkbox" id="shade"></label>
+<label class="sw"><span data-t="wm"></span><input type="checkbox" id="wm"></label>
 <div class="f"><b class="note" data-t="pos"></b><div class="seg" id="pos"></div></div>
 <div class="row"><button class="alt" id="logoB" data-t="logo"></button><button class="alt" id="logoX" data-t="logoX"></button></div>
 <div id="logoW" style="display:grid;gap:14px"><label class="f"><span><span data-t="lSize"></span><span class="val" id="lsV"></span></span><input type="range" id="ls" min="40" max="200" step="10"></label><label class="f"><span><span data-t="lOp"></span><span class="val" id="loV"></span></span><input type="range" id="lo" min="20" max="100" step="5"></label></div>
@@ -187,7 +188,6 @@ input[type=range]{width:100%;accent-color:var(--red);min-height:44px;padding:0;b
 <label class="sw"><span data-t="oMic"></span><input type="checkbox" id="oMic"></label><p class="note" data-t="vqN"></p>
 </section>
 <section class="k"><h3 class="h3" data-t="hSave"></h3>
-<div class="f nat"><b class="note" data-t="afterT"></b><div class="seg" id="after"></div></div>
 <label class="f nat"><span data-t="folder"></span><input id="folder" maxlength="40"></label>
 <label class="sw"><span data-t="orig"></span><input type="checkbox" id="oOrig"></label><p class="note" data-t="origN"></p>
 <label class="f"><span data-t="fnP"></span><input id="fnP" maxlength="30"></label>
@@ -219,7 +219,6 @@ input[type=range]{width:100%;accent-color:var(--red);min-height:44px;padding:0;b
 <button class="go" id="rGo" data-t="rGo"></button></div></dialog>
 <dialog id="dPdf" class="full"><div class="head"><h2 id="pdfT"></h2><button data-x data-a="close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="body">
 <div class="acts"><button class="go" id="pSave" data-t="pSave"></button><button class="alt" id="pShare" data-t="share"></button><button class="alt nat" id="pPrint" data-t="print"></button></div><div id="pages"></div></div></dialog>
-<dialog id="dAsk"><div class="head"><h2 data-t="askT"></h2></div><div class="body"><div class="row"><button class="go" id="askY" data-t="askY"></button><button class="alt" id="askA" data-t="askA"></button></div><button class="alt" id="askN" data-t="askN"></button><label class="sw" style="justify-content:flex-start;gap:12px"><input type="checkbox" id="askR"><span data-t="askR"></span></label><p class="note" data-t="askH"></p></div></dialog>
 <dialog id="dGuide" class="full"><div class="head"><h2 data-t="guide"></h2><button data-x data-a="close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="body"><p style="margin:0" data-t="gd0"></p><ol id="gl"></ol><button class="go" id="gOk" data-t="gOk"></button></div></dialog>
 <dialog id="dLoi"><div class="head"><h2 data-t="erT"></h2></div><div class="body"><p style="margin:0" data-t="erM"></p><p class="note" data-t="erN"></p><div class="row"><button class="alt" id="erK" data-t="erNo"></button><button class="go" id="erC" data-t="erYes"></button></div></div></dialog>
 <div id="toast" popover="manual" role="status"></div>
@@ -241,7 +240,7 @@ flip:["Đổi camera","Switch camera","切换镜头","카메라 전환","カメ�
 gps:["Lấy vị trí","Get location","获取位置","위치 가져오기","位置を取得","รับตำแหน่ง","Ambil lokasi","Obtener ubicación"],
 gpsOk:["Đã có vị trí","Location found","已获取位置","위치 확인됨","位置を取得しました","ได้ตำแหน่งแล้ว","Lokasi didapat","Ubicación obtenida"],
 gpsNo:["Không lấy được vị trí. Hãy bật định vị và cho phép ứng dụng dùng vị trí.", "Location is unavailable. Turn on location and allow the app to use it.", "无法获取位置。请开启定位并允许应用使用位置。", "위치를 가져올 수 없습니다. 위치를 켜고 앱에 허용하세요.", "位置を取得できません。位置情報をオンにし、アプリに許可してください。", "รับตำแหน่งไม่ได้ เปิดตำแหน่งและอนุญาตให้แอปใช้", "Lokasi tidak tersedia. Nyalakan lokasi dan izinkan aplikasi.", "Ubicación no disponible. Actívela y permita que la app la use."],
-sample:["Cảnh mẫu. Bấm nút đỏ để chụp.","Sample scene. Tap the red button to take a photo.","示例画面。点击红色按钮拍照。","예시 화면입니다. 빨간 버튼을 눌러 촬영하세요.","サンプル画面です。赤いボタンで撮影します。","ภาพตัวอย่าง แตะปุ่มสีแดงเพื่อถ่ายภาพ","Contoh tampilan. Ketuk tombol merah untuk memotret.","Escena de ejemplo. Pulse el botón rojo para tomar una foto."],
+sample:["Cảnh mẫu. Bấm nút chụp để chụp.","Sample scene. Tap the shutter button to take a photo.","示例画面。点击拍摄按钮拍照。","예시 화면입니다. 촬영 버튼을 눌러 촬영하세요.","サンプル画面です。撮影ボタンで撮影します。","ภาพตัวอย่าง แตะปุ่มถ่ายเพื่อถ่ายภาพ","Contoh tampilan. Ketuk tombol rana untuk memotret.","Escena de ejemplo. Pulse el botón de captura para tomar una foto."],
 basic:["Cơ bản","Basic","基本","기본","基本","พื้นฐาน","Dasar","Básico"],
 work:["Công việc","Job","工作","작업","作業","งาน","Pekerjaan","Trabajo"],
 check:["Chấm công","Attendance","考勤","출퇴근","勤怠","ลงเวลา","Absensi","Asistencia"],
@@ -294,7 +293,7 @@ luuV:["Đang lưu video", "Saving video", "正在保存视频", "동영상 저�
 matV:["Không mở được. Video có thể đã bị xóa khỏi thư viện.", "Can't open it. The video may have been deleted from the gallery.", "无法打开，视频可能已从相册删除。", "열 수 없습니다. 갤러리에서 삭제되었을 수 있습니다.", "開けません。ギャラリーから削除された可能性があります。", "เปิดไม่ได้ วิดีโออาจถูกลบจากแกลเลอรีแล้ว", "Tidak bisa dibuka. Video mungkin sudah dihapus dari galeri.", "No se puede abrir. Quizá se eliminó de la galería."],
 kyV:["Video có mã xác thực. Zalo, Messenger nén video sẽ làm mất mã, nên hãy gửi dạng tệp.", "This video has an authentication code. Messaging apps that compress videos remove it, so send it as a file.", "视频带有验证码。会压缩视频的聊天应用会使其丢失，请以文件形式发送。", "인증 코드가 있는 동영상입니다. 메신저가 압축하면 코드가 사라지므로 파일로 보내세요.", "認証コード付きの動画です。圧縮されるとコードが失われるため、ファイルとして送ってください。", "วิดีโอมีรหัสยืนยัน แอปแชตที่บีบอัดจะทำให้รหัสหาย ให้ส่งเป็นไฟล์", "Video memiliki kode autentikasi. Aplikasi pesan yang mengompresnya akan menghapus kode, jadi kirim sebagai file.", "El vídeo tiene un código de autenticación. Las apps que lo comprimen lo eliminan; envíelo como archivo."],
 g8:["Quay video có dấu", "Record a stamped video", "录制带水印的视频", "스탬프 동영상 찍기", "スタンプ付き動画を撮る", "ถ่ายวิดีโอพร้อมตรา", "Rekam video bercap", "Grabar un vídeo con sello"],
-g8d:["Bấm biểu tượng máy quay cạnh hàng mẫu dấu, rồi bấm nút đỏ để quay và dừng. Giờ trên video chạy theo giây, vị trí tự cập nhật khi bạn di chuyển.", "Tap the camcorder icon next to the stamp styles, then the red button to start and stop. The time runs by the second and the location updates as you move.", "点击水印样式旁的摄像机图标，再点红色按钮开始和停止。时间逐秒走动，移动时位置自动更新。", "스탬프 양식 옆 캠코더 아이콘을 누르고 빨간 버튼으로 시작하고 멈추세요. 시간은 초 단위로 흐르고 이동하면 위치가 바뀝니다.", "スタンプの横のビデオアイコンを押し、赤いボタンで開始と停止をします。時刻は秒単位で進み、移動すると位置も更新されます。", "แตะไอคอนกล้องวิดีโอข้างรูปแบบตรา แล้วแตะปุ่มแดงเพื่อเริ่มและหยุด เวลาเดินเป็นวินาทีและตำแหน่งอัปเดตเมื่อเคลื่อนที่", "Ketuk ikon kamera video di samping gaya cap, lalu tombol merah untuk mulai dan berhenti. Jam berjalan per detik dan lokasi diperbarui saat Anda bergerak.", "Pulse el icono de vídeo junto a los sellos y luego el botón rojo para empezar y parar. La hora avanza por segundos y la ubicación se actualiza al moverse."],
+g8d:["Bấm biểu tượng máy quay cạnh hàng mẫu dấu, rồi bấm nút chụp để quay và dừng. Giờ trên video chạy theo giây, vị trí tự cập nhật khi bạn di chuyển.", "Tap the camcorder icon next to the stamp styles, then the shutter button to start and stop. The time runs by the second and the location updates as you move.", "点击水印样式旁的摄像机图标，再点拍摄按钮开始和停止。时间逐秒走动，移动时位置自动更新。", "스탬프 양식 옆 캠코더 아이콘을 누르고 촬영 버튼으로 시작하고 멈추세요. 시간은 초 단위로 흐르고 이동하면 위치가 바뀝니다.", "スタンプの横のビデオアイコンを押し、撮影ボタンで開始と停止をします。時刻は秒単位で進み、移動すると位置も更新されます。", "แตะไอคอนกล้องวิดีโอข้างรูปแบบตรา แล้วแตะปุ่มถ่ายเพื่อเริ่มและหยุด เวลาเดินเป็นวินาทีและตำแหน่งอัปเดตเมื่อเคลื่อนที่", "Ketuk ikon kamera video di samping gaya cap, lalu tombol rana untuk mulai dan berhenti. Jam berjalan per detik dan lokasi diperbarui saat Anda bergerak.", "Pulse el icono de vídeo junto a los sellos y luego el botón de captura para empezar y parar. La hora avanza por segundos y la ubicación se actualiza al moverse."],
 spot:["Vị trí cụ thể", "Exact spot", "具体位置", "상세 위치", "詳細な場所", "จุดที่แน่นอน", "Titik lokasi", "Punto exacto"],
 spotI:["Vị trí cụ thể (tự nhập, ví dụ: tầng 3)", "Exact spot (typed by you, e.g. floor 3)", "具体位置（自行填写，如 3 楼）", "상세 위치(직접 입력, 예: 3층)", "詳細な場所（手入力、例: 3階）", "จุดที่แน่นอน (พิมพ์เอง เช่น ชั้น 3)", "Titik lokasi (isi sendiri, mis. lantai 3)", "Punto exacto (escrito por usted, p. ej. piso 3)"],
 khoa:["Ngày giờ, tọa độ và địa chỉ do ứng dụng tự ghi, không sửa được. Có thể ẩn địa chỉ hoặc tọa độ khi cần riêng tư.", "Date, time, coordinates and address are recorded by the app and can't be edited. You can hide the address or coordinates for privacy.", "日期、时间、坐标和地址由应用自动记录，不能修改。需要保护隐私时可隐藏地址或坐标。", "날짜, 시간, 좌표, 주소는 앱이 기록하며 수정할 수 없습니다. 개인정보를 위해 주소나 좌표를 숨길 수 있습니다.", "日時、座標、住所はアプリが記録し、編集できません。必要なら住所や座標を非表示にできます。", "วันที่ เวลา พิกัด และที่อยู่แอปบันทึกเอง แก้ไขไม่ได้ ซ่อนที่อยู่หรือพิกัดได้เพื่อความเป็นส่วนตัว", "Tanggal, jam, koordinat, dan alamat dicatat aplikasi dan tidak bisa diubah. Alamat atau koordinat bisa disembunyikan demi privasi.", "La app registra fecha, hora, coordenadas y dirección, y no se pueden editar. Puede ocultar la dirección o las coordenadas por privacidad."],
@@ -336,6 +335,7 @@ ft5:["Điện tử","Digital","数码","디지털","デジタル","ดิจิ�
 cText:["Màu chữ","Text colour","文字颜色","글자 색","文字の色","สีตัวอักษร","Warna teks","Color del texto"],
 cAcc:["Màu nhấn","Accent colour","强调色","강조 색","アクセント色","สีเน้น","Warna aksen","Color de acento"],
 cAny:["Chọn màu khác","Pick another colour","选择其他颜色","다른 색 선택","ほかの色を選ぶ","เลือกสีอื่น","Pilih warna lain","Elegir otro color"],
+wm:["Gắn vivuzo.com lên ảnh, video","Add vivuzo.com to photos and videos","在照片和视频上添加 vivuzo.com","사진과 영상에 vivuzo.com 표시","写真と動画に vivuzo.com を表示","ใส่ vivuzo.com บนภาพและวิดีโอ","Tampilkan vivuzo.com di foto dan video","Añadir vivuzo.com a fotos y vídeos"],
 shade:["Nền tối sau chữ","Dark shade behind text","文字后加深色背景","글자 뒤 어두운 배경","文字の背景を暗くする","พื้นหลังเข้มหลังตัวอักษร","Latar gelap di belakang teks","Fondo oscuro tras el texto"],
 lSize:["Cỡ logo","Logo size","标志大小","로고 크기","ロゴの大きさ","ขนาดโลโก้","Ukuran logo","Tamaño del logo"],
 lOp:["Độ đậm logo","Logo opacity","标志不透明度","로고 불투명도","ロゴの濃さ","ความทึบของโลโก้","Kepekatan logo","Opacidad del logo"],
@@ -402,7 +402,7 @@ oCam:["Mở thẳng camera khi vào ứng dụng","Open the camera when the app 
 g0:["Bắt đầu từ trang chủ","Start from the home screen","从首页开始","홈에서 시작하기","ホームから始める","เริ่มจากหน้าแรก","Mulai dari beranda","Empiece por el inicio"],
 g0d:["Chọn việc cần làm, hoặc gõ vào ô tìm kiếm. Đang chụp mà muốn đổi việc khác, bấm Trang chủ ở góc dưới.","Pick what you need or type in the search box. While shooting, tap Home at the bottom to do something else.","选择要做的事，或在搜索框输入。拍摄时点击下方“首页”即可切换。","할 일을 고르거나 검색창에 입력하세요. 촬영 중에는 아래의 홈을 눌러 다른 기능으로 갈 수 있습니다.","やりたいことを選ぶか、検索欄に入力します。撮影中は下の「ホーム」で戻れます。","เลือกสิ่งที่ต้องการ หรือพิมพ์ในช่องค้นหา ขณะถ่ายภาพ แตะหน้าแรกด้านล่างเพื่อทำอย่างอื่น","Pilih yang ingin dilakukan atau ketik di kotak pencarian. Saat memotret, ketuk Beranda di bawah untuk beralih.","Elija lo que necesita o escriba en el buscador. Al fotografiar, pulse Inicio abajo para cambiar de tarea."],
 g1:["Chụp ảnh có dấu","Take a stamped photo","拍摄带水印的照片","스탬프 사진 찍기","スタンプ付きで撮る","ถ่ายภาพพร้อมตรา","Ambil foto bercap","Tomar una foto con sello"],
-g1d:["Bấm nút đỏ. Ảnh tự bay về Album và bạn chụp tiếp được ngay. Cầm ngang máy thì dấu tự xoay theo.","Tap the red button. The photo flies to the Album and you can keep shooting. Turn the phone sideways and the stamp follows.","点击红色按钮，照片自动进入相册，可继续拍摄。横持手机时水印会随之旋转。","빨간 버튼을 누르면 사진이 앨범으로 이동하고 바로 이어서 찍을 수 있습니다. 가로로 들면 스탬프도 회전합니다.","赤いボタンを押すと写真はアルバムへ入り、続けて撮影できます。横向きに持つとスタンプも回転します。","แตะปุ่มสีแดง ภาพจะเข้าอัลบั้มและถ่ายต่อได้ทันที ถือเครื่องแนวนอนตราจะหมุนตาม","Ketuk tombol merah. Foto masuk ke Album dan Anda bisa lanjut memotret. Miringkan ponsel, cap ikut berputar.","Pulse el botón rojo. La foto va al Álbum y puede seguir disparando. Si gira el teléfono, el sello también gira."],
+g1d:["Bấm nút chụp. Ảnh tự bay về Album và bạn chụp tiếp được ngay. Cầm ngang máy thì dấu tự xoay theo.","Tap the shutter button. The photo flies to the Album and you can keep shooting. Turn the phone sideways and the stamp follows.","点击拍摄按钮，照片自动进入相册，可继续拍摄。横持手机时水印会随之旋转。","촬영 버튼을 누르면 사진이 앨범으로 이동하고 바로 이어서 찍을 수 있습니다. 가로로 들면 스탬프도 회전합니다.","撮影ボタンを押すと写真はアルバムへ入り、続けて撮影できます。横向きに持つとスタンプも回転します。","แตะปุ่มถ่าย ภาพจะเข้าอัลบั้มและถ่ายต่อได้ทันที ถือเครื่องแนวนอนตราจะหมุนตาม","Ketuk tombol rana. Foto masuk ke Album dan Anda bisa lanjut memotret. Miringkan ponsel, cap ikut berputar.","Pulse el botón de captura. La foto va al Álbum y puede seguir disparando. Si gira el teléfono, el sello también gira."],
 g2:["Chọn mẫu dấu","Choose a stamp style","选择水印样式","스탬프 양식 선택","スタンプの種類を選ぶ","เลือกรูปแบบตรา","Pilih gaya cap","Elegir el tipo de sello"],
 g2d:["Vuốt hàng nút dưới khung ngắm: Cơ bản, Công việc, Chấm công, Trước / Sau, Một dòng.","Swipe the row under the viewfinder: Basic, Job, Attendance, Before / After, One line.","滑动取景框下方的按钮：基本、工作、考勤、前后对比、单行。","화면 아래 버튼을 밀어 기본, 작업, 출퇴근, 전 / 후, 한 줄 중에서 고르세요.","画面下のボタンから、基本、作業、勤怠、前 / 後、一行を選びます。","ปัดแถวปุ่มใต้ช่องมองภาพ: พื้นฐาน งาน ลงเวลา ก่อน / หลัง บรรทัดเดียว","Geser deretan tombol di bawah bidikan: Dasar, Pekerjaan, Absensi, Sebelum / Sesudah, Satu baris.","Deslice la fila bajo el visor: Básico, Trabajo, Asistencia, Antes / Después, Una línea."],
 g3:["Sửa nội dung và kiểu dấu","Edit the stamp","编辑水印内容和样式","스탬프 내용과 모양 편집","スタンプの内容と見た目を編集","แก้ข้อความและรูปแบบตรา","Ubah isi dan gaya cap","Editar el sello"],
@@ -429,8 +429,8 @@ if(window.NAT?.ios)for(const[k,x]of[["autoPN","Apple"],["erN","iOS"]])S[k]=S[k].
 const NAT=window.NAT||null,loi=(e,w="app")=>NAT?.bao("handled",w,e);
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const sys=(navigator.language||"vi").slice(0,2);
-const st=Object.assign({lang:LK.includes(sys)?sys:"en",slang:"",tpl:"basic",pos:"bl",sPlace:true,sGps:true,job:"",by:"",place:"",note:"",check:"in",stage:"before",logo:"",places:[],rTitle:"",rBy:"",rSum:"",rPer:2,font:0,scale:100,ink:"#ffffff",acc:"#d4291c",shade:true,ls:100,lo:100,ratio:"3:4",ql:3,timer:0,filt:0,vq:720,oMic:true,moCam:false,oGrid:false,oMir:true,oSnd:false,oOrig:false,fnP:"VivuzoStamp",fnJ:false,fnL:false,autoP:true,oTilt:true,after:NAT?"gal":"app",folder:"VivuzoStamp"},store.get("ghidau.v1",{}));
-if("autoS"in st){if(!store.get("ghidau.v1",{}).after)st.after=st.autoS?"gal":"ask";delete st.autoS}
+const st=Object.assign({lang:LK.includes(sys)?sys:"en",slang:"",tpl:"basic",pos:"bl",sPlace:true,sGps:true,job:"",by:"",place:"",note:"",check:"in",stage:"before",logo:"",places:[],rTitle:"",rBy:"",rSum:"",rPer:2,font:0,scale:100,ink:"#ffffff",acc:"#d4291c",shade:true,ls:100,lo:100,ratio:"3:4",ql:3,timer:0,filt:0,vq:720,oMic:true,moCam:false,oGrid:false,oMir:true,oSnd:false,oOrig:false,fnP:"VivuzoStamp",fnJ:false,fnL:false,autoP:true,oTilt:true,wm:true,folder:"VivuzoStamp"},store.get("ghidau.v1",{}));
+delete st.autoS;delete st.after;/* ảnh luôn lưu vào thư viện máy */
 if("size"in st){if(store.get("ghidau.v1",{}).scale==null)st.scale=[80,100,130][st.size]??100;delete st.size}
 delete st.sDate;if(!st.v2){if(st.autoP&&NAT){st.place="";st.places=[]}st.v2=1}
 /* Đổi tên thành Vivuzo Stamp: chỉ đổi khi người dùng vẫn để tên thư mục, tên tệp mặc định cũ. Ảnh đã lưu ở thư mục GhiDau giữ nguyên chỗ */
@@ -486,10 +486,11 @@ function ve(c,W,H,d,fit=1){const st=sx;
   let maxW=Math.min(W-pad*2-4*u,82*u);
   c.save();c.textBaseline="alphabetic";c.lineJoin="round";
   const badge=d.imported?T("imported"):"";
+  let hop=null;/* khung chữ của dấu, để biểu tượng web né */
   if(st.tpl==="mini"){
     maxW=W-pad*2;const s=3.7,line=[t?`${clock(t,z)} ${day(t,z)} ${mg}`.trim():T("noTime"),cx,cu,pl,co,note,badge].filter(Boolean).join("  |  ");
     c.font=font(s,600);const ls=wrap(c,line,maxW),h=ls.length*s*1.4*u+3*u,y=top?0:H-h;
-    if(again(h))return;if(ls.length){c.fillStyle=A;c.fillRect(0,y,W,h);c.fillStyle=OA;ls.forEach((x,i)=>c.fillText(x,pad,y+1.5*u+(i*1.4+1.05)*s*u))}
+    if(again(h))return;if(ls.length){hop=[0,y,W,h];c.fillStyle=A;c.fillRect(0,y,W,h);c.fillStyle=OA;ls.forEach((x,i)=>c.fillText(x,pad,y+1.5*u+(i*1.4+1.05)*s*u))}
   }else if(st.tpl==="work"){
     const rows=[[T("time"),t?`${clock(t,z)}, ${week(t,z)}, ${day(t,z)}${mg?` (${mg})`:""}${cx?". "+cx:""}`:T("noTime")],[T("spot"),st.place],[T("place"),pl],[T("coord"),co],[T("by"),st.by],[T("note"),note],["",badge]].filter(r=>r[1]);
     const w=Math.min(W-pad*2,80*u),s=3.4,ip=2.6*u;c.font=font(s,500);
@@ -498,7 +499,7 @@ function ve(c,W,H,d,fit=1){const st=sx;
     c.font=font(4.6,700);const ti=wrap(c,st.job||T("work"),w-ip*2),hh=ti.length*5.8*u+2.6*u;
     const rh=R.map(r=>Math.max(r.k.length,r.v.length)*s*1.4*u+1*u),h=hh+rh.reduce((a,b)=>a+b,0)+(R.length?2.4*u:0);
     const x=right?W-pad-w:pad,y=top?pad:H-pad-h;
-    if(again(h))return;
+    if(again(h))return;hop=[x,y,w,h];
     c.beginPath();c.roundRect(x,y,w,h,1.6*u);c.clip();c.fillStyle="#fffffff2";c.fillRect(x,y,w,h);c.fillStyle=A;c.fillRect(x,y,w,hh);
     c.fillStyle=OA;ti.forEach((v,i)=>c.fillText(v,x+ip,y+1.3*u+(i*5.8+4.4)*u));
     let yy=y+hh+1.4*u;R.forEach((r,i)=>{c.font=font(s,500);c.fillStyle="#7a5a56";r.k.forEach((v,j)=>c.fillText(v,x+ip,yy+(j*1.4+1.05)*s*u));c.font=font(s,600);c.fillStyle="#241212";r.v.forEach((v,j)=>c.fillText(v,x+ip+lw,yy+(j*1.4+1.05)*s*u));yy+=rh[i]});
@@ -512,7 +513,7 @@ function ve(c,W,H,d,fit=1){const st=sx;
     let h=0,w=0;for(const i of items){c.font=font(i.s,i.w);i.wd=c.measureText(i.x).width+(i.pill?4*u:0);w=Math.max(w,i.wd);i.h=(i.pill?i.s*1.75:i.s*1.22)*u;h+=i.h+i.gap*u}
     if(again(h))return;
     const x=(right?W-pad-w:pad+3*u),y=top?pad:H-pad-h;
-    if(items.length){
+    if(items.length){hop=[x-3*u,y,w+3*u,h];
       const g=c.createLinearGradient(0,top?y+h+12*u:y-12*u,0,top?0:H);g.addColorStop(0,"#24121200");g.addColorStop(.4,"#24121280");g.addColorStop(1,"#241212a6");
       if(st.shade){c.fillStyle=g;top?c.fillRect(0,0,W,y+h+12*u):c.fillRect(0,y-12*u,W,H)}
       c.fillStyle=A;c.fillRect(x-3*u,y,1*u,h);let yy=y;
@@ -520,8 +521,19 @@ function ve(c,W,H,d,fit=1){const st=sx;
     }
   }
   c.restore();
-  if(logo){const m=17*Math.min(W,H)/100*st.ls/100,k=Math.min(m*1.6/logo.width,m/logo.height),lw=logo.width*k,lh=logo.height*k;c.globalAlpha=st.lo/100;c.drawImage(logo,right?pad:W-pad-lw,top?H-pad-lh:pad,lw,lh);c.globalAlpha=1}
+  const tranh=hop?[hop]:[];
+  if(logo){const m=17*Math.min(W,H)/100*st.ls/100,k=Math.min(m*1.6/logo.width,m/logo.height),lw=logo.width*k,lh=logo.height*k;c.globalAlpha=st.lo/100;const lx=right?pad:W-pad-lw,ly=top?H-pad-lh:pad;c.drawImage(logo,lx,ly,lw,lh);c.globalAlpha=1;tranh.push([lx,ly,lw,lh])}
+  if(st.wm!==false)dauWeb(c,W,H,pad,!top,!right,d.chua||0,tranh);/* chua: chừa hàng nút nổi trên khung ngắm */
 }
+/* Biểu tượng Vivuzo và tên web. Chọn chỗ đầu tiên không đè lên chữ của dấu hay logo riêng:
+   góc đối diện dấu, góc cùng mép đó, sát trên/dưới khung dấu, rồi hai góc phía dấu. Hết chỗ thì bỏ, không che bằng chứng. */
+const WM_V=new Path2D("M22 32L42 70C47 80 55 79 59 68C64 54 68 45 74 39");
+function dauWeb(c,W,H,pad,tren,phai,chua,tranh){const h=Math.min(W,H)*.052,ic=h*.76,g=h*.12,chu="vivuzo.com";c.save();c.font=`700 ${h*.52}px ${FF}`;c.textBaseline="middle";c.textAlign="left";
+  const w=g+ic+h*.2+c.measureText(chu).width+h*.3,ben=phai?[W-pad-w,pad]:[pad,W-pad-w],canh=tren?[pad+chua,H-pad-h]:[H-pad-h,pad+chua],ke=tranh.map(b=>tren?b[1]+b[3]+g*3:b[1]-h-g*3);
+  const cho=[canh[0],...ke,canh[1]].flatMap(y=>ben.map(x=>[x,y])).find(([x,y])=>y>=0&&y+h<=H&&tranh.every(([a,b,m,n])=>x>=a+m||x+w<=a||y>=b+n||y+h<=b));
+  if(!cho)return c.restore();const[x,y]=cho;
+  c.fillStyle="#00000073";c.beginPath();c.roundRect(x,y,w,h,h*.26);c.fill();c.fillStyle="#fff";c.fillText(chu,x+g+ic+h*.2,y+h*.54);
+  c.translate(x+g,y+g);c.scale(ic/100,ic/100);c.fillStyle="#FF6A45";c.beginPath();c.roundRect(0,0,100,100,26);c.fill();c.strokeStyle="#fff";c.lineWidth=13;c.lineCap=c.lineJoin="round";c.stroke(WM_V);c.fillStyle="#FFC53D";c.beginPath();c.arc(80,23,8,0,7);c.fill();c.restore()}
 
 /* ---------- Cảnh mẫu ---------- */
 function scene(){const e=$("scene"),W=e.width,H=e.height,c=e.getContext("2d");
@@ -544,7 +556,7 @@ const V=$("video");
 const ro=new ResizeObserver(layout);
 function layout(){const a=$("view"),ap=$("app"),cs=getComputedStyle(ap),aw=a.clientWidth,ah=ap.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-document.querySelector(".top").offsetHeight-$("tabs").offsetHeight-108;if(!aw||ah<60)return;const land=innerWidth>innerHeight&&innerHeight<560,q0=st.ratio.split(":"),r0=q0[0]/q0[1],R=land?1/r0:r0;let w=aw,h=w/R;if(h>ah){h=ah;w=h*R}
   const b=$("box");b.style.width=w+"px";b.style.height=h+"px";$("ov").style.width=w+"px";$("ov").style.height=h+"px";a.style.height=h+"px";$("ov").classList.toggle("thap",h<212);const p=Math.min(devicePixelRatio||1,2.5);for(const i of["scene","over"]){$(i).width=w*p;$(i).height=h*p}scene();draw()}
-function draw(){if(nha)return hero();const o=$("over"),c=o.getContext("2d");c.clearRect(0,0,o.width,o.height);const g=stream?tiltNow():0,sw=g%180,OW=sw?o.height:o.width,OH=sw?o.width:o.height;c.save();c.translate(o.width/2,o.height/2);c.rotate(-g*Math.PI/180);c.translate(-OW/2,-OH/2);stamp(c,OW,OH,{...luc(),giay:vid});c.restore();if(st.oGrid){const W=o.width,H=o.height;c.strokeStyle="#ffffffa0";c.lineWidth=devicePixelRatio||1;c.beginPath();for(const f of[1/3,2/3]){c.moveTo(W*f,0);c.lineTo(W*f,H);c.moveTo(0,H*f);c.lineTo(W,H*f)}c.stroke()}if($("dSty").open)styDraw()}
+function draw(){if(nha)return hero();const o=$("over"),c=o.getContext("2d");c.clearRect(0,0,o.width,o.height);const g=stream?tiltNow():0,sw=g%180,OW=sw?o.height:o.width,OH=sw?o.width:o.height;c.save();c.translate(o.width/2,o.height/2);c.rotate(-g*Math.PI/180);c.translate(-OW/2,-OH/2);stamp(c,OW,OH,{...luc(),giay:vid,chua:o.clientWidth?62*o.width/o.clientWidth:0});c.restore();if(st.oGrid){const W=o.width,H=o.height;c.strokeStyle="#ffffffa0";c.lineWidth=devicePixelRatio||1;c.beginPath();for(const f of[1/3,2/3]){c.moveTo(W*f,0);c.lineTo(W*f,H);c.moveTo(0,H*f);c.lineTo(W,H*f)}c.stroke()}if($("dSty").open)styDraw()}
 /* Safari không có ctx.filter. Pha màu bằng các phép trộn có sẵn (nhanh, chính xác như bộ lọc CSS); riêng đậm màu phải tính từng điểm ảnh.
    Gọi ngay sau khi vẽ ảnh kín khung W × H */
 const coLoc="filter"in CanvasRenderingContext2D.prototype;
@@ -644,18 +656,15 @@ async function render(src,sx,sy,sw,sh,mir,d,first=true,rot=0){await fontReady();
   c.save();if(rot){c.translate(FW/2,FH/2);c.rotate(rot*Math.PI/180);c.translate(-W/2,-H/2)}if(mir){c.translate(W,0);c.scale(-1,1)}if(first)c.filter=FLT[st.filt];c.imageSmoothingQuality="high";c.drawImage(src,sx,sy,sw,sh,0,0,W,H);if(first)locTay(c,st.filt,W,H);c.restore();const raw=document.createElement("canvas");raw.width=FW;raw.height=FH;raw.getContext("2d").drawImage(e,0,0);stamp(c,FW,FH,d);
   let blob=await new Promise(r=>e.toBlob(r,"image/jpeg",jq));if(!blob)throw 0;blob=await kyAnh(await ganExif(blob,d),d);return{raw,blob,th:await nho(e)}}
 let seq=0;
-async function commit(res,d,open=true){const id=Math.max(+now()*100+(seq++%100),(mem[0]?.id||0)+2),p={id,z:d.z,nk:!!d.imported,ky:d.ky?d.ma:"",cho:NAT&&st.after==="gal"?1:0,name:nameOf(d.t||now(),d.z||(d.t?"":mui()),d.dc)+(d.t&&!d.imported?"":"_"+String(id).slice(-5))+".jpg",blob:res.blob,th:res.th,nt:!d.t,note:d.note,ts:d.t?+d.t:0};
+async function commit(res,d,open=true){const id=Math.max(+now()*100+(seq++%100),(mem[0]?.id||0)+2),p={id,z:d.z,nk:!!d.imported,ky:d.ky?d.ma:"",cho:NAT?1:0,name:nameOf(d.t||now(),d.z||(d.t?"":mui()),d.dc)+(d.t&&!d.imported?"":"_"+String(id).slice(-5))+".jpg",blob:res.blob,th:res.th,nt:!d.t,note:d.note,ts:d.t?+d.t:0};
   if(st.place&&!st.places.includes(st.place)){st.places=[st.place,...st.places].slice(0,20);keep();places()}
   if(st.oOrig){const b=await new Promise(r=>res.raw.toBlob(r,"image/jpeg",QL[st.ql][1])).then(b=>b&&ganExif(b,d)).then(b=>b&&kyAnh(b,d,true));if(b)await put({id:id-1,z:p.z,nk:p.nk,cho:p.cho,ky:p.ky,name:p.name.replace(/\.jpg$/,"_goc.jpg"),blob:b,nt:p.nt,note:p.note,ts:p.ts})}
   await put(p);last1={id:p.id,b:{raw:res.raw,d}};const both=()=>{autoSave(p);const g=mem.find(x=>x.id===p.id-1);g&&autoSave(g)};
-  if(open!=="shot"){if(open)show(p,last1.b);if(st.after==="gal")both();return}
-  const c=st.after==="ask"?await askSave(p):st.after;if(c==="bo"){for(const id of[p.id,p.id-1])await drop(id);last1=null;return}if(c==="gal")both();fly(p)}
+  if(open!=="shot"){if(open)show(p,last1.b);both();return}
+  both();fly(p)}
 /* Ảnh vừa chụp còn giữ bản chưa đóng dấu trong bộ nhớ, nên mở lại từ Album vẫn sửa được ghi chú */
 let last1=null;
 async function drop(id){if(!mem.some(x=>x.id===id))return;mem=mem.filter(x=>x.id!==id);grid();try{await tx("readwrite",s=>s.delete(id))}catch{}}
-/* Ảnh đứng yên trên khung ngắm trong lúc hỏi. Đóng bảng mà không chọn thì giữ trong Album, không mất ảnh */
-function askSave(p){return new Promise(ok=>{const f=$("frz"),d=$("dAsk");f.src=url(p);f.hidden=false;$("askR").checked=false;let c="app",chon=false;const pick=v=>()=>{c=v;chon=true;d.close()};$("askY").onclick=pick("gal");$("askA").onclick=pick("app");$("askN").onclick=pick("bo");
-  d.addEventListener("close",()=>{if(chon&&c!=="bo"&&$("askR").checked){st.after=c;keep();setUI()}f.hidden=true;f.removeAttribute("src");ok(c)},{once:true});d.showModal()})}
 function fly(p){const h=$("thumb"),a=$("box").getBoundingClientRect(),b=h.getBoundingClientRect();if(!h.animate||matchMedia("(prefers-reduced-motion:reduce)").matches)return;$("bay")?.remove();const i=new Image;i.id="bay";i.alt="";i.src=url(p);Object.assign(i.style,{left:a.left+"px",top:a.top+"px",width:a.width+"px",height:a.height+"px",transformOrigin:"0 0"});document.body.append(i);
   const go=()=>{const m=i.animate([{transform:"none",opacity:1},{transform:"scale(.92)",opacity:1,offset:.2},{transform:`translate(${b.left-a.left}px,${b.top-a.top}px) scale(${b.width/a.width},${b.height/a.height})`,opacity:.85}],{duration:480,easing:"cubic-bezier(.5,0,.2,1)"});m.onfinish=m.oncancel=()=>{i.remove();h.animate([{transform:"scale(1)"},{transform:"scale(1.18)"},{transform:"scale(1)"}],{duration:220})}};i.decode().then(go,()=>i.remove())}
 /* Ghi một video vừa quay vào Album */
@@ -681,7 +690,7 @@ function pvSet(p){const e=$("pv"),fit=()=>{const w=e.naturalWidth,h=e.naturalHei
 function xemV(p){const v=$("vv");v.pause();v.hidden=!p.v;$("pv").hidden=!!p.v;$("vSave").hidden=!!(p.v&&NAT);if(v._u)URL.revokeObjectURL(v._u);v._u="";v.onerror=null;v.removeAttribute("src");if(!p.v){v.load();return}v.poster=url(p);const hong=()=>{if(cur===p&&$("dView").open)toast(tr("matV"))},n=p.vb?v._u=URL.createObjectURL(p.vb):NAT?.nguon(p.uri)||"";if(n.then)n.then(u=>{if(cur===p&&$("dView").open){v.src=u;v.onerror=hong}},hong);else{v.src=n;v.onerror=hong}}
 function show(p,b=null){cur=p;base=b;pvSet(p);$("vT").textContent=p.nt?tr("noTime"):p.ts?`${day(new Date(p.ts),p.z)} ${clock(new Date(p.ts),p.z)}`:p.name.slice(7,22).replace(/(\d{4})(\d\d)(\d\d)_(\d\d)(\d\d).*/,"$3/$2/$1 $4:$5");$("vK").hidden=!p.ky;$("vK").textContent=tr(p.v?"kyV":"kyN");xemV(p);$("vH").textContent=NAT?tr("delN"):tr("hold");$("vnW").hidden=!b;$("vNote").value=b?b.d.note:"";arm(false);if(!$("dView").open)$("dView").showModal()}
 let armed=false;function arm(v){armed=v;$("vDel").textContent=tr(v?"del2":"del")}
-$("vNote").onchange=async()=>{if(!base)return;const b=base,p=cur;b.d.note=$("vNote").value.trim();b.d.sua=+now();const r=await render(b.raw,0,0,b.raw.width,b.raw.height,false,b.d,false);const n={...p,blob:r.blob,th:r.th,url:null,urlT:null,note:b.d.note};if(cur===p){cur=n;$("pv").src=url(n)}await put(n);if(n.uri||st.after==="gal")autoSave(n)};
+$("vNote").onchange=async()=>{if(!base)return;const b=base,p=cur;b.d.note=$("vNote").value.trim();b.d.sua=+now();const r=await render(b.raw,0,0,b.raw.width,b.raw.height,false,b.d,false);const n={...p,blob:r.blob,th:r.th,url:null,urlT:null,note:b.d.note};if(cur===p){cur=n;$("pv").src=url(n)}await put(n);autoSave(n)};
 $("vDel").onclick=async()=>{if(!armed)return arm(true);const p=cur;mem=mem.filter(x=>x.id!==p.id);grid();$("dView").close();try{await tx("readwrite",s=>s.delete(p.id))}catch{}};
 let dl=null;const dlReady=Promise.resolve(window.claude?.use?.("downloads")).then(d=>dl=d).catch(()=>{});
 async function saveFile(blob,name){try{if(NAT){await NAT.save(blob,name,st.folder);return toast(tr(NAT.ios&&!/^(image|video)\//.test(blob.type)?"savedF":"saved"))}if(window.claude?.use){if(!dl)await Promise.race([dlReady,new Promise(r=>setTimeout(r,4000))]);if(!dl)throw 0;await dl.save({filename:name,data:blob})}else{const a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),60000)}toast(tr("saved"))}catch(e){loi(e);toast(tr("fail"))}}
@@ -759,11 +768,11 @@ function setUI(){
   swatch($("cInk"),INKS,"ink");swatch($("cAcc"),ACCS,"acc");
   for(const[i,k]of[["scl","scale"],["ls","ls"],["lo","lo"]]){$(i).value=st[k];$({scl:"scV",ls:"lsV",lo:"loV"}[i]).textContent=st[k]+"%"}
   $("logoW").hidden=!st.logo;
-  btns($("ratio"),RT.map(k=>[k,k]),()=>st.ratio,v=>{st.ratio=v;layout()},k=>k);btns($("timer"),[0,3,5,10].map(k=>[k,k]),()=>st.timer,v=>st.timer=v,k=>k?k+" s":tr("toff"));btns($("after"),["gal","ask","app"].map(k=>[k,"af_"+k]),()=>st.after,v=>st.after=v);btns($("vq"),[720,1080].map(k=>[k,k]),()=>st.vq,v=>st.vq=v,k=>k+"p");btns($("filt"),FLT.map((_,i)=>[i,"fl"+i]),()=>st.filt,v=>st.filt=v);
+  btns($("ratio"),RT.map(k=>[k,k]),()=>st.ratio,v=>{st.ratio=v;layout()},k=>k);btns($("timer"),[0,3,5,10].map(k=>[k,k]),()=>st.timer,v=>st.timer=v,k=>k?k+" s":tr("toff"));btns($("vq"),[720,1080].map(k=>[k,k]),()=>st.vq,v=>st.vq=v,k=>k+"p");btns($("filt"),FLT.map((_,i)=>[i,"fl"+i]),()=>st.filt,v=>st.filt=v);
   {const l=st.tpl==="check"?["in","out"]:st.tpl==="stage"?["before","during","after"]:null,k=st.tpl==="check"?"check":"stage",b=$("qS");b.hidden=!l;if(l){b.textContent=tr(st[k]);b.ariaLabel=tr(st.tpl)+": "+tr(st[k]);b.onclick=()=>{st[k]=l[(l.indexOf(st[k])+1)%l.length];keep();ui();draw()}}}
   $("ql").replaceChildren(...QL.map(([m],i)=>{const o=document.createElement("option");o.value=i;o.textContent=`${tr("ql"+i)}, ${m} × ${m*3/4}`;return o}));$("ql").value=st.ql;
   $("qR").textContent=st.ratio;$("qR").ariaLabel=tr("ratio");$("qT").lastChild.textContent=st.timer?st.timer+" s":"";$("qT").ariaLabel=tr("timer");$("qT").setAttribute("aria-pressed",!!st.timer);$("qG").ariaLabel=tr("grid");$("qG").setAttribute("aria-pressed",st.oGrid);$("qF").lastChild.textContent=st.filt?tr("fl"+st.filt):"";$("qF").ariaLabel=tr("filt");$("qF").setAttribute("aria-pressed",!!st.filt);
-  for(const i of["shade","oGrid","oMir","oSnd","oOrig","fnJ","fnL","autoP","oTilt","oMic","moCam"])$(i).checked=st[i];V.style.filter=$("scene").style.filter=FLT[st.filt];$("fnX").textContent=nameOf(now(),mui(),luc().dc)+".jpg"}
+  for(const i of["shade","wm","oGrid","oMir","oSnd","oOrig","fnJ","fnL","autoP","oTilt","oMic","moCam"])$(i).checked=st[i];V.style.filter=$("scene").style.filter=FLT[st.filt];$("fnX").textContent=nameOf(now(),mui(),luc().dc)+".jpg"}
 const cyc=(k,l)=>{st[k]=l[(l.indexOf(st[k])+1)%l.length];keep();setUI();layout()};
 function places(){$("places").replaceChildren(...st.places.map(v=>{const o=document.createElement("option");o.value=v;return o}))}
 function ui(){document.documentElement.lang=st.lang;document.querySelectorAll("[data-t]").forEach(e=>e.textContent=tr(e.dataset.t));document.querySelectorAll("[data-a]").forEach(e=>e.ariaLabel=tr(e.dataset.a));
@@ -777,9 +786,9 @@ for(const i of["sPlace","sGps"]){$(i).checked=st[i];$(i).onchange=()=>{st[i]=$(i
 $("lang").onchange=()=>{st.lang=$("lang").value;keep();ui();draw()};$("slang").onchange=()=>{st.slang=$("slang").value;keep();draw();addr()};
 $("qR").onclick=()=>cyc("ratio",RT);$("qT").onclick=()=>cyc("timer",[0,3,5,10]);$("qG").onclick=()=>cyc("oGrid",[false,true]);$("qF").onclick=()=>cyc("filt",[0,1,2,3,4]);
 for(const[i,k]of[["scl","scale"],["ls","ls"],["lo","lo"]])$(i).oninput=()=>{st[k]=+$(i).value;keep();$({scl:"scV",ls:"lsV",lo:"loV"}[i]).textContent=st[k]+"%";draw()};
-for(const i of["shade","oGrid","oMir","oSnd","oOrig","fnJ","fnL","autoP","oTilt","oMic","moCam"])$(i).onchange=()=>{st[i]=$(i).checked;keep();setUI();draw();if(i==="autoP"){hen=0;addr();draw()}};
+for(const i of["shade","wm","oGrid","oMir","oSnd","oOrig","fnJ","fnL","autoP","oTilt","oMic","moCam"])$(i).onchange=()=>{st[i]=$(i).checked;keep();setUI();draw();if(i==="autoP"){hen=0;addr();draw()}};
 $("folder").value=st.folder;$("folder").oninput=()=>{st.folder=$("folder").value.trim()||"VivuzoStamp";keep()};$("fnP").value=st.fnP;$("fnP").oninput=()=>{st.fnP=$("fnP").value;keep();$("fnX").textContent=nameOf(now(),mui(),luc().dc)+".jpg"};$("ql").onchange=()=>{st.ql=+$("ql").value;keep()};
-$("styB").onclick=()=>{$("dEdit").close();$("dSty").showModal();setUI();styDraw()};$("styR").onclick=()=>{Object.assign(st,{font:0,scale:100,ink:"#ffffff",acc:RED,shade:true,ls:100,lo:100,pos:"bl"});keep();ui();draw()};
+$("styB").onclick=()=>{$("dEdit").close();$("dSty").showModal();setUI();styDraw()};$("styR").onclick=()=>{Object.assign(st,{font:0,scale:100,ink:"#ffffff",acc:RED,shade:true,wm:true,ls:100,lo:100,pos:"bl"});keep();ui();draw()};
 const GI=[["g0","M3 11.500 12 4l9 7.500M5.500 10v10h13V10M10 20v-6h4v6"],["g1","M4 8h3l2-3h6l2 3h3v11H4zM8.500 13a3.500 3.500 0 1 0 7 0 3.500 3.500 0 0 0-7 0"],["g8","M3 7h12v10H3zM15 11l6-4v10l-6-4z"],["g2","M4 6h16v5H4zM4 15h7v3H4zM15 15h5v3h-5z"],["g3","M4 20h4L19 9l-4-4L4 16zM13 7l4 4","edit"],["g4","M3 4h18v16H3zM4 17l5-5 4 4 3-3 4 4","album"],["g5","M6 3h8l5 5v13H6zM9 12h7M9 16h5","rep"],["g6","M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M8 9h8M8 12h8M8 15h5","toolsB"],["g7","M12 8v5M12 16.500v.1M12 3l9.500 17h-19z"]];
 function guide(){$("gl").replaceChildren(...GI.map(([k,d,to])=>{const li=document.createElement("li"),b=document.createElement("b"),p=document.createElement("p");li.innerHTML=`<span class="ph"><svg class="i" viewBox="0 0 24 24"><path d="${d}"/></svg></span>`;b.textContent=tr(k);p.textContent=tr(k+"d");li.append(b,p);if(to){const t=document.createElement("button");t.textContent=tr("gTry");t.onclick=()=>{$("dGuide").close();if(to==="rep")$("album").click();if(to==="edit"&&nha)vaoCam(false);$(to).click()};li.append(t)}return li}));store.set("ghidau.huongdan",1);$("dGuide").showModal()}
 $("help").onclick=guide;$("gOk").onclick=()=>$("dGuide").close();
