@@ -60,7 +60,7 @@ for d, n in dict(mdpi=48, hdpi=72, xhdpi=96, xxhdpi=144, xxxhdpi=192).items():
 x = '<?xml version="1.0" encoding="utf-8"?>\n<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@color/nen_bieu_tuong"/><foreground android:drawable="@mipmap/ic_launcher_foreground"/></adaptive-icon>\n'
 (R / "mipmap-anydpi-v26").mkdir(exist_ok=True)
 for t in ("ic_launcher", "ic_launcher_round"): (R / f"mipmap-anydpi-v26/{t}.xml").write_text(x)
-(R / "values/nen_bieu_tuong.xml").write_text('<?xml version="1.0" encoding="utf-8"?>\n<resources><color name="nen_bieu_tuong">#D4291C</color></resources>\n')
+(R / "values/nen_bieu_tuong.xml").write_text('<?xml version="1.0" encoding="utf-8"?>\n<resources><color name="nen_bieu_tuong">#0C8582</color></resources>\n')
 for f in R.glob("drawable*/splash.png"):
     z = Image.open(f).size; c = Image.new("RGB", z, "#241212"); q = min(z) // 4; l = src.resize((q, q), Image.LANCZOS); c.paste(l, ((z[0] - q) // 2, (z[1] - q) // 2), l); c.save(f)
 print("Đã dựng dự án Android", B, K, "bản thử" if THU else "")

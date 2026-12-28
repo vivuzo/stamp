@@ -1,5 +1,5 @@
 /**
- * Nhận báo lỗi của Nhẹ Tênh và Ghi Dấu, ghi vào Google Sheet và gộp các lỗi giống nhau.
+ * Nhận báo lỗi của Nhẹ Tênh và Vivuzo Stamp, ghi vào Google Sheet và gộp các lỗi giống nhau.
  * Mỗi ứng dụng có tab tổng hợp riêng để hai tác vụ sửa lỗi không lẫn nhau.
  * Địa chỉ này công khai, nên mọi nội dung nhận được đều là dữ liệu chưa tin cậy.
  */

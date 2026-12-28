@@ -1,2 +1,4 @@
 - Sửa lỗi giờ trên ảnh có thể chậm vài giây đến một phút khi mạng chặn máy chủ giờ.
 - Chuyển địa chỉ cập nhật sang kho mới của Vivuzo.
+- Ứng dụng đổi tên thành Vivuzo Stamp, có logo mới. Cài đè lên bản cũ, ảnh và tài liệu vẫn còn.
+- Ảnh, video, PDF mới lưu vào thư mục VivuzoStamp. Tệp cũ vẫn ở thư mục GhiDau.

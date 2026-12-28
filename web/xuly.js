@@ -1,4 +1,4 @@
-/* Ghi Dấu: lõi xử lý ảnh giấy tờ. Cùng một tệp chạy ở luồng nền (Worker) và ở trang chính khi máy cũ không có OffscreenCanvas. */
+/* Vivuzo Stamp: lõi xử lý ảnh giấy tờ. Cùng một tệp chạy ở luồng nền (Worker) và ở trang chính khi máy cũ không có OffscreenCanvas. */
 (()=>{
 const nen=typeof WorkerGlobalScope!=="undefined";
 const mk=(w,h)=>{w=Math.max(1,Math.round(w));h=Math.max(1,Math.round(h));if(nen)return new OffscreenCanvas(w,h);const c=document.createElement("canvas");c.width=w;c.height=h;return c};

@@ -1,5 +1,5 @@
 
-// ===== Ghi Dấu: phần riêng cho iPhone. dung.py nối tệp này vào AppDelegate.swift để khỏi sửa danh sách tệp của Xcode =====
+// ===== Vivuzo Stamp: phần riêng cho iPhone. dung.py nối tệp này vào AppDelegate.swift để khỏi sửa danh sách tệp của Xcode =====
 import AVFoundation
 import CoreLocation
 import CoreMotion
@@ -176,13 +176,13 @@ class GhiDauPlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate {
     // MARK: Lưu: ảnh, video vào ứng dụng Ảnh; PDF, Word vào ứng dụng Tệp
 
     @objc func save(_ call: CAPPluginCall) {
-        let mime = call.getString("mime") ?? "", muc = Self.sach(call.getString("folder"), "GhiDau")
+        let mime = call.getString("mime") ?? "", muc = Self.sach(call.getString("folder"), "VivuzoStamp")
         guard mime.hasPrefix("image/") || mime.hasPrefix("video/") else {
             io.async {
                 do {
                     let q = FileManager.default, d = q.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent(muc)
                     try q.createDirectory(at: d, withIntermediateDirectories: true)
-                    let ten = Self.sach(call.getString("name"), "GhiDau") as NSString
+                    let ten = Self.sach(call.getString("name"), "VivuzoStamp") as NSString
                     var o = d.appendingPathComponent(ten as String), i = 1
                     while q.fileExists(atPath: o.path) {
                         o = d.appendingPathComponent("\(ten.deletingPathExtension)_\(i)" + (ten.pathExtension.isEmpty ? "" : "." + ten.pathExtension))
@@ -201,7 +201,7 @@ class GhiDauPlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate {
                     return
                 }
                 do {
-                    let f = try Self.datTen(call.getString("id"), call.getString("name"), mime.hasPrefix("video/") ? "GhiDau.mp4" : "GhiDau.jpg")
+                    let f = try Self.datTen(call.getString("id"), call.getString("name"), mime.hasPrefix("video/") ? "VivuzoStamp.mp4" : "VivuzoStamp.jpg")
                     // Chỉ được cấp quyền giới hạn thì iOS không cho tạo album, ảnh vẫn vào thư viện
                     let album = q == .authorized ? try? Self.album(muc) : nil
                     var id = ""
@@ -240,7 +240,7 @@ class GhiDauPlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate {
             return
         }
         do {
-            let o = try (d ?? ngan("xem")).appendingPathComponent(sach(r.originalFilename, "GhiDau.mp4")), c = PHAssetResourceRequestOptions()
+            let o = try (d ?? ngan("xem")).appendingPathComponent(sach(r.originalFilename, "VivuzoStamp.mp4")), c = PHAssetResourceRequestOptions()
             c.isNetworkAccessAllowed = true
             PHAssetResourceManager.default().writeData(for: r, toFile: o, options: c) { e in xong(e.map { .failure($0) } ?? .success(o)) }
         } catch { xong(.failure(error)) }
@@ -272,7 +272,7 @@ class GhiDauPlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate {
 
     @objc func share(_ call: CAPPluginCall) {
         io.async {
-            do { self.bang([try Self.datTen(call.getString("id"), call.getString("name"), "GhiDau")], call) } catch { call.reject("Không chia sẻ được", nil, error) }
+            do { self.bang([try Self.datTen(call.getString("id"), call.getString("name"), "VivuzoStamp")], call) } catch { call.reject("Không chia sẻ được", nil, error) }
         }
     }
 
@@ -290,7 +290,7 @@ class GhiDauPlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate {
                         Self.layRa(u, con) { kq = $0; cho.signal() }
                         cho.wait()
                         ra.append(try kq.get())
-                    } else { ra.append(try Self.datTen(x["id"] as? String, x["name"] as? String, "GhiDau.jpg", d)) }
+                    } else { ra.append(try Self.datTen(x["id"] as? String, x["name"] as? String, "VivuzoStamp.jpg", d)) }
                 }
                 self.bang(ra, call)
             } catch { call.reject("Không chia sẻ được", nil, error) }
@@ -300,7 +300,7 @@ class GhiDauPlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate {
     @objc func print(_ call: CAPPluginCall) {
         io.async {
             do {
-                let f = try Self.datTen(call.getString("id"), call.getString("name"), "GhiDau.pdf")
+                let f = try Self.datTen(call.getString("id"), call.getString("name"), "VivuzoStamp.pdf")
                 DispatchQueue.main.async {
                     let p = UIPrintInteractionController.shared, i = UIPrintInfo(dictionary: nil)
                     i.jobName = f.lastPathComponent
