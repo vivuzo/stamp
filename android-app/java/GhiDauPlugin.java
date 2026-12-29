@@ -702,7 +702,10 @@ public class GhiDauPlugin extends Plugin implements LocationListener {
                     coAnh = true;
                     String id = x.getString("id");
                     if (!id.matches("[A-Za-z0-9_]{1,60}")) throw new IOException("id");
-                    File o = new File(d, sach(x.getString("name"), "VivuzoStamp.jpg"));
+                    String ten = sach(x.getString("name"), "VivuzoStamp.jpg");
+                    File o = new File(d, ten);
+                    // Hai ảnh chụp trong cùng một giây có thể trùng tên
+                    for (int j = 2, c = ten.lastIndexOf('.'); o.exists(); j++) o = new File(d, c < 0 ? ten + "_" + j : ten.substring(0, c) + "_" + j + ten.substring(c));
                     if (!new File(thuMuc(), id).renameTo(o)) throw new IOException("rename");
                     Uri u = FileProvider.getUriForFile(getContext(), getContext().getPackageName() + ".fileprovider", o);
                     us.add(u);

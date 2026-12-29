@@ -21,7 +21,7 @@ if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.protot
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Be Vietnam Pro",system-ui,"Noto Sans",sans-serif;overflow:hidden}
 button,input,select,textarea{font:inherit;color:inherit}
-button{border:0;background:none;cursor:pointer;touch-action:manipulation;min-height:48px;min-width:44px;padding:0 12px;border-radius:12px}
+button{border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;min-height:48px;min-width:44px;padding:0 12px;border-radius:12px}
 button:not(:disabled):not(#shot):not(#cS):active{opacity:.7}
 .k{--bg:var(--card);background:var(--card);border-radius:20px;padding:4px 16px 16px}.k:empty{display:none}#home,#dSet,#dTools{--bg:var(--page)}
 :focus-visible{outline:3px solid var(--redink);outline-offset:2px}
@@ -40,7 +40,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .ov{position:absolute;inset:0;margin:auto;pointer-events:none}.ov>*{pointer-events:auto}.thap .zoom{top:58px;gap:3px}.thap .zoom button{width:36px;height:36px;min-width:36px;min-height:36px}
 .box{position:absolute;overflow:hidden;inset:0;margin:auto}
 .box>*{position:absolute;inset:0;width:100%;height:100%}
-video{object-fit:cover}#frz{object-fit:contain;background:#0f2424}#bay{position:fixed;z-index:8;object-fit:cover;pointer-events:none;border-radius:6px;box-shadow:0 6px 24px #0006}
+#chop{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}video{object-fit:cover}#frz{object-fit:contain;background:#0f2424}#bay{position:fixed;z-index:8;object-fit:cover;pointer-events:none;border-radius:6px;box-shadow:0 6px 24px #0006}
 .zoom{position:absolute;right:10px;top:max(64px,calc(50% - 72px));display:flex;flex-direction:column;gap:8px}
 .zoom button{width:44px;height:44px;min-height:44px;background:#0f2424b8;color:#fff;border-radius:50%;padding:0;font-size:14px;font-weight:600}
 .zoom [aria-pressed=true]{background:#fff;color:#0f2424}.zoom small{display:block;font-size:11px;line-height:1;font-weight:600;letter-spacing:-.3px}.zoom button{line-height:1.15}
@@ -57,7 +57,7 @@ video{object-fit:cover}#frz{object-fit:contain;background:#0f2424}#bay{position:
 <button id="flip" hidden><svg class="i" viewBox="0 0 24 24"><path d="M4 9a8 8 0 0 1 14-3l2 2M20 3v5h-5M20 15a8 8 0 0 1-14 3l-2-2M4 21v-5h5"/></svg></button>
 <button id="gps"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-11a7 7 0 0 0-14 0c0 4.800 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></svg></button>
 </header>
-<main class="view" id="view"><div class="box" id="box"><canvas id="scene"></canvas><video id="video" playsinline muted hidden></video><canvas id="over"></canvas><img id="frz" alt="" hidden></div>
+<main class="view" id="view"><div class="box" id="box"><canvas id="scene"></canvas><video id="video" playsinline muted hidden></video><canvas id="over"></canvas><img id="frz" alt="" hidden><div id="chop"></div></div>
 <div class="ov" id="ov"><p class="hint" id="hint" style="margin:0"></p>
 <div class="qk"><button id="qS"></button><button id="qR"></button><button id="qT"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span></span></button><button id="qG"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 9.300h16M4 14.700h16M9.300 4v16M14.700 4v16"/></svg></button><button id="qF"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="5"/><circle cx="8.500" cy="15" r="5"/><circle cx="15.500" cy="15" r="5"/></svg><span></span></button></div><div id="count" hidden></div><div id="vT0" role="timer" hidden></div>
 <div class="zoom" id="zoom" hidden><button data-z="3">3×</button><button data-z="2">2×</button><button data-z="1" aria-pressed="true">1×</button><button data-z="" id="zW" hidden></button></div><div id="zM" aria-hidden="true"></div></div></main>
@@ -687,17 +687,20 @@ let aS=null,aX=false;function aUI(){for(const[id,n]of nut){const k=aS?aS.indexOf
 function chonA(id){const k=aS.indexOf(id);k<0?aS.push(id):aS.splice(k,1);aX=false;aUI()}
 const p2=n=>String(n).padStart(2,"0"),clean=x=>x.normalize("NFC").replace(/[^\p{L}\p{M}\p{N}]+/gu,"_").replace(/^_+|_+$/g,"").slice(0,40);
 const dau=(t,z)=>{const[a,b,c,d,e,f]=tach(t,z).map(p2);return `${a}${b}${c}_${d}${e}${f}`};
-const nameOf=(t,z,dc)=>[clean(st.fnP)||"VivuzoStamp",dau(t,z),st.fnJ&&clean(st.job),st.fnL&&clean([st.place,dc].filter(Boolean).join("_"))].filter(Boolean).join("_");
+const nameOf=(t,z,dc,s=st)=>[clean(s.fnP)||"VivuzoStamp",dau(t,z),s.fnJ&&clean(s.job),s.fnL&&clean([s.place,dc].filter(Boolean).join("_"))].filter(Boolean).join("_");
 
 /* ---------- Chụp, đóng dấu ---------- */
 let cur=null,base=null;
-async function render(src,sx,sy,sw,sh,mir,d,first=true,rot=0){await fontReady();const[mx,jq]=QL[st.ql],k=Math.min(1,(first?mx:1e5)/Math.max(sw,sh)),W=Math.round(sw*k),H=Math.round(sh*k),e=document.createElement("canvas");const o9=rot%180,FW=o9?H:W,FH=o9?W:H;e.width=FW;e.height=FH;const c=e.getContext("2d");
-  c.save();if(rot){c.translate(FW/2,FH/2);c.rotate(rot*Math.PI/180);c.translate(-W/2,-H/2)}if(mir){c.translate(W,0);c.scale(-1,1)}if(first)c.filter=FLT[st.filt];c.imageSmoothingQuality="high";c.drawImage(src,sx,sy,sw,sh,0,0,W,H);if(first)locTay(c,st.filt,W,H);c.restore();const raw=document.createElement("canvas");raw.width=FW;raw.height=FH;raw.getContext("2d").drawImage(e,0,0);stamp(c,FW,FH,d);
+/* Ảnh vừa chụp có khi phải đợi tới lượt, nên lấy cài đặt lúc bấm máy (d.st), không lấy cài đặt hiện tại */
+async function render(src,sx,sy,sw,sh,mir,d,first=true,rot=0){await fontReady();const cs=first&&d.st||st,[mx,jq]=QL[cs.ql??st.ql],k=Math.min(1,(first?mx:1e5)/Math.max(sw,sh)),W=Math.round(sw*k),H=Math.round(sh*k),e=document.createElement("canvas");const o9=rot%180,FW=o9?H:W,FH=o9?W:H;e.width=FW;e.height=FH;const c=e.getContext("2d");
+  c.save();if(rot){c.translate(FW/2,FH/2);c.rotate(rot*Math.PI/180);c.translate(-W/2,-H/2)}if(mir){c.translate(W,0);c.scale(-1,1)}if(first)c.filter=FLT[cs.filt];c.imageSmoothingQuality="high";c.drawImage(src,sx,sy,sw,sh,0,0,W,H);if(first)locTay(c,cs.filt,W,H);c.restore();const raw=document.createElement("canvas");raw.width=FW;raw.height=FH;raw.getContext("2d").drawImage(e,0,0);stamp(c,FW,FH,d);
   let blob=await new Promise(r=>e.toBlob(r,"image/jpeg",jq));if(!blob)throw 0;blob=await kyAnh(await ganExif(blob,d),d);return{raw,blob,th:await nho(e)}}
 let seq=0;
-async function commit(res,d,open=true){const id=Math.max(+now()*100+(seq++%100),(mem[0]?.id||0)+2),p={id,z:d.z,nk:!!d.imported,ky:d.ky?d.ma:"",cho:NAT?1:0,name:nameOf(d.t||now(),d.z||(d.t?"":mui()),d.dc)+(d.t&&!d.imported?"":"_"+String(id).slice(-5))+".jpg",blob:res.blob,th:res.th,nt:!d.t,note:d.note,ts:d.t?+d.t:0};
+async function commit(res,d,open=true){const cs=d.st||st,id=Math.max(+now()*100+(seq++%100),(mem[0]?.id||0)+2),p={id,z:d.z,nk:!!d.imported,ky:d.ky?d.ma:"",cho:NAT?1:0,name:nameOf(d.t||now(),d.z||(d.t?"":mui()),d.dc,cs)+(d.t&&!d.imported?"":"_"+String(id).slice(-5))+".jpg",blob:res.blob,th:res.th,nt:!d.t,note:d.note,ts:d.t?+d.t:0};
+  /* Chụp liên tiếp trong cùng một giây thì thêm số cho khỏi trùng tên */
+  {const a=p.name.slice(0,-4),co=new Set(mem.map(x=>x.name));for(let i=2;co.has(p.name);i++)p.name=`${a}_${i}.jpg`}
   if(st.place&&!st.places.includes(st.place)){st.places=[st.place,...st.places].slice(0,20);keep();places()}
-  if(st.oOrig){const b=await new Promise(r=>banGoc(res.raw).toBlob(r,"image/jpeg",QL[st.ql][1])).then(b=>b&&ganExif(b,d)).then(b=>b&&kyAnh(b,d,true));if(b)await put({id:id-1,z:p.z,nk:p.nk,cho:p.cho,ky:p.ky,name:p.name.replace(/\.jpg$/,"_goc.jpg"),blob:b,nt:p.nt,note:p.note,ts:p.ts})}
+  if(cs.oOrig){const b=await new Promise(r=>banGoc(res.raw).toBlob(r,"image/jpeg",QL[cs.ql][1])).then(b=>b&&ganExif(b,d)).then(b=>b&&kyAnh(b,d,true));if(b)await put({id:id-1,z:p.z,nk:p.nk,cho:p.cho,ky:p.ky,name:p.name.replace(/\.jpg$/,"_goc.jpg"),blob:b,nt:p.nt,note:p.note,ts:p.ts})}
   await put(p);last1={id:p.id,b:{raw:res.raw,d}};const both=()=>{autoSave(p);const g=mem.find(x=>x.id===p.id-1);g&&autoSave(g)};
   if(open!=="shot"){if(open)show(p,last1.b);both();return}
   both();fly(p)}
@@ -713,16 +716,26 @@ let asQ=Promise.resolve();const autoSave=p=>{if(!NAT||p.v)return;p.dl=true;if(cu
 /* Tiếng chụp tạo bằng âm thanh ngắn, không cần tệp */
 let ac=null;function click(){if(!st.oSnd)return;try{ac||=new AudioContext;ac.resume();for(const t of[0,.07]){const n=ac.createBufferSource(),b=ac.createBuffer(1,ac.sampleRate*.03,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**3*.5;n.buffer=b;n.connect(ac.destination);n.start(ac.currentTime+t)}}catch{}}
 let cd=0;function countdown(n){return new Promise(ok=>{const e=$("count");e.hidden=false;const end=v=>{clearInterval(cd);cd=0;e.hidden=true;countdown.stop=null;ok(v)};countdown.stop=()=>end(false);e.textContent=n;cd=setInterval(()=>{--n?e.textContent=n:end(true)},1000)})}
+/* Khung ngắm chớp ngay khi bấm máy, để người dùng biết đã chụp dù điện thoại đang tắt tiếng */
+const chop=()=>$("chop").animate?.([{opacity:0},{opacity:.8,offset:.3},{opacity:0}],{duration:180});
+/* Ảnh từ camera gốc đóng dấu và lưu lần lượt ở phía sau, nút chụp nhận tiếp được ngay. Chờ quá 3 tấm thì đợi bớt cho nhẹ bộ nhớ */
+let xuLy=Promise.resolve(),soCho=0;
 async function shoot(){
-  if(!coMay()){if(!noLive){try{await live();return}catch(e){off();noLive=true}}$("cam").click();return}
-  if(st.timer&&!(await countdown(st.timer)))return;if(!coMay())return;click();
+  if(!coMay()){if(noLive)return $("cam").click();try{await live()}catch(e){off();noLive=true;return $("cam").click()}
+    /* Camera vừa bị ngắt, ví dụ ứng dụng khác lấy mất: mở lại rồi chụp luôn, không bắt bấm lần hai */
+    if(!NAT||vid||!coMay())return}
+  if(st.timer&&!(await countdown(st.timer)))return;if(!coMay())return;click();chop();
   /* Chốt hướng cầm máy, camera, khung hình và bấm máy ngay lúc chạm nút: chờ giờ và ảnh tĩnh mất một nhịp, người dùng có thể đã xoay máy hoặc rời màn hình */
-  const mir=facing==="user"&&st.oMir,goc=tiltNow(),goc0=!!may,b=$("box"),R=b.clientWidth/b.clientHeight,tam=goc0?NAT.may.chup():null;tam?.catch(()=>{});
-  await Promise.race([dongGio(),new Promise(r=>setTimeout(r,400))]);const d={...luc(),st:{...st,logo:""},logo};let nguon=V,vw=V.videoWidth,vh=V.videoHeight;
-  /* Camera gốc chụp lỗi thì chuyển sang cách qua WebView cho các lần sau */
-  if(goc0)try{nguon=await createImageBitmap(await tam);vw=nguon.width;vh=nguon.height}catch(e){if(may){mayHong=true;live().catch(off)}throw e}
-  let w=vw,h=w/R;if(h>vh){h=vh;w=h*R}if(!goc0){w/=zoom;h/=zoom}
-  if(!goc0&&zoom>1&&NAT){const a=await anhTinh(vw,vh);if(a){const k=Math.min(a.width/vw,a.height/vh);nguon=a;w*=k;h*=k;vw=a.width;vh=a.height}}
+  const mir=facing==="user"&&st.oMir,goc=tiltNow(),b=$("box"),R=b.clientWidth/b.clientHeight,tam=may?NAT.may.chup():null;let goc0=!!may;tam?.catch(()=>{});
+  await Promise.race([dongGio(),new Promise(r=>setTimeout(r,400))]);let d={...luc(),st:{...st,logo:""},logo};
+  /* Camera gốc chụp lỗi thì chuyển sang cách qua WebView cho các lần sau, và chụp lại luôn tấm này */
+  let tep;if(goc0)try{tep=await tam}catch(e){if(!may)throw e;loi(e);mayHong=true;await live();if(!stream)throw e;goc0=false;d={...d,...luc()}}
+  let nguon=V,vw=V.videoWidth,vh=V.videoHeight;const cat=()=>{let w=vw,h=w/R;if(h>vh){h=vh;w=h*R}return[w,h]};
+  if(goc0){
+    soCho++;xuLy=xuLy.then(async()=>{const i=await createImageBitmap(tep).catch(e=>{if(may){mayHong=true;live().catch(off)}throw e});try{vw=i.width;vh=i.height;const[w,h]=cat();await commit(await render(i,(vw-w)/2,(vh-h)/2,w,h,mir,d,true,goc),d,"shot")}finally{i.close()}}).catch(e=>{loi(e);toast(tr("fail"))}).finally(()=>soCho--);
+    if(soCho>3)await xuLy;return}
+  let[w,h]=cat();w/=zoom;h/=zoom;
+  if(zoom>1&&NAT){const a=await anhTinh(vw,vh);if(a){const k=Math.min(a.width/vw,a.height/vh);nguon=a;w*=k;h*=k;vw=a.width;vh=a.height}}
   try{await commit(await render(nguon,(vw-w)/2,(vh-h)/2,w,h,mir,d,true,goc),d,"shot")}finally{if(nguon!==V)nguon.close()}}
 /* Ảnh zoom cắt từ ảnh tĩnh đủ độ phân giải của camera, không cắt từ khung xem trước. Không lấy được thì trả null, dùng khung xem trước */
 async function anhTinh(vw,vh){try{const tk=stream.getVideoTracks()[0],m=await Promise.race([new ImageCapture(tk).getPhotoCapabilities().catch(()=>{}),nghi(800)]),mw=m?.imageWidth?.max||0,mh=m?.imageHeight?.max||0,k=Math.min(1,4096/Math.max(mw,mh,1));/* quá cỡ này thì tốn bộ nhớ mà ảnh lưu cũng không to hơn */
@@ -856,7 +869,8 @@ $("help").onclick=guide;$("gOk").onclick=()=>$("dGuide").close();
 $("veNha").onclick=veNha;$("hD").onclick=()=>locate();$("edit").onclick=()=>$("dEdit").showModal();$("set").onclick=()=>{setUI();$("dSet").showModal()};$("album").onclick=()=>{aUI();$("dAlbum").showModal()};
 document.querySelectorAll("dialog").forEach(d=>d.addEventListener("click",e=>{if(e.target===d||e.target.closest("[data-x]"))d.close()}));
 $("dView").addEventListener("close",()=>{base=null;const v=$("vv");v.onerror=null;v.pause();v.removeAttribute("src");v.load()});
-let busy=false;$("shot").onclick=async()=>{if(window.VD?.dang())return VD.dung();if(countdown.stop)return countdown.stop();if(busy)return;busy=true;try{await Promise.race([hangMo.catch(()=>{}),nghi(8000)]);if(vid&&stream){if(!st.timer||await countdown(st.timer))await VD.quay()}else await shoot()}catch(e){loi(e);toast(tr("fail"))}busy=false};
+/* Bấm khi máy đang chụp dở thì nhớ lại, chụp tiếp ngay sau đó, không bỏ mất cú bấm */
+let busy=false,them=false;$("shot").onclick=async()=>{if(window.VD?.dang())return VD.dung();if(countdown.stop)return countdown.stop();if(busy){them=!vid&&!st.timer;return}busy=true;try{await Promise.race([hangMo.catch(()=>{}),nghi(8000)]);if(NAT&&vid&&!stream)await live().catch(e=>{off();throw e});if(vid&&stream){if(!st.timer||await countdown(st.timer))await VD.quay()}else await shoot()}catch(e){them=false;loi(e);toast(tr("fail"))}busy=false;if(them){them=false;if(!vid&&!nha&&coMay())$("shot").click()}};
 $("flip").onclick=()=>{facing=facing==="user"?"environment":"user";live().catch(()=>{off();toast(tr("fail"))})};
 $("torch").onclick=async()=>{try{if(may)await NAT.may.den(!torch);else await stream.getVideoTracks()[0].applyConstraints({advanced:[{torch:!torch}]});torch=!torch;$("torch").classList.toggle("on",torch)}catch(e){loi(e);toast(tr("fail"))}};
 $("zoom").onclick=e=>{const b=e.target.closest("[data-z]");b&&setZoom(+b.dataset.z,true)};$("gps").onclick=()=>locate();
@@ -879,7 +893,7 @@ if(NAT){$("ver").textContent=`${tr("ver")} 1.0.${NAT.info.build}`;dongGio().then
   if(NAT.info.channel==="apk"&&NAT.info.build){baoMoi(store.get("ghidau.moi",0));if(Date.now()-store.get("ghidau.upd",0)>72e6)fetch("https://api.github.com/repos/vivuzo/stamp/releases/latest",{referrerPolicy:"no-referrer",credentials:"omit"}).then(r=>r.ok?r.json():null).then(j=>{store.set("ghidau.upd",Date.now());const n=+(/^v1\.0\.(\d+)$/.exec(j?.tag_name||"")||[])[1];if(n&&j.assets?.some(x=>x.name===`VivuzoStamp-1.0.${n}.apk`)){store.set("ghidau.moi",n);baoMoi(n)}}).catch(()=>{})}}
 else if(store.get("ghidau.gps",0)){locate(true)}setInterval(()=>{if(document.hidden)return;if(NAT)dongGio().then(draw);else if(gps)locate(true)},30000);
 tx("readonly",s=>s.getAll()).then(a=>{mem=[...mem,...a.sort((x,y)=>y.id-x.id)];grid();/* Ảnh chưa kịp vào thư viện lần trước thì lưu lại */setTimeout(()=>mem.filter(p=>p.cho&&!p.uri).forEach(autoSave),4000)}).catch(()=>{});
-window.GD={x:{V,stamp,FLT,locTay,gmNow:()=>!!gm,nameOf,mui,luuV,loi,ban,get zoom(){return zoom},get mmZ(){return mmZ()},get facing(){return facing},get stream(){return stream},get may(){return may},get dangChup(){return busy},get zoomNho(){return zMin()},get logo(){return logo},tiltNow},now,luc,ganExif,exif,camSau,chupTinh,vaoCam,veNha,baoMoi,mem:()=>mem,anhN,aUI,xem:p=>show(p,last1?.id===p.id?last1.b:null),$,S,LK,LANG,st,store,keep,tr,sl,toast,saveFile,shareFile,btns,wrap,FF,RED,put,ui,commit,clock,day,seqId:()=>Date.now()*100+(seq++%100),get canShare(){return canShare}};
+window.GD={x:{V,stamp,FLT,locTay,gmNow:()=>!!gm,nameOf,mui,luuV,loi,ban,get zoom(){return zoom},get mmZ(){return mmZ()},get facing(){return facing},get stream(){return stream},get may(){return may},get dangChup(){return busy||soCho>0},get zoomNho(){return zMin()},get logo(){return logo},tiltNow},now,luc,ganExif,exif,camSau,chupTinh,vaoCam,veNha,baoMoi,mem:()=>mem,anhN,aUI,xem:p=>show(p,last1?.id===p.id?last1.b:null),$,S,LK,LANG,st,store,keep,tr,sl,toast,saveFile,shareFile,btns,wrap,FF,RED,put,ui,commit,clock,day,seqId:()=>Date.now()*100+(seq++%100),get canShare(){return canShare}};
 }
 </script>
 <script src="xuly.js"></script>

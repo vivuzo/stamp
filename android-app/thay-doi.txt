@@ -1,5 +1,2 @@
-- Chụm hai ngón trên khung ngắm để zoom tới mức tùy ý. Nút zoom ghi mức đang dùng và tiêu cự.
-- Zoom ảnh bằng chính ống kính của máy, như ứng dụng camera có sẵn. Máy có ống kính góc rộng thì có thêm nút dưới 1×. Tắt được trong Cài đặt.
-- Ảnh đã tự lưu vào máy thì không còn nút Lưu về máy. Nút này chỉ hiện khi ảnh chưa có trong thư viện.
-- Đang xem một ảnh, gạt sang trái hoặc phải để xem ảnh kế bên.
-- Khi có bản mới, ứng dụng hiện thông báo kèm nút Tải ngay. Bấm là tải thẳng tệp cài đặt.
+- Bấm chụp là khung ngắm chớp ngay, chụp liên tiếp được, không phải bấm lần hai.
+- Bỏ khung vuông hiện quanh nút chụp khi bấm.
