@@ -1,2 +1,1 @@
-- Ảnh vừa chụp không còn bật lên che khung ngắm. Ô Album có vòng xoay khi đang xử lý ảnh, xong thì hiện ảnh mới.
 - Quét nhiều trang: chụp trang nào lưu ngay trang đó, ứng dụng bị hệ thống tắt giữa chừng vẫn còn.
