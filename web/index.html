@@ -686,8 +686,9 @@ async function shoot(){
   if(!stream){if(!noLive){try{await live();return}catch(e){off();noLive=true}}$("cam").click();return}
   if(st.timer&&!(await countdown(st.timer)))return;if(!stream)return;click();
   await Promise.race([dongGio(),new Promise(r=>setTimeout(r,400))]);const d={...luc(),st:{...st,logo:""},logo},b=$("box"),R=b.clientWidth/b.clientHeight;let vw=V.videoWidth,vh=V.videoHeight,w=vw,h=w/R;if(h>vh){h=vh;w=h*R}w/=zoom;h/=zoom;
-  let nguon=V;if(zoom>1&&NAT){const a=await anhTinh(vw,vh);if(a){const k=Math.min(a.width/vw,a.height/vh);nguon=a;w*=k;h*=k;vw=a.width;vh=a.height}}
-  try{await commit(await render(nguon,(vw-w)/2,(vh-h)/2,w,h,facing==="user"&&st.oMir,d,true,tiltNow()),d,"shot")}finally{if(nguon!==V)nguon.close()}}
+  /* Chốt hướng cầm máy và camera ngay lúc bấm: chờ ảnh tĩnh mất một nhịp, người dùng có thể đã xoay máy */
+  const mir=facing==="user"&&st.oMir,goc=tiltNow();let nguon=V;if(zoom>1&&NAT){const a=await anhTinh(vw,vh);if(a){const k=Math.min(a.width/vw,a.height/vh);nguon=a;w*=k;h*=k;vw=a.width;vh=a.height}}
+  try{await commit(await render(nguon,(vw-w)/2,(vh-h)/2,w,h,mir,d,true,goc),d,"shot")}finally{if(nguon!==V)nguon.close()}}
 /* Ảnh zoom cắt từ ảnh tĩnh đủ độ phân giải của camera, không cắt từ khung xem trước. Không lấy được thì trả null, dùng khung xem trước */
 async function anhTinh(vw,vh){try{const tk=stream.getVideoTracks()[0],m=await Promise.race([new ImageCapture(tk).getPhotoCapabilities().catch(()=>{}),nghi(800)]),mw=m?.imageWidth?.max||0,mh=m?.imageHeight?.max||0,k=Math.min(1,4096/Math.max(mw,mh,1));/* quá cỡ này thì tốn bộ nhớ mà ảnh lưu cũng không to hơn */
   const b=await Promise.race([chupTinh(tk,Math.max(mw,mh)>=Math.max(vw,vh)?{imageWidth:Math.floor(mw*k),imageHeight:Math.floor(mh*k)}:undefined),nghi(3000)]);if(!b?.size)return null;const a=await createImageBitmap(b);if(a.width>a.height===vw>vh&&Math.max(a.width,a.height)>=Math.max(vw,vh))return a;a.close()}catch(e){console.warn(e)}return null}

@@ -1,4 +1,4 @@
 - Chụm hai ngón trên khung ngắm để zoom tới mức tùy ý. Nút zoom ghi mức đang dùng và tiêu cự.
-- Ảnh zoom lấy từ ảnh chụp đủ độ phân giải của camera, không cắt từ khung xem trước như trước đây.
+- Khi zoom, ứng dụng chụp bằng độ phân giải cao nhất camera cho phép rồi mới cắt.
 - Ảnh đã tự lưu vào máy thì không còn nút Lưu về máy. Nút này chỉ hiện khi ảnh chưa có trong thư viện.
 - Đang xem một ảnh, gạt sang trái hoặc phải để xem ảnh kế bên.

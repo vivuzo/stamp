@@ -114,10 +114,12 @@ const i=await createImageBitmap(GD.mem()[0].blob),anh=[i.width,i.height],khung=[
     return json.dumps(v)
 def gat_anh():
     """Gạt ngón tay thật trên màn hình xem ảnh; ảnh đã lưu thì không có nút Lưu."""
-    r = json.loads(js("""X();E('album').click();document.querySelectorAll('#grid button')[0].click();await D(1200);if(E('vSave').offsetParent)throw new Error('ảnh đã lưu mà còn nút Lưu');window.__src=E('pv').src;window.__vet=[];for(const k of['pointerdown','pointermove','pointerup','pointercancel'])addEventListener(k,e=>__vet.push([k.slice(7),e.pointerType,e.isPrimary,Math.round(e.clientX),Math.round(e.clientY),e.target.id].join()),true);
+    r = json.loads(js("""X();E('album').click();document.querySelectorAll('#grid button')[0].click();await D(1200);if(E('vSave').offsetParent)throw new Error('ảnh đã lưu mà còn nút Lưu');window.VT=()=>GD.mem().findIndex(p=>p.url===E('pv').src);await C(()=>VT()===0,'ảnh gốc hiện',10000);window.__vet=[];for(const k of['pointerdown','pointermove','pointerup','pointercancel'])addEventListener(k,e=>__vet.push([k.slice(7),e.pointerType,e.isPrimary,Math.round(e.clientX),Math.round(e.clientY),e.target.id].join()),true);
 const b=E('pv').getBoundingClientRect(),k=devicePixelRatio;return JSON.stringify([b.left+b.width*.8,b.left+b.width*.2,b.top+b.height/2].map(x=>Math.round(x*k)))"""))
-    gat = lambda a, b, ten: (adb("shell", "input", "swipe", str(a), str(r[2]), str(b), str(r[2]), "300"), js(f"try{{await C(()=>E('pv').src!==__src,'',8000)}}catch{{throw new Error('{ten}: '+[innerWidth,devicePixelRatio]+' | '+__vet.slice(0,12).join(' ; '))}}await D(1200);window.__src=E('pv').src;__vet=[];return 1"))
-    gat(r[0], r[1], "gạt trái"); gat(r[1], r[0], "gạt phải")
+    def gat(a, b, vt, ten):
+        o = subprocess.run(["adb", "shell", "input", "swipe", str(a), str(r[2]), str(b), str(r[2]), "300"], capture_output=True, text=True, timeout=60)
+        js(f"try{{await C(()=>VT()==={vt},'',10000)}}catch{{throw new Error('{ten}, đang ở '+VT()+' '+[innerWidth,devicePixelRatio]+' | '+__vet.slice(0,12).join(' ; ')+' | '+{json.dumps((o.stdout + o.stderr)[:150])})}}__vet=[];await D(500);return 1")
+    gat(r[0], r[1], 1, "gạt trái"); gat(r[1], r[0], 0, "gạt phải")
     return js("X();return 'gạt hai phía được'")
 def mot_anh():
     co_cu = adb("shell", "stat", "-c", "%s", "/sdcard/Pictures/VivuzoStamp/*.jpg").split()
