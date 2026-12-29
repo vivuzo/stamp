@@ -34,7 +34,9 @@ import android.view.ViewGroup;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.nio.ByteBuffer;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 /**
  * Camera gốc cho màn hình chụp ảnh. Khung ngắm nằm phía sau trang web, trang web để trống đúng chỗ đó.
@@ -71,6 +73,7 @@ final class MayAnh {
     private KhiMo choMo;
     private KhiChup choChup;
     private Runnable khiDong;
+    private List<Runnable> doiDong = new ArrayList<>(); // lệnh đóng đang đợi tấm ảnh chụp dở
     private boolean zoomTiLe, den;
     private volatile boolean nhe; // máy yếu không nhận khung ngắm lớn thì thử lại cỡ nhỏ
     private float nho = 1, lon = 1;
@@ -421,6 +424,7 @@ final class MayAnh {
         if (choChup != k) return;
         choChup = null;
         k.hong(vi);
+        hetDoi();
     }
 
     private void coAnh(ImageReader r) {
@@ -438,6 +442,7 @@ final class MayAnh {
                 }
                 choChup = null;
                 k.duoc(f);
+                hetDoi();
             } catch (Exception e) {
                 hongChup(k, e.toString());
             }
@@ -446,16 +451,35 @@ final class MayAnh {
 
     /* ---------- Đóng ---------- */
 
-    /** Gọi sau khi camera đã nhả hẳn, để WebView mở lại được ngay. */
+    /** Gọi sau khi camera đã nhả hẳn, để WebView mở lại được ngay. Đang chụp dở thì đợi có ảnh rồi mới đóng, không bỏ mất tấm đó. */
     void dong(Runnable sau) {
         ++luot;
+        h.post(() -> {
+            if (choChup == null) {
+                dongThat(sau);
+                return;
+            }
+            doiDong.add(sau);
+            List<Runnable> ds = doiDong;
+            if (ds.size() == 1) h.postDelayed(() -> { if (doiDong == ds) hetDoi(); }, 3000);
+        });
+    }
+
+    private void hetDoi() {
+        List<Runnable> ds = doiDong;
+        if (ds.isEmpty()) return;
+        doiDong = new ArrayList<>();
+        for (Runnable r : ds) dongThat(r);
+    }
+
+    private void dongThat(Runnable sau) {
         act.runOnUiThread(() -> {
             h.post(() -> {
-                if (khiDong != null) khiDong.run();
-                khiDong = sau;
+                Runnable truoc = khiDong;
+                Runnable moi = khiDong = truoc == null ? sau : () -> { truoc.run(); sau.run(); };
                 boolean co = may != null;
                 dongMay("đã đóng");
-                if (co) h.postDelayed(() -> { if (khiDong == sau) daDong(); }, 2000);
+                if (co || truoc != null) h.postDelayed(() -> { if (khiDong == moi) daDong(); }, 2000);
                 else daDong();
             });
             boKhung();

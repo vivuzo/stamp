@@ -578,7 +578,7 @@ function vaoCam(v=false,tpl){if(v&&!window.VD?.duoc())return toast(tr("koVd"));i
 function veNha(){if(window.VD?.dang())return;countdown.stop?.();nha=true;$("home").hidden=false;$("app").classList.add("an");off();draw()}
 function hero(){const l=luc(),h=$("hD");h.style.setProperty("--a",st.acc);const[a,b,c]=h.children;a.textContent=clock(l.t,l.z);b.textContent=`${fmt(l.t,{weekday:"long"},l.z)}, ${day(l.t,l.z)}`;c.textContent=l.gps?[st.place,l.dc].filter(Boolean).join(", ")||coordText(l.gps):gia?tr("viGia"):tr("hVT")}
 let hangMo=Promise.resolve(),dangMo=0,tungMo=false;
-function live(){dangMo++;return hangMo=hangMo.catch(()=>{}).then(moCam).finally(()=>dangMo--)}
+function live(){dangMo++;return hangMo=hangMo.catch(()=>{}).then(()=>moCam()).finally(()=>dangMo--)}
 /* Đang bật, hoặc đang mở dở */
 const coCam=()=>coMay()||dangMo>0;
 /* Camera gốc của Android: khung ngắm và ảnh lấy thẳng từ camera, zoom bằng ống kính của máy. Chỉ dùng khi chụp ảnh; quay video và quét vẫn qua WebView.
@@ -592,10 +592,13 @@ function datMay(){if(may)NAT.may.khung(khungMay()).catch(loi)}
 async function moMay(){const l=lanMay;mayDang=true;let r;try{r=await Promise.race([NAT.may.mo({...khungMay(),truoc:facing==="user"}),new Promise((_,no)=>ngatMay=()=>no(new Error("đã đóng"))),nghi(20000).then(()=>{throw new Error("Camera gốc không trả lời")})]);if(!(r?.max>=1))throw new Error("Không có camera gốc")}catch(e){if(l!==lanMay)return false;stop();throw e}finally{if(l===lanMay)mayDang=false}
   if(l!==lanMay)return false;may=r;zMm=r.mm||0;tungMo=true;torch=false;document.documentElement.classList.add("goc");V.hidden=$("scene").hidden=$("hint").hidden=true;$("zoom").hidden=$("flip").hidden=false;$("torch").classList.remove("on");$("torch").hidden=!r.den;setZoom(zoom);datMay();draw();dispatchEvent(new Event("ghidaucam"));return true}
 addEventListener("ghidaumay",e=>{if(may)e.lai&&!document.hidden?live().catch(off):off()});
-async function moCam(){
+async function moCam(lai=true){
   if(!navigator.mediaDevices?.getUserMedia)throw 0;
   stop();if(!canCam())return;if(yen){await yen;if(document.hidden){resume=true;return}}if(dongMay)await dongMay;
-  if(nenMay()){try{await moMay();return}catch(e){loi(e);mayHong=true;if(dongMay)await dongMay;if(!canCam()||document.hidden)return}}
+  if(nenMay()){try{await moMay();return}catch(e){
+    /* Ứng dụng bị che đúng lúc đang mở: không phải máy hỏng. Đang ẩn thì đợi hiện lại, vẫn hiện thì mở lại một lần */
+    if(lai&&e.message==="đã đóng"){await nghi(600);if(document.hidden){resume=canCam();return}return moCam(false)}
+    loi(e);mayHong=true;if(dongMay)await dongMay;if(!canCam()||document.hidden)return}}
   const o={video:{facingMode:facing,...(vid?{width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30}}:{width:{ideal:3840},height:{ideal:2160}})}},xin=()=>navigator.mediaDevices.getUserMedia(o);
   /* Camera vừa đóng có khi chưa nhả hẳn: đợi một nhịp rồi thử lại một lần */
   const s=await xin().catch(async e=>{if(!/NotReadable|Abort|TrackStart/.test(e.name))throw e;console.warn(e);await nghi(900);return xin()});
@@ -605,7 +608,7 @@ async function moCam(){
 }
 /* Mượn camera sau cho màn hình quét. Trả lại thì camera chính về như cũ */
 async function camSau(){const bat=!nha&&coCam(),cu=facing;muon++;if(!stream||facing!=="environment"){facing="environment";try{await live();if(!stream)throw new Error("camera")}catch(e){muon--;facing=cu;bat&&!document.hidden?live().catch(off):off();throw e}}let xong=false;return{luong:()=>stream,xong(){if(xong)return;xong=true;muon--;if(!bat){facing=cu;off()}else if(cu!=="environment"||nenMay()){facing=cu;live().catch(off)}}}}
-function stop(){lanMay++;ngatMay();if(may||mayDang){may=null;mayDang=false;document.documentElement.classList.remove("goc");const d=dongMay=Promise.race([NAT.may.dong().catch(()=>{}),nghi(3000)]).then(()=>{if(dongMay===d)dongMay=null})}
+function stop(){lanMay++;ngatMay();if(may||mayDang){may=null;mayDang=false;document.documentElement.classList.remove("goc");const d=dongMay=Promise.race([NAT.may.dong().catch(()=>{}),nghi(6000)]).then(()=>{if(dongMay===d)dongMay=null})}
   const ts=stream?.getTracks()||[];stream=null;for(const t of ts)t.onended=null;const x=()=>ts.forEach(t=>t.stop());yen?yen.then(x):x()}
 function off(){stop();V.hidden=true;$("scene").hidden=false;$("hint").hidden=false;for(const i of["zoom","flip","torch"])$(i).hidden=true}
 /* WebView của Android không cho trang web ra lệnh zoom cho camera (đã thử 29/12/2026: getCapabilities không có zoom), nên zoom là cắt khung hình. Ảnh thì cắt từ ảnh tĩnh, xem anhTinh */
