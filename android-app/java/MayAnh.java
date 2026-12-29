@@ -461,7 +461,7 @@ final class MayAnh {
             }
             doiDong.add(sau);
             List<Runnable> ds = doiDong;
-            if (ds.size() == 1) h.postDelayed(() -> { if (doiDong == ds) hetDoi(); }, 3000);
+            if (ds.size() == 1) h.postDelayed(() -> { if (doiDong == ds) hetDoi(); }, 6000); // chụp thiếu sáng có khi mất vài giây
         });
     }
 

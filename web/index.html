@@ -618,7 +618,7 @@ async function moCam(lai=true){
 }
 /* Mượn camera sau cho màn hình quét. Trả lại thì camera chính về như cũ */
 async function camSau(){const bat=!nha&&coCam(),cu=facing;muon++;if(!stream||facing!=="environment"){facing="environment";try{await live();if(!stream)throw new Error("camera")}catch(e){muon--;facing=cu;bat&&!document.hidden?live().catch(off):off();throw e}}let xong=false;return{luong:()=>stream,xong(){if(xong)return;xong=true;muon--;if(!bat){facing=cu;off()}else if(cu!=="environment"||nenMay()){facing=cu;live().catch(off)}}}}
-function stop(){lanMay++;ngatMay();if(may||mayDang){may=null;mayDang=false;document.documentElement.classList.remove("goc");const d=dongMay=Promise.race([NAT.may.dong().catch(()=>{}),nghi(6000)]).then(()=>{if(dongMay===d)dongMay=null})}
+function stop(){lanMay++;ngatMay();if(may||mayDang){may=null;mayDang=false;document.documentElement.classList.remove("goc");const d=dongMay=Promise.race([NAT.may.dong().catch(()=>{}),nghi(9000)]).then(()=>{if(dongMay===d)dongMay=null})}
   const ts=stream?.getTracks()||[];stream=null;for(const t of ts)t.onended=null;const x=()=>ts.forEach(t=>t.stop());yen?yen.then(x):x()}
 function off(){stop();V.hidden=true;$("scene").hidden=false;$("hint").hidden=false;for(const i of["zoom","flip","torch"])$(i).hidden=true}
 /* WebView của Android không cho trang web ra lệnh zoom cho camera (đã thử 29/12/2026: getCapabilities không có zoom), nên zoom là cắt khung hình. Ảnh thì cắt từ ảnh tĩnh, xem anhTinh */
@@ -716,11 +716,11 @@ let cd=0;function countdown(n){return new Promise(ok=>{const e=$("count");e.hidd
 async function shoot(){
   if(!coMay()){if(!noLive){try{await live();return}catch(e){off();noLive=true}}$("cam").click();return}
   if(st.timer&&!(await countdown(st.timer)))return;if(!coMay())return;click();
-  await Promise.race([dongGio(),new Promise(r=>setTimeout(r,400))]);const d={...luc(),st:{...st,logo:""},logo},b=$("box"),R=b.clientWidth/b.clientHeight;let nguon=V,vw=V.videoWidth,vh=V.videoHeight;
-  /* Chốt hướng cầm máy và camera ngay lúc bấm: chờ ảnh tĩnh mất một nhịp, người dùng có thể đã xoay máy */
-  const mir=facing==="user"&&st.oMir,goc=tiltNow(),goc0=!!may;
+  /* Chốt hướng cầm máy, camera, khung hình và bấm máy ngay lúc chạm nút: chờ giờ và ảnh tĩnh mất một nhịp, người dùng có thể đã xoay máy hoặc rời màn hình */
+  const mir=facing==="user"&&st.oMir,goc=tiltNow(),goc0=!!may,b=$("box"),R=b.clientWidth/b.clientHeight,tam=goc0?NAT.may.chup():null;tam?.catch(()=>{});
+  await Promise.race([dongGio(),new Promise(r=>setTimeout(r,400))]);const d={...luc(),st:{...st,logo:""},logo};let nguon=V,vw=V.videoWidth,vh=V.videoHeight;
   /* Camera gốc chụp lỗi thì chuyển sang cách qua WebView cho các lần sau */
-  if(goc0)try{nguon=await createImageBitmap(await NAT.may.chup());vw=nguon.width;vh=nguon.height}catch(e){if(may){mayHong=true;live().catch(off)}throw e}
+  if(goc0)try{nguon=await createImageBitmap(await tam);vw=nguon.width;vh=nguon.height}catch(e){if(may){mayHong=true;live().catch(off)}throw e}
   let w=vw,h=w/R;if(h>vh){h=vh;w=h*R}if(!goc0){w/=zoom;h/=zoom}
   if(!goc0&&zoom>1&&NAT){const a=await anhTinh(vw,vh);if(a){const k=Math.min(a.width/vw,a.height/vh);nguon=a;w*=k;h*=k;vw=a.width;vh=a.height}}
   try{await commit(await render(nguon,(vw-w)/2,(vh-h)/2,w,h,mir,d,true,goc),d,"shot")}finally{if(nguon!==V)nguon.close()}}
@@ -879,7 +879,7 @@ if(NAT){$("ver").textContent=`${tr("ver")} 1.0.${NAT.info.build}`;dongGio().then
   if(NAT.info.channel==="apk"&&NAT.info.build){baoMoi(store.get("ghidau.moi",0));if(Date.now()-store.get("ghidau.upd",0)>72e6)fetch("https://api.github.com/repos/vivuzo/stamp/releases/latest",{referrerPolicy:"no-referrer",credentials:"omit"}).then(r=>r.ok?r.json():null).then(j=>{store.set("ghidau.upd",Date.now());const n=+(/^v1\.0\.(\d+)$/.exec(j?.tag_name||"")||[])[1];if(n&&j.assets?.some(x=>x.name===`VivuzoStamp-1.0.${n}.apk`)){store.set("ghidau.moi",n);baoMoi(n)}}).catch(()=>{})}}
 else if(store.get("ghidau.gps",0)){locate(true)}setInterval(()=>{if(document.hidden)return;if(NAT)dongGio().then(draw);else if(gps)locate(true)},30000);
 tx("readonly",s=>s.getAll()).then(a=>{mem=[...mem,...a.sort((x,y)=>y.id-x.id)];grid();/* Ảnh chưa kịp vào thư viện lần trước thì lưu lại */setTimeout(()=>mem.filter(p=>p.cho&&!p.uri).forEach(autoSave),4000)}).catch(()=>{});
-window.GD={x:{V,stamp,FLT,locTay,gmNow:()=>!!gm,nameOf,mui,luuV,loi,ban,get zoom(){return zoom},get mmZ(){return mmZ()},get facing(){return facing},get stream(){return stream},get may(){return may},get zoomNho(){return zMin()},get logo(){return logo},tiltNow},now,luc,ganExif,exif,camSau,chupTinh,vaoCam,veNha,baoMoi,mem:()=>mem,anhN,aUI,xem:p=>show(p,last1?.id===p.id?last1.b:null),$,S,LK,LANG,st,store,keep,tr,sl,toast,saveFile,shareFile,btns,wrap,FF,RED,put,ui,commit,clock,day,seqId:()=>Date.now()*100+(seq++%100),get canShare(){return canShare}};
+window.GD={x:{V,stamp,FLT,locTay,gmNow:()=>!!gm,nameOf,mui,luuV,loi,ban,get zoom(){return zoom},get mmZ(){return mmZ()},get facing(){return facing},get stream(){return stream},get may(){return may},get dangChup(){return busy},get zoomNho(){return zMin()},get logo(){return logo},tiltNow},now,luc,ganExif,exif,camSau,chupTinh,vaoCam,veNha,baoMoi,mem:()=>mem,anhN,aUI,xem:p=>show(p,last1?.id===p.id?last1.b:null),$,S,LK,LANG,st,store,keep,tr,sl,toast,saveFile,shareFile,btns,wrap,FF,RED,put,ui,commit,clock,day,seqId:()=>Date.now()*100+(seq++%100),get canShare(){return canShare}};
 }
 </script>
 <script src="xuly.js"></script>
