@@ -100,7 +100,8 @@ def co(mau, n=1):
 
 buoc("cầu nối Android", lambda: js("if(!window.NAT)throw new Error('Không có NAT');return NAT.info.build"))
 buoc("trang chủ khi mở app", lambda: js("if(E('home').hidden||GD.x.stream||!E('hD').textContent.trim())throw new Error('Không ở trang chủ hoặc camera đang bật');return document.querySelectorAll('.hg button').length+' chức năng'"))
-js("E('hShot').click();return 1")
+# Các bước dưới thử cách chụp qua WebView, vẫn dùng khi máy không mở được camera gốc. Camera gốc có nhóm bước riêng, xem goc_*
+js("if(GD.st.oGoc!==true)throw new Error('camera gốc không bật sẵn');GD.st.oGoc=false;E('hShot').click();return 1")
 buoc("camera tự mở", lambda: js("await C(()=>E('video').videoWidth>0&&!E('video').hidden,'camera');return E('video').videoWidth+'x'+E('video').videoHeight"))
 buoc("màu nền, chữ đọc được", lambda: js("""const bad=[];for(const d of document.querySelectorAll('dialog')){d.showModal();const c=getComputedStyle(d),m=c.backgroundColor.match(/[\\d.]+/g).map(Number),t=c.color.match(/[\\d.]+/g).map(Number),l=x=>.3*x[0]+.59*x[1]+.11*x[2];if(m[3]===0||Math.abs(l(m)-l(t))<120)bad.push(d.id+' '+c.backgroundColor+' '+c.color);d.close()}if(bad.length)throw new Error(bad.join('; '));for(const i of ['toast','cover'])if(E(i).offsetHeight)throw new Error(i+' hiện sẵn');return navigator.userAgent.match(/Chrome\\/\\d+/)[0]"""))
 buoc("vị trí", lambda: js("await C(()=>E('gps').classList.contains('on'),'gps',40000);await D(4000);const l=GD.luc();if(l.z!=='Asia/Ho_Chi_Minh')throw new Error('múi giờ '+l.z);return (l.dc||'(máy ảo không trả địa chỉ)')+' | '+l.z"))
@@ -147,6 +148,43 @@ def luon_luu():
     return f"thư viện {truoc} -> {sau}"
 buoc("ảnh luôn lưu vào máy", luon_luu)
 buoc("chụp khi zoom", zoom_may); buoc("gạt sang ảnh khác", gat_anh); anh("2b-gat")
+buoc("camera gốc: khung ngắm, ảnh", goc_mo); buoc("camera gốc: zoom", goc_zoom); buoc("camera gốc: chuyển qua lại", goc_chuyen); anh("2d-goc")
+GOC = "const goc=()=>C(()=>!!GD.x.may&&!GD.x.stream,'camera gốc mở',20000),so=()=>document.querySelectorAll('#grid button').length,chup=async()=>{const n=so();E('shot').click();await C(()=>so()===n+1,'chụp: '+E('toast').textContent,15000)};"
+def goc_mo():
+    """Bật camera gốc. Khung ngắm trên màn hình phải có hình và giống ảnh chụp ra, đúng tỉ lệ."""
+    import io
+    from PIL import Image, ImageStat, ImageChops
+    v = json.loads(js(GOC + """X();window.__loi=[];const b=NAT.bao;NAT.bao=(x,y,e)=>{__loi.push(String(e?.message||e));b(x,y,e)};GD.veNha();await D(1500);GD.st.oGoc=true;E('hShot').click();try{await goc()}catch(e){throw new Error(e.message+' '+__loi.join('; '))}await D(2500);
+const r=E('box').getBoundingClientRect(),k=devicePixelRatio;return JSON.stringify({may:GD.x.may,mm:GD.x.mmZ,o:[r.left*k,r.top*k,r.width*k,r.height*k].map(Math.round)})"""))
+    anh("2c-goc"); m = Image.open(A / "2c-goc.png").convert("RGB")
+    ms = js(GOC + "const t=performance.now();await chup();return Math.round(performance.now()-t)")
+    j = json.loads(js("const i=await createImageBitmap(GD.mem()[0].blob),c=document.createElement('canvas');c.width=300;c.height=Math.round(300*i.height/i.width);c.getContext('2d').drawImage(i,0,0,c.width,c.height);return JSON.stringify([i.width,i.height,c.toDataURL('image/jpeg',.9).split(',')[1]])"))
+    x, y, w, h = v["o"]
+    a = Image.open(io.BytesIO(base64.b64decode(j[2]))).convert("RGB"); tot = None
+    for dy in (0, *range(8, 160, 8)):   # thanh trạng thái có thể đẩy trang web xuống
+        n = m.crop((x, y + dy, x + w, y + dy + h)).resize(a.size); o = (0, int(a.height * .2), int(a.width * .8), int(a.height * .6))   # tránh dấu và các nút
+        l = sum(ImageStat.Stat(ImageChops.difference(n.crop(o), a.crop(o))).mean) / 3
+        if tot is None or l < tot[0]: tot = (l, dy, sum(ImageStat.Stat(n.crop(o)).stddev) / 3)
+    print("     khung ngắm so với ảnh: lệch %.1f, dời %d, độ tương phản %.1f" % tot, v, j[:2], ms, "ms", flush=True)
+    if tot[2] < 6 or tot[0] > 30: raise RuntimeError(f"khung ngắm không giống ảnh {tot}")
+    if v["mm"] <= 0 or j[1] <= j[0]: raise RuntimeError(f"{v} {j[:2]}")
+    return f"{v['may']}, ảnh {j[0]}x{j[1]}, {ms} ms"
+def goc_zoom():
+    v = js(GOC + """await goc();const m=GD.x.may,z=Math.min(2,m.max);const h=async()=>{const b=await NAT.may.chup(),i=await createImageBitmap(b),c=document.createElement('canvas');c.width=48;c.height=64;c.getContext('2d').drawImage(i,0,0,48,64);const k=[i.width,i.height];i.close();return[k,c.getContext('2d').getImageData(0,0,48,64).data]};
+const lech=(a,b)=>a.reduce((s,x,i)=>s+Math.abs(x-b[i]),0)/a.length,a=await h(),a2=await h();document.querySelector('[data-z="2"]').click();await D(1500);const b=await h();document.querySelector('[data-z="1"]').click();await D(1500);const c=await h();
+if(String(a[0])!==String(b[0]))throw new Error('zoom làm nhỏ ảnh '+a[0]+' '+b[0]);const yen=lech(a[1],a2[1]),doi=lech(a[1],b[1]),ve=lech(a[1],c[1]);if(m.max>=2&&doi<yen*1.5+3)throw new Error(`hình không đổi khi zoom ${yen} ${doi}`);return `1x-1x lệch ${yen.toFixed(1)}, 1x-2x ${doi.toFixed(1)}, về 1x ${ve.toFixed(1)}, ảnh 2x vẫn ${b[0]}`""")
+    return v
+def goc_chuyen():
+    """Chụp nhanh, đổi camera, quay, quét, về trang chủ, ẩn ứng dụng: lần nào quay lại cũng phải chụp được."""
+    a = adb("shell", "pidof", P).strip()
+    js(GOC + "await goc();for(let i=0;i<5;i++)await chup();return 1")
+    js(GOC + "E('flip').click();await D(500);await goc();await D(800);await chup();E('flip').click();await D(500);await goc();return 1")
+    js(GOC + "for(let i=0;i<3;i++){E('mV').click();await C(()=>!!GD.x.stream&&!GD.x.may&&E('video').videoWidth>0,'camera cho video',20000);E('mA').click();await C(()=>!!GD.x.may,'về camera gốc',20000)}await chup();return 1")
+    js(GOC + "for(let i=0;i<2;i++){const q=await GD.camSau();if(!q.luong())throw new Error('quét không có camera');await D(800);q.xong();await C(()=>!!GD.x.may,'quét xong',20000)}for(let i=0;i<4;i++){GD.veNha();await D(i*150);GD.vaoCam();await goc()}await chup();return 1")
+    for _ in range(3): adb("shell", "input", "keyevent", "3"); time.sleep(2); adb("shell", "am", "start", "-W", "-n", f"{P}/.MainActivity"); time.sleep(1)
+    v = js(GOC + "await goc();await chup();if(__loi.some(x=>/amera/.test(x)))throw new Error(__loi.join('; '));const n=__loi.join('; ');GD.veNha();await D(1500);GD.st.oGoc=false;E('hShot').click();await C(()=>!!GD.x.stream&&E('video').videoWidth>0,'về cách qua WebView',20000);return 'lỗi ghi nhận: '+(n||'không')")
+    if adb("shell", "pidof", P).strip() != a: raise RuntimeError("ứng dụng đã khởi động lại")
+    return v
 def ma_xac_thuc():
     """Khóa thật trong AndroidKeyStore. Máy ảo không có chip bảo mật nên phải ra 'chưa bị sửa, có lưu ý'."""
     v = js("""X();E('album').click();document.querySelector('#grid button').click();await C(()=>E('pv').naturalWidth>500,'ảnh');await D(500);const f=await(await fetch(E('pv').src)).blob(),r=await XT.kiem(f);if(r.kq!=='vua'||!r.w.includes('phanmem')&&!r.w.includes('khacban'))throw new Error(JSON.stringify(r).slice(0,300));

@@ -64,7 +64,7 @@ Các nút trên màn hình chụp:
 | Đồng hồ | Hẹn giờ 3, 5 hoặc 10 giây |
 | Ô lưới | Bật lưới canh khung |
 | Ba vòng tròn | Bộ lọc: Gốc, Sáng, Rõ nét, Đậm màu, Đen trắng |
-| `1×` `2×` `3×` | Phóng to nhanh. Muốn mức khác, chụm hoặc mở hai ngón trên khung ngắm. Nút đang chọn ghi mức zoom và tiêu cự quy đổi 35 mm, nếu máy công bố thông số này |
+| `1×` `2×` `3×` | Phóng to nhanh. Muốn mức khác, chụm hoặc mở hai ngón trên khung ngắm. Nút đang chọn ghi mức zoom và tiêu cự quy đổi 35 mm, nếu máy công bố thông số này. Máy có ống kính góc rộng thì có thêm nút dưới 1× |
 | **Trang chủ** | Quay về trang chủ, tắt camera |
 
 Cầm ngang máy thì dấu tự xoay theo.
@@ -242,6 +242,7 @@ Chọn công cụ ở nhóm **Xử lý PDF**, rồi chọn tệp trong máy.
 | **Ngôn ngữ** | Ngôn ngữ ứng dụng và ngôn ngữ trên ảnh chọn riêng được | Theo máy |
 | **Chụp ảnh** | Chất lượng ảnh | Cao, 2560 × 1920 |
 | | Mở thẳng camera khi vào ứng dụng | Tắt |
+| | Zoom bằng ống kính của máy. Khung ngắm hoặc ảnh có vấn đề thì tắt mục này | Bật |
 | | Xoay dấu theo hướng cầm máy | Bật |
 | | Âm thanh chụp | Tắt |
 | **Video** | Chất lượng video | 720p |

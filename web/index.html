@@ -44,7 +44,7 @@ video{object-fit:cover}#frz{object-fit:contain;background:#0f2424}#bay{position:
 .zoom{position:absolute;right:10px;top:max(64px,calc(50% - 72px));display:flex;flex-direction:column;gap:8px}
 .zoom button{width:44px;height:44px;min-height:44px;background:#0f2424b8;color:#fff;border-radius:50%;padding:0;font-size:14px;font-weight:600}
 .zoom [aria-pressed=true]{background:#fff;color:#0f2424}.zoom small{display:block;font-size:11px;line-height:1;font-weight:600;letter-spacing:-.3px}.zoom button{line-height:1.15}
-.view{touch-action:none}#zM{position:absolute;left:0;right:0;bottom:50%;margin:auto;width:fit-content;background:#0f2424b8;color:#fff;border-radius:20px;padding:6px 14px;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;pointer-events:none;opacity:0;transition:opacity .25s}#zM.ro{opacity:1}
+.view{touch-action:none}/* Camera gốc nằm sau trang web: chừa trống khung ngắm */.goc,.goc body,.goc .view{background:transparent}#zM{position:absolute;left:0;right:0;bottom:50%;margin:auto;width:fit-content;background:#0f2424b8;color:#fff;border-radius:20px;padding:6px 14px;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;pointer-events:none;opacity:0;transition:opacity .25s}#zM.ro{opacity:1}
 .hint{position:absolute;left:10px;top:62px;max-width:72%;background:#fff;color:#0f2424;border-radius:10px;padding:6px 12px;font-size:14px}
 .on{color:var(--redink)}.top h1 svg:first-child{width:34px;height:34px}.top h1 svg:last-child{height:32px;width:auto}
 @media(max-width:360px){.top{gap:0;padding:6px 4px}.top button{min-width:40px;padding:0 8px}}
@@ -60,7 +60,7 @@ video{object-fit:cover}#frz{object-fit:contain;background:#0f2424}#bay{position:
 <main class="view" id="view"><div class="box" id="box"><canvas id="scene"></canvas><video id="video" playsinline muted hidden></video><canvas id="over"></canvas><img id="frz" alt="" hidden></div>
 <div class="ov" id="ov"><p class="hint" id="hint" style="margin:0"></p>
 <div class="qk"><button id="qS"></button><button id="qR"></button><button id="qT"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span></span></button><button id="qG"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 9.300h16M4 14.700h16M9.300 4v16M14.700 4v16"/></svg></button><button id="qF"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="5"/><circle cx="8.500" cy="15" r="5"/><circle cx="15.500" cy="15" r="5"/></svg><span></span></button></div><div id="count" hidden></div><div id="vT0" role="timer" hidden></div>
-<div class="zoom" id="zoom" hidden><button data-z="3">3×</button><button data-z="2">2×</button><button data-z="1" aria-pressed="true">1×</button></div><div id="zM" aria-hidden="true"></div></div></main>
+<div class="zoom" id="zoom" hidden><button data-z="3">3×</button><button data-z="2">2×</button><button data-z="1" aria-pressed="true">1×</button><button data-z="" id="zW" hidden></button></div><div id="zM" aria-hidden="true"></div></div></main>
 <style>
 .tr{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end}.mo{display:flex;margin:10px 0 4px 12px;background:var(--soft);border-radius:22px}.mo button{display:flex;align-items:center;gap:6px;border-radius:22px;padding:0 11px;font-size:14px;font-weight:600}.mo svg.i{margin:0;width:22px;height:22px}.mo button:not([aria-pressed=true]) span{display:none}.mo [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .vid #shot svg{display:none}.vid #shot{display:grid;place-items:center}.vid #shot::after{content:"";width:34px;height:34px;border-radius:50%;background:#fff;margin:auto;transition:.15s}.quay #shot::after{border-radius:7px;width:28px;height:28px}.quay .top,.quay .tr,.quay .side,.quay .qk{opacity:.3;pointer-events:none}
@@ -181,6 +181,7 @@ input[type=range]{width:100%;accent-color:var(--red);min-height:44px;padding:0;b
 <label class="sw"><span data-t="grid"></span><input type="checkbox" id="oGrid"></label>
 <label class="sw"><span data-t="mirror"></span><input type="checkbox" id="oMir"></label>
 <label class="sw"><span data-t="sound"></span><input type="checkbox" id="oSnd"></label>
+<label class="sw nat" id="oGocL"><span data-t="oGoc"></span><input type="checkbox" id="oGoc"></label>
 <label class="sw nat"><span data-t="oTilt"></span><input type="checkbox" id="oTilt"></label>
 </section>
 <section class="k"><h3 class="h3" data-t="hVid"></h3>
@@ -417,6 +418,7 @@ g7d:["Ngày giờ, tọa độ, địa chỉ do ứng dụng tự ghi, không s�
 gTry:["Mở thử","Try it","打开试试","열어 보기","開いてみる","ลองเปิด","Coba buka","Probar"],
 autoP:["Tự điền địa chỉ theo vị trí","Fill in address from location","根据位置自动填写地址","위치로 주소 자동 입력","位置から住所を自動入力","กรอกที่อยู่จากตำแหน่งอัตโนมัติ","Isi alamat otomatis dari lokasi","Rellenar dirección según la ubicación"],
 autoPN:["Dùng dịch vụ địa chỉ của Android, có thể gửi tọa độ tới nhà cung cấp dịch vụ đó. Tắt thì ảnh chỉ ghi tọa độ.", "Uses Android's address service, which may send coordinates to its provider. When off, photos show coordinates only.", "使用 Android 地址服务，可能会向其提供商发送坐标。关闭后照片只显示坐标。", "Android 주소 서비스를 사용하며 제공업체에 좌표가 전송될 수 있습니다. 끄면 좌표만 표시됩니다.", "Androidの住所サービスを使い、座標が提供元に送られることがあります。オフにすると座標だけを記録します。", "ใช้บริการที่อยู่ของ Android ซึ่งอาจส่งพิกัดไปยังผู้ให้บริการ หากปิด ภาพจะแสดงเฉพาะพิกัด", "Memakai layanan alamat Android yang mungkin mengirim koordinat ke penyedianya. Jika dimatikan, foto hanya memuat koordinat.", "Usa el servicio de direcciones de Android, que puede enviar coordenadas a su proveedor. Si lo desactiva, la foto solo muestra coordenadas."],
+oGoc:["Zoom bằng ống kính của máy","Zoom with the phone's own lenses","使用手机自带镜头变焦","휴대폰 렌즈로 확대","端末のレンズでズーム","ซูมด้วยเลนส์ของเครื่อง","Zoom dengan lensa ponsel","Zoom con las lentes del teléfono"],
 oTilt:["Xoay dấu theo hướng cầm máy","Rotate stamp with the phone","水印随手机方向旋转","휴대폰 방향에 맞춰 스탬프 회전","端末の向きに合わせて回転","หมุนตราตามทิศทางเครื่อง","Putar cap sesuai arah ponsel","Girar el sello con el teléfono"],
 folder:["Thư mục lưu","Folder","保存文件夹","저장 폴더","保存先フォルダー","โฟลเดอร์ที่บันทึก","Folder penyimpanan","Carpeta"],
 print:["In","Print","打印","인쇄","印刷","พิมพ์","Cetak","Imprimir"],
@@ -428,7 +430,7 @@ if(window.NAT?.ios)for(const[k,x]of[["autoPN","Apple"],["erN","iOS"]])S[k]=S[k].
 const NAT=window.NAT||null,loi=(e,w="app")=>NAT?.bao("handled",w,e);
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const sys=(navigator.language||"vi").slice(0,2);
-const st=Object.assign({lang:LK.includes(sys)?sys:"en",slang:"",tpl:"basic",pos:"bl",sPlace:true,sGps:true,job:"",by:"",place:"",note:"",check:"in",stage:"before",logo:"",places:[],rTitle:"",rBy:"",rSum:"",rPer:2,font:0,scale:100,ink:"#ffffff",acc:"#d4291c",shade:true,ls:100,lo:100,ratio:"3:4",ql:3,timer:0,filt:0,vq:720,oMic:true,moCam:false,oGrid:false,oMir:true,oSnd:false,oOrig:false,fnP:"VivuzoStamp",fnJ:false,fnL:false,autoP:true,oTilt:true,folder:"VivuzoStamp"},store.get("ghidau.v1",{}));
+const st=Object.assign({lang:LK.includes(sys)?sys:"en",slang:"",tpl:"basic",pos:"bl",sPlace:true,sGps:true,job:"",by:"",place:"",note:"",check:"in",stage:"before",logo:"",places:[],rTitle:"",rBy:"",rSum:"",rPer:2,font:0,scale:100,ink:"#ffffff",acc:"#d4291c",shade:true,ls:100,lo:100,ratio:"3:4",ql:3,timer:0,filt:0,vq:720,oMic:true,moCam:false,oGrid:false,oMir:true,oSnd:false,oOrig:false,fnP:"VivuzoStamp",fnJ:false,fnL:false,autoP:true,oTilt:true,oGoc:true,folder:"VivuzoStamp"},store.get("ghidau.v1",{}));
 delete st.autoS;delete st.after;/* ảnh luôn lưu vào thư viện máy */
 if("size"in st){if(store.get("ghidau.v1",{}).scale==null)st.scale=[80,100,130][st.size]??100;delete st.size}
 delete st.sDate;if(!st.v2){if(st.autoP&&NAT){st.place="";st.places=[]}st.v2=1}
@@ -551,8 +553,8 @@ let vid=false,stream=null,facing="environment",zoom=1,noLive=false,torch=false;
 const V=$("video");
 const ro=new ResizeObserver(layout);
 function layout(){const a=$("view"),ap=$("app"),cs=getComputedStyle(ap),aw=a.clientWidth,ah=ap.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-document.querySelector(".top").offsetHeight-$("tabs").offsetHeight-108;if(!aw||ah<60)return;const land=innerWidth>innerHeight&&innerHeight<560,q0=st.ratio.split(":"),r0=q0[0]/q0[1],R=land?1/r0:r0;let w=aw,h=w/R;if(h>ah){h=ah;w=h*R}
-  const b=$("box");b.style.width=w+"px";b.style.height=h+"px";$("ov").style.width=w+"px";$("ov").style.height=h+"px";a.style.height=h+"px";$("ov").classList.toggle("thap",h<212);const p=Math.min(devicePixelRatio||1,2.5);for(const i of["scene","over"]){$(i).width=w*p;$(i).height=h*p}scene();draw()}
-function draw(){if(nha)return hero();const o=$("over"),c=o.getContext("2d");c.clearRect(0,0,o.width,o.height);const g=stream?tiltNow():0,sw=g%180,OW=sw?o.height:o.width,OH=sw?o.width:o.height;c.save();c.translate(o.width/2,o.height/2);c.rotate(-g*Math.PI/180);c.translate(-OW/2,-OH/2);stamp(c,OW,OH,{...luc(),giay:vid});c.restore();if(st.oGrid){const W=o.width,H=o.height;c.strokeStyle="#ffffffa0";c.lineWidth=devicePixelRatio||1;c.beginPath();for(const f of[1/3,2/3]){c.moveTo(W*f,0);c.lineTo(W*f,H);c.moveTo(0,H*f);c.lineTo(W,H*f)}c.stroke()}if($("dSty").open)styDraw()}
+  const b=$("box");b.style.width=w+"px";b.style.height=h+"px";$("ov").style.width=w+"px";$("ov").style.height=h+"px";a.style.height=h+"px";$("ov").classList.toggle("thap",h<212);const p=Math.min(devicePixelRatio||1,2.5);for(const i of["scene","over"]){$(i).width=w*p;$(i).height=h*p}scene();draw();datMay()}
+function draw(){if(nha)return hero();const o=$("over"),c=o.getContext("2d");c.clearRect(0,0,o.width,o.height);const g=coMay()?tiltNow():0,sw=g%180,OW=sw?o.height:o.width,OH=sw?o.width:o.height;c.save();c.translate(o.width/2,o.height/2);c.rotate(-g*Math.PI/180);c.translate(-OW/2,-OH/2);stamp(c,OW,OH,{...luc(),giay:vid});c.restore();if(st.oGrid){const W=o.width,H=o.height;c.strokeStyle="#ffffffa0";c.lineWidth=devicePixelRatio||1;c.beginPath();for(const f of[1/3,2/3]){c.moveTo(W*f,0);c.lineTo(W*f,H);c.moveTo(0,H*f);c.lineTo(W,H*f)}c.stroke()}if($("dSty").open)styDraw()}
 /* Safari không có ctx.filter. Pha màu bằng các phép trộn có sẵn (nhanh, chính xác như bộ lọc CSS); riêng đậm màu phải tính từng điểm ảnh.
    Gọi ngay sau khi vẽ ảnh kín khung W × H */
 const coLoc="filter"in CanvasRenderingContext2D.prototype;
@@ -563,7 +565,8 @@ function locTay(c,i,W,H){if(coLoc||!i)return;const to=(op,g)=>{const v=Math.roun
   c.restore()}
 const FLT=["none","brightness(1.15) contrast(1.03)","contrast(1.25)","saturate(1.45) contrast(1.05)","grayscale(1) contrast(1.05)"],QL=[[640,.8],[1600,.82],[1920,.88],[2560,.9],[4160,.9],[4160,.96]];
 /* Xem trước trong bảng kiểu chữ */
-function styDraw(){const e=$("styC"),b=$("box"),R=b.clientWidth/b.clientHeight,r=Math.min(2.5,devicePixelRatio||1),mw=$("styP").clientWidth||360,mh=innerHeight*.36;let w=mw,h=w/R;if(h>mh){h=mh;w=h*R}if(e.width!==Math.round(w*r)||e.height!==Math.round(h*r)){e.width=Math.round(w*r);e.height=Math.round(h*r);e.style.width=w+"px"}const c=e.getContext("2d"),W=e.width,H=e.height;c.filter=FLT[st.filt];if(stream&&V.videoWidth){const vw=V.videoWidth,vh=V.videoHeight,k=Math.max(W/vw,H/vh);c.drawImage(V,(W-vw*k)/2,(H-vh*k)/2,vw*k,vh*k)}else c.drawImage($("scene"),0,0,W,H);c.filter="none";locTay(c,st.filt,W,H);stamp(c,W,H,luc())}
+let hinhMay=null;/* khung camera gốc chụp tạm để xem thử kiểu chữ, không lưu */
+function styDraw(){const e=$("styC"),b=$("box"),R=b.clientWidth/b.clientHeight,r=Math.min(2.5,devicePixelRatio||1),mw=$("styP").clientWidth||360,mh=innerHeight*.36;let w=mw,h=w/R;if(h>mh){h=mh;w=h*R}if(e.width!==Math.round(w*r)||e.height!==Math.round(h*r)){e.width=Math.round(w*r);e.height=Math.round(h*r);e.style.width=w+"px"}const c=e.getContext("2d"),W=e.width,H=e.height;c.filter=FLT[st.filt];if(hinhMay||stream&&V.videoWidth){const s=hinhMay||V,vw=s.videoWidth||s.width,vh=s.videoHeight||s.height,k=Math.max(W/vw,H/vh);c.drawImage(s,(W-vw*k)/2,(H-vh*k)/2,vw*k,vh*k)}else c.drawImage($("scene"),0,0,W,H);c.filter="none";locTay(c,st.filt,W,H);stamp(c,W,H,luc())}
 /* Chụp ảnh tĩnh xong, WebView còn dựng lại khung ngắm. Đóng camera đúng lúc đó làm văng cả app, nên phải chờ yên rồi mới đóng */
 let yen=null;const nghi=t=>new Promise(r=>setTimeout(r,t));
 function chupTinh(t,co){const p=new ImageCapture(t).takePhoto(co),y=Promise.all([yen,Promise.race([p.catch(()=>{}),nghi(8000)]).then(()=>nghi(1200))]).then(()=>{if(yen===y)yen=null});yen=y;return p}
@@ -577,10 +580,22 @@ function hero(){const l=luc(),h=$("hD");h.style.setProperty("--a",st.acc);const[
 let hangMo=Promise.resolve(),dangMo=0,tungMo=false;
 function live(){dangMo++;return hangMo=hangMo.catch(()=>{}).then(moCam).finally(()=>dangMo--)}
 /* Đang bật, hoặc đang mở dở */
-const coCam=()=>!!stream||dangMo>0;
+const coCam=()=>coMay()||dangMo>0;
+/* Camera gốc của Android: khung ngắm và ảnh lấy thẳng từ camera, zoom bằng ống kính của máy. Chỉ dùng khi chụp ảnh; quay video và quét vẫn qua WebView.
+   Máy nào mở không được thì trong lần chạy đó dùng cách qua WebView */
+let may=null,mayDang=false,mayHong=false,lanMay=0,dongMay=null;const coMay=()=>!!(stream||may),nenMay=()=>!!NAT?.may&&st.oGoc&&!vid&&!muon&&!mayHong;
+/* Bộ lọc của khung ngắm, cùng công thức với FLT: tương phản, đậm nhạt, sáng */
+const mauMay=i=>{if(!i)return null;const[b,k,s]=[,[1.15,1.03,1],[1,1.25,1],[1,1.05,1.45],[1,1.05,0]][i],L=[.213,.715,.072],o=127.5*(1-k);return[0,1,2].flatMap(r=>[...L.map((l,c)=>((r===c?s:0)+(1-s)*l)*b*k),0,o]).concat(0,0,0,1,0)};
+const khungMay=()=>{const r=$("box").getBoundingClientRect(),p=devicePixelRatio||1,n=getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();return{x:Math.round(r.left*p),y:Math.round(r.top*p),w:Math.round(r.width*p),h:Math.round(r.height*p),loc:mauMay(st.filt),nen:(0xff000000|parseInt(n.slice(1),16))|0}};
+function datMay(){if(may)NAT.may.khung(khungMay()).catch(loi)}
+/* Trả về false khi trong lúc mở đã có lệnh đóng */
+async function moMay(){const l=lanMay;mayDang=true;let r;try{r=await Promise.race([NAT.may.mo({...khungMay(),truoc:facing==="user"}),nghi(20000).then(()=>{throw new Error("Camera gốc không trả lời")})]);if(!(r?.max>=1))throw new Error("Không có camera gốc")}catch(e){if(l!==lanMay)return false;stop();throw e}finally{if(l===lanMay)mayDang=false}
+  if(l!==lanMay)return false;may=r;zMm=r.mm||0;tungMo=true;torch=false;document.documentElement.classList.add("goc");V.hidden=$("scene").hidden=$("hint").hidden=true;$("zoom").hidden=$("flip").hidden=false;$("torch").classList.remove("on");$("torch").hidden=!r.den;setZoom(zoom);datMay();draw();dispatchEvent(new Event("ghidaucam"));return true}
+addEventListener("ghidaumay",()=>{if(may)off()});
 async function moCam(){
   if(!navigator.mediaDevices?.getUserMedia)throw 0;
-  stop();if(!canCam())return;if(yen){await yen;if(document.hidden){resume=true;return}}
+  stop();if(!canCam())return;if(yen){await yen;if(document.hidden){resume=true;return}}if(dongMay)await dongMay;
+  if(nenMay()){try{await moMay();return}catch(e){loi(e);mayHong=true;if(dongMay)await dongMay;if(!canCam()||document.hidden)return}}
   const o={video:{facingMode:facing,...(vid?{width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30}}:{width:{ideal:3840},height:{ideal:2160}})}},xin=()=>navigator.mediaDevices.getUserMedia(o);
   /* Camera vừa đóng có khi chưa nhả hẳn: đợi một nhịp rồi thử lại một lần */
   const s=await xin().catch(async e=>{if(!/NotReadable|Abort|TrackStart/.test(e.name))throw e;console.warn(e);await nghi(900);return xin()});
@@ -589,27 +604,30 @@ async function moCam(){
   const tk=s.getVideoTracks()[0];torch=false;$("torch").classList.remove("on");$("torch").hidden=!tk.getCapabilities?.().torch;setZoom(zoom);layMm(tk);tk.onended=off;dispatchEvent(new Event("ghidaucam"));
 }
 /* Mượn camera sau cho màn hình quét. Trả lại thì camera chính về như cũ */
-async function camSau(){const bat=!nha&&coCam(),cu=facing;muon++;if(!stream||facing!=="environment"){facing="environment";try{await live();if(!stream)throw new Error("camera")}catch(e){muon--;facing=cu;bat&&!document.hidden?live().catch(off):off();throw e}}let xong=false;return{luong:()=>stream,xong(){if(xong)return;xong=true;muon--;if(!bat){facing=cu;off()}else if(cu!=="environment"){facing=cu;live().catch(off)}}}}
-function stop(){const ts=stream?.getTracks()||[];stream=null;for(const t of ts)t.onended=null;const x=()=>ts.forEach(t=>t.stop());yen?yen.then(x):x()}
+async function camSau(){const bat=!nha&&coCam(),cu=facing;muon++;if(!stream||facing!=="environment"){facing="environment";try{await live();if(!stream)throw new Error("camera")}catch(e){muon--;facing=cu;bat&&!document.hidden?live().catch(off):off();throw e}}let xong=false;return{luong:()=>stream,xong(){if(xong)return;xong=true;muon--;if(!bat){facing=cu;off()}else if(cu!=="environment"||nenMay()){facing=cu;live().catch(off)}}}}
+function stop(){lanMay++;if(may||mayDang){may=null;mayDang=false;document.documentElement.classList.remove("goc");const d=dongMay=Promise.race([NAT.may.dong().catch(()=>{}),nghi(3000)]).then(()=>{if(dongMay===d)dongMay=null})}
+  const ts=stream?.getTracks()||[];stream=null;for(const t of ts)t.onended=null;const x=()=>ts.forEach(t=>t.stop());yen?yen.then(x):x()}
 function off(){stop();V.hidden=true;$("scene").hidden=false;$("hint").hidden=false;for(const i of["zoom","flip","torch"])$(i).hidden=true}
 /* WebView của Android không cho trang web ra lệnh zoom cho camera (đã thử 29/12/2026: getCapabilities không có zoom), nên zoom là cắt khung hình. Ảnh thì cắt từ ảnh tĩnh, xem anhTinh */
 let zMm=0,zTat=0;const ZMAX=5,soZ=z=>z.toLocaleString(LANG[st.lang]?.[1]||"vi",{maximumFractionDigits:1})+"×",mmZ=()=>zMm?Math.round(zMm*zoom):0;
-function setZoom(z,bao=false){zoom=Math.max(1,Math.min(ZMAX,z));V.style.transform=`scale(${facing==="user"?-zoom:zoom},${zoom})`;veZ();
+function setZoom(z,bao=false){zoom=Math.max(zMin(),Math.min(may?Math.min(10,may.max):ZMAX,z));if(may)NAT.may.zoom(zoom).catch(loi);else V.style.transform=`scale(${facing==="user"?-zoom:zoom},${zoom})`;veZ();
   if(bao){const e=$("zM");e.textContent=soZ(zoom)+(zMm?` · ${mmZ()} mm`:"");e.classList.add("ro");clearTimeout(zTat);zTat=setTimeout(()=>e.classList.remove("ro"),1200)}}
 /* Nút của mức gần nhất ghi luôn mức đang dùng và tiêu cự */
-function veZ(){const ds=[...document.querySelectorAll("[data-z]")],m=Math.max(...ds.map(b=>+b.dataset.z).filter(x=>x<=zoom+.01));for(const b of ds){const n=+b.dataset.z,c=n===m;b.setAttribute("aria-pressed",c);b.textContent=c?soZ(zoom):n+"×";if(c&&zMm){const t=document.createElement("small");t.textContent=mmZ()+"mm";b.append(t)}}}
+/* Máy có ống kính góc rộng thì thêm nút dưới 1× */
+const zMin=()=>may&&may.min<.95?Math.ceil(may.min*10-.001)/10:1;
+function veZ(){const w=zMin();$("zW").hidden=w===1;$("zW").dataset.z=w===1?"":w;const ds=[...document.querySelectorAll("[data-z]")].filter(b=>+b.dataset.z),m=Math.max(...ds.map(b=>+b.dataset.z).filter(x=>x<=zoom+.01));for(const b of ds){const n=+b.dataset.z,c=n===m;b.setAttribute("aria-pressed",c);b.textContent=soZ(c?zoom:n);if(c&&zMm){const t=document.createElement("small");t.textContent=mmZ()+"mm";b.append(t)}}}
 /* Tiêu cự quy đổi 35 mm ở mức 1×, đọc từ thông số ống kính của máy. Máy không công bố thì không ghi */
 async function layMm(tk){const m=/camera2? (\d+), facing/.exec(tk.label);if(!m||!NAT?.tieuCu)return;try{const v=await NAT.tieuCu(+m[1]);if(stream?.getVideoTracks()[0]===tk){zMm=v;veZ()}}catch{}}
 /* Chụm hai ngón trên khung ngắm */
 {const v=$("view"),ng=new Map;let d0=0,z0=1;const kc=()=>{const[a,b]=[...ng.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])},dat=()=>{if(ng.size===2){d0=kc();z0=zoom}};
   v.addEventListener("pointerdown",e=>{if(e.pointerType==="touch"){ng.set(e.pointerId,[e.clientX,e.clientY]);dat()}});
-  v.addEventListener("pointermove",e=>{if(!ng.has(e.pointerId))return;ng.set(e.pointerId,[e.clientX,e.clientY]);if(ng.size===2&&stream&&d0>20){let z=Math.round(z0*kc()/d0*20)/20;if(Math.abs(z-1)<.06)z=1;setZoom(z,true)}});
+  v.addEventListener("pointermove",e=>{if(!ng.has(e.pointerId))return;ng.set(e.pointerId,[e.clientX,e.clientY]);if(ng.size===2&&coMay()&&d0>20){let z=Math.round(z0*kc()/d0*20)/20;if(Math.abs(z-1)<.06)z=1;setZoom(z,true)}});
   for(const k of["pointerup","pointercancel"])addEventListener(k,e=>{if(ng.delete(e.pointerId))dat()})}
 /* Chuyển Ảnh / Video. Video dùng khung nhỏ hơn cho nhẹ máy */
 function cheDo(v,mo=true){vid=v;$("app").classList.toggle("vid",v);$("mA").setAttribute("aria-pressed",!v);$("mV").setAttribute("aria-pressed",v);draw();if(mo&&coCam())live().catch(off)}
 $("mA").onclick=()=>vid&&cheDo(false);$("mV").onclick=()=>{if(vid)return;if(!window.VD?.duoc())return toast(tr("koVd"));cheDo(true)};
 let resume=false;
-document.addEventListener("visibilitychange",()=>{if(document.hidden){if(NAT){gps=null;gia=false}if(stream||dangMo&&tungMo){resume=true;off()}}else{dongGio().then(draw);if(resume){resume=false;live().catch(off)}}});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){if(NAT){gps=null;gia=false}if(coCam()&&(coMay()||tungMo)){resume=true;off()}}else{dongGio().then(draw);if(resume){resume=false;live().catch(off)}}});
 
 /* ---------- EXIF: giờ chụp và tọa độ gốc của ảnh ---------- */
 async function exif(f){const r={};try{const v=new DataView(await f.slice(0,262144).arrayBuffer());if(v.getUint16(0)!==0xffd8)return r;let p=2;
@@ -683,11 +701,15 @@ let asQ=Promise.resolve();const autoSave=p=>{if(!NAT||p.v)return;p.dl=true;if(cu
 let ac=null;function click(){if(!st.oSnd)return;try{ac||=new AudioContext;ac.resume();for(const t of[0,.07]){const n=ac.createBufferSource(),b=ac.createBuffer(1,ac.sampleRate*.03,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**3*.5;n.buffer=b;n.connect(ac.destination);n.start(ac.currentTime+t)}}catch{}}
 let cd=0;function countdown(n){return new Promise(ok=>{const e=$("count");e.hidden=false;const end=v=>{clearInterval(cd);cd=0;e.hidden=true;countdown.stop=null;ok(v)};countdown.stop=()=>end(false);e.textContent=n;cd=setInterval(()=>{--n?e.textContent=n:end(true)},1000)})}
 async function shoot(){
-  if(!stream){if(!noLive){try{await live();return}catch(e){off();noLive=true}}$("cam").click();return}
-  if(st.timer&&!(await countdown(st.timer)))return;if(!stream)return;click();
-  await Promise.race([dongGio(),new Promise(r=>setTimeout(r,400))]);const d={...luc(),st:{...st,logo:""},logo},b=$("box"),R=b.clientWidth/b.clientHeight;let vw=V.videoWidth,vh=V.videoHeight,w=vw,h=w/R;if(h>vh){h=vh;w=h*R}w/=zoom;h/=zoom;
+  if(!coMay()){if(!noLive){try{await live();return}catch(e){off();noLive=true}}$("cam").click();return}
+  if(st.timer&&!(await countdown(st.timer)))return;if(!coMay())return;click();
+  await Promise.race([dongGio(),new Promise(r=>setTimeout(r,400))]);const d={...luc(),st:{...st,logo:""},logo},b=$("box"),R=b.clientWidth/b.clientHeight;let nguon=V,vw=V.videoWidth,vh=V.videoHeight;
   /* Chốt hướng cầm máy và camera ngay lúc bấm: chờ ảnh tĩnh mất một nhịp, người dùng có thể đã xoay máy */
-  const mir=facing==="user"&&st.oMir,goc=tiltNow();let nguon=V;if(zoom>1&&NAT){const a=await anhTinh(vw,vh);if(a){const k=Math.min(a.width/vw,a.height/vh);nguon=a;w*=k;h*=k;vw=a.width;vh=a.height}}
+  const mir=facing==="user"&&st.oMir,goc=tiltNow(),goc0=!!may;
+  /* Camera gốc chụp lỗi thì chuyển sang cách qua WebView cho các lần sau */
+  if(goc0)try{nguon=await createImageBitmap(await NAT.may.chup());vw=nguon.width;vh=nguon.height}catch(e){if(may){mayHong=true;live().catch(off)}throw e}
+  let w=vw,h=w/R;if(h>vh){h=vh;w=h*R}if(!goc0){w/=zoom;h/=zoom}
+  if(!goc0&&zoom>1&&NAT){const a=await anhTinh(vw,vh);if(a){const k=Math.min(a.width/vw,a.height/vh);nguon=a;w*=k;h*=k;vw=a.width;vh=a.height}}
   try{await commit(await render(nguon,(vw-w)/2,(vh-h)/2,w,h,mir,d,true,goc),d,"shot")}finally{if(nguon!==V)nguon.close()}}
 /* Ảnh zoom cắt từ ảnh tĩnh đủ độ phân giải của camera, không cắt từ khung xem trước. Không lấy được thì trả null, dùng khung xem trước */
 async function anhTinh(vw,vh){try{const tk=stream.getVideoTracks()[0],m=await Promise.race([new ImageCapture(tk).getPhotoCapabilities().catch(()=>{}),nghi(800)]),mw=m?.imageWidth?.max||0,mh=m?.imageHeight?.max||0,k=Math.min(1,4096/Math.max(mw,mh,1));/* quá cỡ này thì tốn bộ nhớ mà ảnh lưu cũng không to hơn */
@@ -797,7 +819,7 @@ function setUI(){
   {const l=st.tpl==="check"?["in","out"]:st.tpl==="stage"?["before","during","after"]:null,k=st.tpl==="check"?"check":"stage",b=$("qS");b.hidden=!l;if(l){b.textContent=tr(st[k]);b.ariaLabel=tr(st.tpl)+": "+tr(st[k]);b.onclick=()=>{st[k]=l[(l.indexOf(st[k])+1)%l.length];keep();ui();draw()}}}
   $("ql").replaceChildren(...QL.map(([m],i)=>{const o=document.createElement("option");o.value=i;o.textContent=`${tr("ql"+i)}, ${m} × ${m*3/4}`;return o}));$("ql").value=st.ql;
   $("qR").textContent=st.ratio;$("qR").ariaLabel=tr("ratio");$("qT").lastChild.textContent=st.timer?st.timer+" s":"";$("qT").ariaLabel=tr("timer");$("qT").setAttribute("aria-pressed",!!st.timer);$("qG").ariaLabel=tr("grid");$("qG").setAttribute("aria-pressed",st.oGrid);$("qF").lastChild.textContent=st.filt?tr("fl"+st.filt):"";$("qF").ariaLabel=tr("filt");$("qF").setAttribute("aria-pressed",!!st.filt);
-  for(const i of["shade","oGrid","oMir","oSnd","oOrig","fnJ","fnL","autoP","oTilt","oMic","moCam"])$(i).checked=st[i];V.style.filter=$("scene").style.filter=FLT[st.filt];$("fnX").textContent=nameOf(now(),mui(),luc().dc)+".jpg"}
+  for(const i of["shade","oGrid","oMir","oSnd","oOrig","fnJ","fnL","autoP","oTilt","oMic","moCam"])$(i).checked=st[i];V.style.filter=$("scene").style.filter=FLT[st.filt];datMay();$("oGoc").checked=st.oGoc;$("oGocL").hidden=!NAT?.may;$("fnX").textContent=nameOf(now(),mui(),luc().dc)+".jpg"}
 const cyc=(k,l)=>{st[k]=l[(l.indexOf(st[k])+1)%l.length];keep();setUI();layout()};
 function places(){$("places").replaceChildren(...st.places.map(v=>{const o=document.createElement("option");o.value=v;return o}))}
 function ui(){document.documentElement.lang=st.lang;document.querySelectorAll("[data-t]").forEach(e=>e.textContent=tr(e.dataset.t));document.querySelectorAll("[data-a]").forEach(e=>e.ariaLabel=tr(e.dataset.a));
@@ -813,7 +835,8 @@ $("qR").onclick=()=>cyc("ratio",RT);$("qT").onclick=()=>cyc("timer",[0,3,5,10]);
 for(const[i,k]of[["scl","scale"],["ls","ls"],["lo","lo"]])$(i).oninput=()=>{st[k]=+$(i).value;keep();$({scl:"scV",ls:"lsV",lo:"loV"}[i]).textContent=st[k]+"%";draw()};
 for(const i of["shade","oGrid","oMir","oSnd","oOrig","fnJ","fnL","autoP","oTilt","oMic","moCam"])$(i).onchange=()=>{st[i]=$(i).checked;keep();setUI();draw();if(i==="autoP"){hen=0;addr();draw()}};
 $("folder").value=st.folder;$("folder").oninput=()=>{st.folder=$("folder").value.trim()||"VivuzoStamp";keep()};$("fnP").value=st.fnP;$("fnP").oninput=()=>{st.fnP=$("fnP").value;keep();$("fnX").textContent=nameOf(now(),mui(),luc().dc)+".jpg"};$("ql").onchange=()=>{st.ql=+$("ql").value;keep()};
-$("styB").onclick=()=>{$("dEdit").close();$("dSty").showModal();setUI();styDraw()};$("styR").onclick=()=>{Object.assign(st,{font:0,scale:100,ink:"#ffffff",acc:RED,shade:true,ls:100,lo:100,pos:"bl"});keep();ui();draw()};
+$("styB").onclick=()=>{$("dEdit").close();$("dSty").showModal();setUI();styDraw();if(may)NAT.may.chup().then(createImageBitmap).then(i=>{hinhMay?.close();hinhMay=i;styDraw()}).catch(loi)};
+$("dSty").addEventListener("close",()=>{hinhMay?.close();hinhMay=null});$("oGoc").onchange=()=>{st.oGoc=$("oGoc").checked;keep();mayHong=false;if(coCam())live().catch(off)};$("styR").onclick=()=>{Object.assign(st,{font:0,scale:100,ink:"#ffffff",acc:RED,shade:true,ls:100,lo:100,pos:"bl"});keep();ui();draw()};
 const GI=[["g0","M3 11.500 12 4l9 7.500M5.500 10v10h13V10M10 20v-6h4v6"],["g1","M4 8h3l2-3h6l2 3h3v11H4zM8.500 13a3.500 3.500 0 1 0 7 0 3.500 3.500 0 0 0-7 0"],["g8","M3 7h12v10H3zM15 11l6-4v10l-6-4z"],["g2","M4 6h16v5H4zM4 15h7v3H4zM15 15h5v3h-5z"],["g3","M4 20h4L19 9l-4-4L4 16zM13 7l4 4","edit"],["g4","M3 4h18v16H3zM4 17l5-5 4 4 3-3 4 4","album"],["g5","M6 3h8l5 5v13H6zM9 12h7M9 16h5","rep"],["g6","M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M8 9h8M8 12h8M8 15h5","toolsB"],["g7","M12 8v5M12 16.500v.1M12 3l9.500 17h-19z"]];
 function guide(){$("gl").replaceChildren(...GI.map(([k,d,to])=>{const li=document.createElement("li"),b=document.createElement("b"),p=document.createElement("p");li.innerHTML=`<span class="ph"><svg class="i" viewBox="0 0 24 24"><path d="${d}"/></svg></span>`;b.textContent=tr(k);p.textContent=tr(k+"d");li.append(b,p);if(to){const t=document.createElement("button");t.textContent=tr("gTry");t.onclick=()=>{$("dGuide").close();if(to==="rep")$("album").click();if(to==="edit"&&nha)vaoCam(false);$(to).click()};li.append(t)}return li}));store.set("ghidau.huongdan",1);$("dGuide").showModal()}
 $("help").onclick=guide;$("gOk").onclick=()=>$("dGuide").close();
@@ -822,7 +845,7 @@ document.querySelectorAll("dialog").forEach(d=>d.addEventListener("click",e=>{if
 $("dView").addEventListener("close",()=>{base=null;const v=$("vv");v.onerror=null;v.pause();v.removeAttribute("src");v.load()});
 let busy=false;$("shot").onclick=async()=>{if(window.VD?.dang())return VD.dung();if(countdown.stop)return countdown.stop();if(busy)return;busy=true;try{await Promise.race([hangMo.catch(()=>{}),nghi(8000)]);if(vid&&stream){if(!st.timer||await countdown(st.timer))await VD.quay()}else await shoot()}catch(e){loi(e);toast(tr("fail"))}busy=false};
 $("flip").onclick=()=>{facing=facing==="user"?"environment":"user";live().catch(()=>{off();toast(tr("fail"))})};
-$("torch").onclick=async()=>{try{await stream.getVideoTracks()[0].applyConstraints({advanced:[{torch:!torch}]});torch=!torch;$("torch").classList.toggle("on",torch)}catch(e){loi(e);toast(tr("fail"))}};
+$("torch").onclick=async()=>{try{if(may)await NAT.may.den(!torch);else await stream.getVideoTracks()[0].applyConstraints({advanced:[{torch:!torch}]});torch=!torch;$("torch").classList.toggle("on",torch)}catch(e){loi(e);toast(tr("fail"))}};
 $("zoom").onclick=e=>{const b=e.target.closest("[data-z]");b&&setZoom(+b.dataset.z,true)};$("gps").onclick=()=>locate();
 $("cam").onchange=async e=>{await files(e.target.files,true);e.target.value=""};$("imp").onclick=()=>$("pick").click();$("pick").onchange=async e=>{const n=e.target.files.length;await files(e.target.files,false);e.target.value="";if(nha&&n>1&&!$("dAlbum").open)$("album").click()};
 const loadLogo=()=>{if(!st.logo){logo=null;return draw()}const i=new Image;i.onload=()=>{logo=i;draw()};i.src=st.logo};
@@ -843,7 +866,7 @@ if(NAT){$("ver").textContent=`${tr("ver")} 1.0.${NAT.info.build}`;dongGio().then
   if(NAT.info.channel==="apk"&&NAT.info.build&&Date.now()-store.get("ghidau.upd",0)>72e6)fetch("https://api.github.com/repos/vivuzo/stamp/releases/latest",{referrerPolicy:"no-referrer",credentials:"omit"}).then(r=>r.ok?r.json():null).then(j=>{store.set("ghidau.upd",Date.now());const n=+(/^v1\.0\.(\d+)$/.exec(j?.tag_name||"")||[])[1];if(n>NAT.info.build){const a=$("upd");a.hidden=false;a.textContent=`${tr("upd")} 1.0.${n}`;toast(a.textContent)}}).catch(()=>{})}
 else if(store.get("ghidau.gps",0)){locate(true)}setInterval(()=>{if(document.hidden)return;if(NAT)dongGio().then(draw);else if(gps)locate(true)},30000);
 tx("readonly",s=>s.getAll()).then(a=>{mem=[...mem,...a.sort((x,y)=>y.id-x.id)];grid();/* Ảnh chưa kịp vào thư viện lần trước thì lưu lại */setTimeout(()=>mem.filter(p=>p.cho&&!p.uri).forEach(autoSave),4000)}).catch(()=>{});
-window.GD={x:{V,stamp,FLT,locTay,gmNow:()=>!!gm,nameOf,mui,luuV,loi,ban,get zoom(){return zoom},get mmZ(){return mmZ()},get facing(){return facing},get stream(){return stream},get logo(){return logo},tiltNow},now,luc,ganExif,exif,camSau,chupTinh,vaoCam,veNha,mem:()=>mem,anhN,aUI,xem:p=>show(p,last1?.id===p.id?last1.b:null),$,S,LK,LANG,st,store,keep,tr,sl,toast,saveFile,shareFile,btns,wrap,FF,RED,put,ui,commit,clock,day,seqId:()=>Date.now()*100+(seq++%100),get canShare(){return canShare}};
+window.GD={x:{V,stamp,FLT,locTay,gmNow:()=>!!gm,nameOf,mui,luuV,loi,ban,get zoom(){return zoom},get mmZ(){return mmZ()},get facing(){return facing},get stream(){return stream},get may(){return may},get zoomNho(){return zMin()},get logo(){return logo},tiltNow},now,luc,ganExif,exif,camSau,chupTinh,vaoCam,veNha,mem:()=>mem,anhN,aUI,xem:p=>show(p,last1?.id===p.id?last1.b:null),$,S,LK,LANG,st,store,keep,tr,sl,toast,saveFile,shareFile,btns,wrap,FF,RED,put,ui,commit,clock,day,seqId:()=>Date.now()*100+(seq++%100),get canShare(){return canShare}};
 }
 </script>
 <script src="xuly.js"></script>
