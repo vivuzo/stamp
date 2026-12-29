@@ -43,6 +43,8 @@ with sync_playwright() as p:
     g.context.close()
     g = quet(); g.click("#cE"); g.wait_for_timeout(3000); t = g.evaluate(LAY)
     t == [3] or loi.append(f"{nhan}: chụp xong, lưu {t} trang, cần [3]")
+    t = g.evaluate(LAY.replace("d.pages.length", "d.pages.map(p=>!!p.th&&!(p.out.size===p.raw.size&&p.out.type===p.raw.type))"))
+    t == [[True] * 3] or loi.append(f"{nhan}: chụp xong, trang chưa được thay bằng ảnh đã xử lý {t}")
     g.context.close()
     # Máy giả: có phần gốc Android, ống kính 25 mm. Lưu ảnh hỏng khi __hong bật
     MAY = """(()=>{window.__hong=false;let n=0;const tra={tieuCu:{mm:25},save:()=>{if(__hong)throw new Error('đầy bộ nhớ');return{uri:'content://a/'+(++n)}},gio:()=>({tin:Date.now(),he:Date.now(),nguon:'thử'}),loi:{ds:'[]'},geocode:{text:''}};
