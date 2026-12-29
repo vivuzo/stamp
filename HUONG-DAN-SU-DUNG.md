@@ -52,7 +52,7 @@
 
 1. Ở trang chủ, bấm **Chụp ảnh**.
 2. Đợi địa chỉ hiện trên khung ngắm. Chưa thấy thì bấm biểu tượng vị trí ở góc trên bên phải.
-3. Bấm nút chụp. Ảnh bay về Album và bạn chụp tiếp được ngay.
+3. Bấm nút chụp. Ảnh tự vào Album và bạn chụp tiếp được ngay.
 
 Các nút trên màn hình chụp:
 
