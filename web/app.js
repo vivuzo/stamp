@@ -18,6 +18,7 @@ window.NAT=on?{
   bam:id=>call("bam",{id}),gui1:b=>send(b),luu1:async(id,name,mime,folder)=>(await call("save",{id,name,mime,folder,replace:""})).uri,/* iPhone không cho trang web đọc thẳng thư viện: nhờ phần máy chép ra tệp tạm trước */
   nguon:u=>ios?call("mo",{uri:u}).then(r=>C.convertFileSrc(r.duong)):C.convertFileSrc(u),sang:on=>call("sang",{on}),am:a=>call("am",a),
   ky:du=>call("ky",{du}),gio:()=>call("gio"),batVT:hoi=>call("batVT",{hoi:!!hoi}),
+  tieuCu:ios?null:async so=>(await call("tieuCu",{so})).mm||0,
   loi:()=>call("loi")
 }:null;
 

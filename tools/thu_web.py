@@ -22,4 +22,46 @@ with sync_playwright() as p:
     g = mo(); n = g.evaluate(NUT + ".length"); n < 10 and loi.append(f"Trang chủ chỉ có {n} nút")
     for i in range(n):
         g = mo(); nhan = "nút " + g.evaluate(f"{NUT}[{i}]?.innerText.trim().split('\\n')[0]||'?'"); g.evaluate(f"{NUT}[{i}]?.click()"); g.wait_for_timeout(500); g.context.close()
+    # Máy giả: có phần gốc Android, ống kính 25 mm. Lưu ảnh hỏng khi __hong bật
+    MAY = """(()=>{window.__hong=false;let n=0;const tra={tieuCu:{mm:25},save:()=>{if(__hong)throw new Error('đầy bộ nhớ');return{uri:'content://a/'+(++n)}},gio:()=>({tin:Date.now(),he:Date.now(),nguon:'thử'}),loi:{ds:'[]'},geocode:{text:''}};
+window.Capacitor={isNativePlatform:()=>true,getPlatform:()=>'android',convertFileSrc:u=>u,nativePromise:async(m,k)=>{if(m==='bao')return{};const t=tra[k];if(k==='ky')throw new Error('không có chip');return typeof t==='function'?t():t||{}}};
+const P=MediaStreamTrack.prototype;Object.defineProperty(P,'label',{get(){return 'camera2 0, facing back'}});localStorage.setItem('ghidau.huongdan','1');localStorage.setItem('ghidau.baoloi','"khong"')})()"""
+    def dung(x, ten): x or loi.append(f"{nhan}: {ten}")
+    def may(ma=MAY):
+        c = b.new_context(viewport={"width": 360, "height": 780}, has_touch=True, is_mobile=True, locale="vi-VN"); ma and c.add_init_script(ma); g = c.new_page(); g.on("pageerror", lambda e: loi.append(f"{nhan}: {e}")); g.goto(U); g.wait_for_timeout(1000)
+        for _ in range(3):
+            if g.locator("dialog[open]").count(): g.keyboard.press("Escape"); g.wait_for_timeout(150)
+        return g, c.new_cdp_session(g)
+    def cham(d, kieu, *ds): d.send("Input.dispatchTouchEvent", {"type": kieu, "touchPoints": [{"x": x, "y": y, "id": i} for i, (x, y) in enumerate(ds)]})
+    def chum(d, a, z):
+        """Hai ngón mở từ khoảng cách a ra z"""
+        cham(d, "touchStart", (180, 300)); cham(d, "touchStart", (180, 300), (180, 300 + a))
+        for i in range(1, 9): cham(d, "touchMove", (180, 300), (180, 300 + a + (z - a) * i / 8)); g.wait_for_timeout(16)
+        cham(d, "touchEnd")
+    def gat(d, dx, y=300):
+        x = 180 - dx / 2; cham(d, "touchStart", (x, y))
+        for i in range(1, 9): cham(d, "touchMove", (x + dx * i / 8, y)); g.wait_for_timeout(12)
+        cham(d, "touchEnd"); g.wait_for_timeout(500)
+    M = lambda: g.evaluate("[GD.x.zoom,GD.x.mmZ]"); NUTZ = lambda: g.evaluate("document.querySelector('[data-z][aria-pressed=true]').innerText.replace(/\\s+/g,' ')")
+    def mo_cam(): g.evaluate("document.getElementById('hShot').click();window.NAT||document.getElementById('shot').click()"); g.wait_for_function("GD.x.V.videoWidth>0&&!GD.x.V.hidden"); g.wait_for_timeout(400)
+    nhan = "zoom hai ngón"; g, d = may(); mo_cam(); chum(d, 100, 240); dung(g.evaluate("document.getElementById('zM').classList.contains('ro')"), "không hiện mức zoom khi chụm")
+    z, mm = M(); dung(abs(z - 2.4) < .11, f"mức {z}"); dung(mm == round(25 * z) and NUTZ() == f"2,4× {mm}mm", f"nhãn {NUTZ()}")
+    chum(d, 60, 460); dung(M()[0] == 5, f"mức cao nhất {M()}"); chum(d, 220, 30); dung(M()[0] == 1, f"mức thấp nhất {M()}"); g.click('[data-z="2"]'); dung(M()[0] == 2, "nút 2× không ăn")
+    nhan = "tự lưu và gạt ảnh"
+    for i in range(3): g.evaluate("window.__n=GD.mem().length;document.getElementById('shot').click()"); g.wait_for_function("GD.mem().length===__n+1"); g.wait_for_timeout(700)
+    g.evaluate("document.getElementById('album').click();document.querySelectorAll('#grid button')[0].click()"); g.wait_for_timeout(500)
+    LUU = "document.getElementById('vSave').offsetParent!==null"; TT = "document.getElementById('vT').textContent"; SRC = "GD.mem().findIndex(p=>p.url===document.getElementById('pv').src)"
+    dung(not g.evaluate(LUU), "ảnh đã tự lưu mà còn nút Lưu"); dung(g.evaluate(SRC) == 0, "chưa ở ảnh mới nhất")
+    gat(d, 200); dung(g.evaluate(SRC) == 0, "gạt quá ảnh đầu"); g.focus("#vNote"); g.keyboard.type("ghi chú gạt")
+    gat(d, -200); dung(g.evaluate(SRC) == 1, "gạt trái không sang ảnh cũ hơn"); g.wait_for_timeout(1500); dung(g.evaluate("GD.mem()[0].note") == "ghi chú gạt" and g.evaluate("GD.mem()[1].note") != "ghi chú gạt", "ghi chú mất hoặc vào nhầm ảnh")
+    gat(d, -200); gat(d, -200); dung(g.evaluate(SRC) == 2, "gạt quá ảnh cuối"); gat(d, 200); dung(g.evaluate(SRC) == 1, "gạt phải không sang ảnh mới hơn"); gat(d, 14); dung(g.evaluate(SRC) == 1, "chạm nhẹ mà đổi ảnh"); dung(g.evaluate("document.getElementById('pv').style.transform+document.getElementById('pv').style.opacity") == "", "ảnh bị lệch hoặc mờ sau khi gạt")
+    nhan = "tự lưu bị lỗi"; g.evaluate("document.querySelectorAll('dialog[open]').forEach(x=>x.close());__hong=true;window.__n=GD.mem().length;document.getElementById('shot').click()"); g.wait_for_function("GD.mem().length===__n+1"); g.wait_for_timeout(700)
+    g.evaluate("document.getElementById('album').click();document.querySelectorAll('#grid button')[0].click()"); g.wait_for_timeout(300); dung(g.evaluate(LUU), "lưu hỏng mà không có nút Lưu"); g.evaluate("__hong=false;document.getElementById('vSave').click()"); g.wait_for_timeout(700); dung(not g.evaluate(LUU) and g.evaluate("!!GD.mem()[0].uri"), "bấm Lưu lại không được")
+    g.evaluate("(()=>{const p=GD.mem()[1];p.uri='';p.cho=0;document.querySelectorAll('dialog[open]').forEach(x=>x.close());GD.xem(p)})()"); dung(g.evaluate(LUU), "ảnh bản cũ chỉ có trong Album mà mất nút Lưu")
+    nhan = "chụp khi phải cắt khung hình"; g.evaluate("""document.querySelectorAll('dialog[open]').forEach(x=>x.close());window.__n=GD.mem().length;window.__tinh=0;ImageCapture.prototype.takePhoto=async()=>{__tinh++;const c=document.createElement('canvas'),v=GD.x.V;c.width=v.videoWidth*1.5;c.height=v.videoHeight*2;const x=c.getContext('2d');x.fillStyle='#00f';x.fillRect(0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,'image/jpeg'))};document.getElementById('shot').click()"""); g.wait_for_function("GD.mem().length===__n+1")
+    r = g.evaluate("(async()=>{const i=await createImageBitmap(GD.mem()[0].blob),c=document.createElement('canvas'),v=GD.x.V;c.width=i.width;c.height=i.height;const x=c.getContext('2d');x.drawImage(i,0,0);const p=x.getImageData(i.width/2,i.height/3,1,1).data;return[__tinh,p[2]>200&&p[1]<60,i.height/(v.videoHeight/2*1.5)]})()"); dung(r[0] == 1 and r[1] and abs(r[2] - 1) < .02, f"không cắt từ ảnh tĩnh {r}")
+    nhan = "xoay máy, đổi camera trong lúc chờ ảnh tĩnh"; g.evaluate("""(()=>{window.__n=GD.mem().length;const P=ImageCapture.prototype;P.takePhoto=async()=>{const c=document.createElement('canvas'),v=GD.x.V;c.width=v.videoWidth;c.height=v.videoHeight;const x=c.getContext('2d');x.fillStyle='#f00';x.fillRect(0,0,c.width/2,c.height);x.fillStyle='#00f';x.fillRect(c.width/2,0,c.width/2,c.height);const b=await new Promise(r=>c.toBlob(r,'image/jpeg'));await new Promise(r=>setTimeout(r,900));return b};
+document.getElementById('shot').click();setTimeout(()=>{const e=new Event('ghidauhuong');e.goc=90;dispatchEvent(e);document.getElementById('flip').click()},500)})()"""); g.wait_for_function("GD.mem().length===__n+1")
+    r = g.evaluate("(async()=>{const i=await createImageBitmap(GD.mem()[0].blob),c=document.createElement('canvas');c.width=i.width;c.height=i.height;const x=c.getContext('2d');x.drawImage(i,0,0);const p=x.getImageData(i.width*.2,i.height*.4,1,1).data;return[i.width<i.height,p[0]>p[2]]})()"); dung(r == [True, True], f"ảnh không theo lúc bấm: đứng, không lật = {r}")
+    nhan = "zoom khi không có thông số ống kính"; g, d = may(None); mo_cam(); chum(d, 100, 250); z, mm = M(); dung(abs(z - 2.5) < .11 and mm == 0 and "mm" not in NUTZ(), f"mức {z}, nhãn {NUTZ()}")
 print(f"{len(ds)} ngôn ngữ, {n} nút, {len(loi)} lỗi"); print("\n".join(loi)); sys.exit(bool(loi))

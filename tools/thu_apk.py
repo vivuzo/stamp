@@ -105,6 +105,22 @@ buoc("camera tự mở", lambda: js("await C(()=>E('video').videoWidth>0&&!E('vi
 buoc("màu nền, chữ đọc được", lambda: js("""const bad=[];for(const d of document.querySelectorAll('dialog')){d.showModal();const c=getComputedStyle(d),m=c.backgroundColor.match(/[\\d.]+/g).map(Number),t=c.color.match(/[\\d.]+/g).map(Number),l=x=>.3*x[0]+.59*x[1]+.11*x[2];if(m[3]===0||Math.abs(l(m)-l(t))<120)bad.push(d.id+' '+c.backgroundColor+' '+c.color);d.close()}if(bad.length)throw new Error(bad.join('; '));for(const i of ['toast','cover'])if(E(i).offsetHeight)throw new Error(i+' hiện sẵn');return navigator.userAgent.match(/Chrome\\/\\d+/)[0]"""))
 buoc("vị trí", lambda: js("await C(()=>E('gps').classList.contains('on'),'gps',40000);await D(4000);const l=GD.luc();if(l.z!=='Asia/Ho_Chi_Minh')throw new Error('múi giờ '+l.z);return (l.dc||'(máy ảo không trả địa chỉ)')+' | '+l.z"))
 buoc("chụp và tự lưu", lambda: js("const n=document.querySelectorAll('#grid button').length;E('shot').click();await C(()=>document.querySelectorAll('#grid button').length===n+1,'vào album');await D(2500);if(document.querySelector('dialog[open]')||E('video').hidden)throw new Error('Không quay lại chụp');E('album').click();document.querySelector('#grid button').click();await C(()=>E('pv').naturalWidth>500&&E('pv').getBoundingClientRect().height>100,'ảnh trong màn hình xem');await D(500);return E('vT').textContent") + " " + str(co(r"VivuzoStamp_\d{8}_\d{6}[^\s]*\.jpg"))); anh("2-chup")
+def zoom_may():
+    """Zoom 2×: ảnh phải cắt từ ảnh tĩnh của camera, có tiêu cự thật từ máy, chụp xong khung ngắm vẫn chạy."""
+    v = json.loads(js("""X();window.__tinh=0;const P=ImageCapture.prototype,cu=P.takePhoto;P.takePhoto=function(...a){return cu.apply(this,a).then(async b=>{const i=await createImageBitmap(b);__tinh=[i.width,i.height];i.close();return b})};
+document.querySelector('[data-z="2"]').click();const z=GD.x.zoom,mm=GD.x.mmZ,n=document.querySelectorAll('#grid button').length,t=performance.now();E('shot').click();await C(()=>document.querySelectorAll('#grid button').length===n+1,'chụp khi zoom');const ms=Math.round(performance.now()-t);
+const i=await createImageBitmap(GD.mem()[0].blob),anh=[i.width,i.height],khung=[GD.x.V.videoWidth,GD.x.V.videoHeight];i.close();P.takePhoto=cu;const g=GD.x.V.currentTime;await D(3000);if(E('video').hidden||GD.x.V.currentTime<=g)throw new Error('khung ngắm không chạy lại');document.querySelector('[data-z="1"]').click();return JSON.stringify({z,mm,khung,tinh:__tinh,anh,ms,ve:GD.x.zoom})"""))
+    if v["z"] != 2 or v["ve"] != 1 or not v["tinh"] or not v["mm"]: raise RuntimeError(json.dumps(v))
+    return json.dumps(v)
+def gat_anh():
+    """Gạt ngón tay thật trên màn hình xem ảnh; ảnh đã lưu thì không có nút Lưu."""
+    r = json.loads(js("""X();E('album').click();document.querySelectorAll('#grid button')[0].click();await D(1200);if(E('vSave').offsetParent)throw new Error('ảnh đã lưu mà còn nút Lưu');window.VT=()=>GD.mem().findIndex(p=>p.url===E('pv').src);await C(()=>VT()===0,'ảnh gốc hiện',10000);window.__vet=[];for(const k of['pointerdown','pointermove','pointerup','pointercancel'])addEventListener(k,e=>__vet.push([k.slice(7),e.pointerType,e.isPrimary,Math.round(e.clientX),Math.round(e.clientY),e.target.id].join()),true);
+const b=E('pv').getBoundingClientRect(),k=devicePixelRatio;return JSON.stringify([b.left+b.width*.8,b.left+b.width*.2,b.top+b.height/2].map(x=>Math.round(x*k)))"""))
+    def gat(a, b, vt, ten):
+        o = subprocess.run(["adb", "shell", "input", "swipe", str(a), str(r[2]), str(b), str(r[2]), "300"], capture_output=True, text=True, timeout=60)
+        js(f"try{{await C(()=>VT()==={vt},'',10000)}}catch{{throw new Error('{ten}, đang ở '+VT()+' '+[innerWidth,devicePixelRatio]+' | '+__vet.slice(0,12).join(' ; ')+' | '+{json.dumps((o.stdout + o.stderr)[:150])})}}__vet=[];await D(500);return 1")
+    gat(r[0], r[1], 1, "gạt trái"); gat(r[1], r[0], 0, "gạt phải")
+    return js("X();return 'gạt hai phía được'")
 def mot_anh():
     co_cu = adb("shell", "stat", "-c", "%s", "/sdcard/Pictures/VivuzoStamp/*.jpg").split()
     js("E('vNote').value='Thử ghi chú';E('vNote').dispatchEvent(new Event('change'));await D(5000);X();return 1")
@@ -130,6 +146,7 @@ def luon_luu():
     if sau != truoc + 1: raise RuntimeError(f"thư viện {truoc} -> {sau}")
     return f"thư viện {truoc} -> {sau}"
 buoc("ảnh luôn lưu vào máy", luon_luu)
+buoc("chụp khi zoom", zoom_may); buoc("gạt sang ảnh khác", gat_anh); anh("2b-gat")
 def ma_xac_thuc():
     """Khóa thật trong AndroidKeyStore. Máy ảo không có chip bảo mật nên phải ra 'chưa bị sửa, có lưu ý'."""
     v = js("""X();E('album').click();document.querySelector('#grid button').click();await C(()=>E('pv').naturalWidth>500,'ảnh');await D(500);const f=await(await fetch(E('pv').src)).blob(),r=await XT.kiem(f);if(r.kq!=='vua'||!r.w.includes('phanmem')&&!r.w.includes('khacban'))throw new Error(JSON.stringify(r).slice(0,300));

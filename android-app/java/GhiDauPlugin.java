@@ -7,6 +7,8 @@ import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.hardware.camera2.CameraCharacteristics;
+import android.hardware.camera2.CameraManager;
 import android.location.Address;
 import android.location.Geocoder;
 import android.location.Location;
@@ -28,6 +30,7 @@ import android.print.PrintDocumentInfo;
 import android.print.PrintManager;
 import android.provider.MediaStore;
 import android.util.Base64;
+import android.util.SizeF;
 import android.view.OrientationEventListener;
 import android.view.WindowManager;
 import androidx.activity.OnBackPressedCallback;
@@ -416,6 +419,23 @@ public class GhiDauPlugin extends Plugin implements LocationListener {
             } catch (Exception ignored) {}
             call.resolve(j);
         });
+    }
+
+    /** Tiêu cự quy đổi 35 mm ở mức 1× của camera thứ "so". Chỉ đọc thông số, không mở camera. Máy không công bố thì trả 0. */
+    @PluginMethod
+    public void tieuCu(PluginCall call) {
+        double mm = 0;
+        try {
+            CameraManager m = (CameraManager) getContext().getSystemService(Context.CAMERA_SERVICE);
+            CameraCharacteristics c = m.getCameraCharacteristics(m.getCameraIdList()[call.getInt("so", 0)]);
+            float[] f = c.get(CameraCharacteristics.LENS_INFO_AVAILABLE_FOCAL_LENGTHS);
+            SizeF s = c.get(CameraCharacteristics.SENSOR_INFO_PHYSICAL_SIZE);
+            if (f != null && f.length > 0 && s != null && s.getWidth() > 0) mm = f[0] * 43.27 / Math.hypot(s.getWidth(), s.getHeight());
+            if (mm < 8 || mm > 300) mm = 0; // thông số vô lý thì coi như không có
+        } catch (Exception ignored) {}
+        JSObject j = new JSObject();
+        j.put("mm", mm);
+        call.resolve(j);
     }
 
     /** Ký nội dung mã xác thực. Xem Khoa.java. */
