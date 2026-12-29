@@ -22,6 +22,30 @@ with sync_playwright() as p:
     g = mo(); n = g.evaluate(NUT + ".length"); n < 10 and loi.append(f"Trang chủ chỉ có {n} nút")
     for i in range(n):
         g = mo(); nhan = "nút " + g.evaluate(f"{NUT}[{i}]?.innerText.trim().split('\\n')[0]||'?'"); g.evaluate(f"{NUT}[{i}]?.click()"); g.wait_for_timeout(500); g.context.close()
+    # Quét nhiều trang: trang đã xử lý phải nằm trên máy ngay, không đợi đóng camera (Android có thể tắt WebView bất cứ lúc nào)
+    nhan = "quét nhiều trang"
+    LAY = """()=>new Promise(ok=>{const q=indexedDB.open('ghidau-tailieu',1);q.onupgradeneeded=()=>q.result.createObjectStore('d',{keyPath:'id'});
+      q.onsuccess=()=>{const r=q.result.transaction('d').objectStore('d').getAll();r.onsuccess=()=>{q.result.close();ok(r.result.map(d=>d.pages.length))}}})"""
+    def quet():
+        g = mo(); g.evaluate("GD.store.set('ghidau.quet',1);document.querySelector('[data-k=doc]').click()")
+        g.wait_for_selector("#dCam #cS:not([disabled])", timeout=15000)
+        for _ in range(3): g.click("#cS"); g.wait_for_timeout(300)
+        g.wait_for_timeout(4000); return g
+    g = quet(); g.reload(); g.wait_for_timeout(1500); t = g.evaluate(LAY)
+    t == [3] or loi.append(f"{nhan}: nạp lại khi camera đang mở, còn {t} trang, cần [3]")
+    g.context.close()
+    # Tắt lúc còn đang xử lý: ảnh gốc của mọi trang đã chụp vẫn phải còn
+    g = mo(); g.evaluate("const P=Worker.prototype.postMessage;Worker.prototype.postMessage=function(m,t){if(m.op!=='page')return P.call(this,m,t)};GD.store.set('ghidau.quet',1);document.querySelector('[data-k=doc]').click()")
+    g.wait_for_selector("#dCam #cS:not([disabled])", timeout=15000)
+    for _ in range(3): g.click("#cS"); g.wait_for_timeout(300)
+    g.wait_for_timeout(2000); g.reload(); g.wait_for_timeout(1500); t = g.evaluate(LAY)
+    t == [3] or loi.append(f"{nhan}: tắt lúc đang xử lý, còn {t} trang, cần [3]")
+    g.context.close()
+    g = quet(); g.click("#cE"); g.wait_for_timeout(3000); t = g.evaluate(LAY)
+    t == [3] or loi.append(f"{nhan}: chụp xong, lưu {t} trang, cần [3]")
+    t = g.evaluate(LAY.replace("d.pages.length", "d.pages.map(p=>!!p.th&&!(p.out.size===p.raw.size&&p.out.type===p.raw.type))"))
+    t == [[True] * 3] or loi.append(f"{nhan}: chụp xong, trang chưa được thay bằng ảnh đã xử lý {t}")
+    g.context.close()
     # Máy giả: có phần gốc Android, ống kính 25 mm. Lưu ảnh hỏng khi __hong bật
     MAY = """(()=>{window.__hong=false;let n=0;const tra={tieuCu:{mm:25},save:()=>{if(__hong)throw new Error('đầy bộ nhớ');return{uri:'content://a/'+(++n)}},gio:()=>({tin:Date.now(),he:Date.now(),nguon:'thử'}),loi:{ds:'[]'},geocode:{text:''}};
 window.Capacitor={isNativePlatform:()=>true,getPlatform:()=>'android',convertFileSrc:u=>u,nativePromise:async(m,k,a)=>{if(window.__goc&&k in __goc){__goi.push([k,a]);return __goc[k](a)}if(m==='bao')return{};const t=tra[k];if(k==='ky')throw new Error('không có chip');return typeof t==='function'?t():t||{}}};
