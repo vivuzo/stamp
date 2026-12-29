@@ -1,7 +1,4 @@
-- Sửa lỗi giờ trên ảnh có thể chậm vài giây đến một phút khi mạng chặn máy chủ giờ.
-- Chuyển địa chỉ cập nhật sang kho mới của Vivuzo.
-- Ứng dụng đổi tên thành Vivuzo Stamp, có logo mới. Cài đè lên bản cũ, ảnh và tài liệu vẫn còn.
-- Ảnh, video, PDF mới lưu vào thư mục VivuzoStamp. Tệp cũ vẫn ở thư mục GhiDau.
-- Giao diện đổi sang màu xanh theo biểu tượng mới.
-- Ảnh chụp luôn được lưu vào thư viện của máy.
-- Ảnh, video, kể cả ảnh gốc không dấu, có biểu tượng và tên vivuzo.com ở góc.
+- Chụm hai ngón trên khung ngắm để zoom tới mức tùy ý. Nút zoom ghi mức đang dùng và tiêu cự.
+- Zoom bằng chính camera của điện thoại, ảnh và video zoom nét hơn.
+- Ảnh đã tự lưu vào máy thì không còn nút Lưu về máy. Nút này chỉ hiện khi lần tự lưu bị lỗi.
+- Đang xem một ảnh, gạt sang trái hoặc phải để xem ảnh kế bên.

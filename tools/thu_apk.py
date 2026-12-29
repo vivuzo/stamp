@@ -105,6 +105,19 @@ buoc("camera tự mở", lambda: js("await C(()=>E('video').videoWidth>0&&!E('vi
 buoc("màu nền, chữ đọc được", lambda: js("""const bad=[];for(const d of document.querySelectorAll('dialog')){d.showModal();const c=getComputedStyle(d),m=c.backgroundColor.match(/[\\d.]+/g).map(Number),t=c.color.match(/[\\d.]+/g).map(Number),l=x=>.3*x[0]+.59*x[1]+.11*x[2];if(m[3]===0||Math.abs(l(m)-l(t))<120)bad.push(d.id+' '+c.backgroundColor+' '+c.color);d.close()}if(bad.length)throw new Error(bad.join('; '));for(const i of ['toast','cover'])if(E(i).offsetHeight)throw new Error(i+' hiện sẵn');return navigator.userAgent.match(/Chrome\\/\\d+/)[0]"""))
 buoc("vị trí", lambda: js("await C(()=>E('gps').classList.contains('on'),'gps',40000);await D(4000);const l=GD.luc();if(l.z!=='Asia/Ho_Chi_Minh')throw new Error('múi giờ '+l.z);return (l.dc||'(máy ảo không trả địa chỉ)')+' | '+l.z"))
 buoc("chụp và tự lưu", lambda: js("const n=document.querySelectorAll('#grid button').length;E('shot').click();await C(()=>document.querySelectorAll('#grid button').length===n+1,'vào album');await D(2500);if(document.querySelector('dialog[open]')||E('video').hidden)throw new Error('Không quay lại chụp');E('album').click();document.querySelector('#grid button').click();await C(()=>E('pv').naturalWidth>500&&E('pv').getBoundingClientRect().height>100,'ảnh trong màn hình xem');await D(500);return E('vT').textContent") + " " + str(co(r"VivuzoStamp_\d{8}_\d{6}[^\s]*\.jpg"))); anh("2-chup")
+def zoom_may():
+    """Zoom qua camera thật của máy ảo: camera phải nhận lệnh, khung hình không cắt thêm, trả về 1× được."""
+    v = js("""X();const m=()=>GD.x.mucZoom,tk=()=>GD.x.stream.getVideoTracks()[0],xong=()=>C(()=>!m().cho,'camera nhận mức zoom',10000);const k=tk().getCapabilities().zoom;document.querySelector('[data-z="2"]').click();await xong();
+const a=m(),s=tk().getSettings().zoom;if(a.zoom!==2||k?.max>=2&&(a.may!==2||GD.x.zoom!==1||Math.abs(s-2)>.11))throw new Error(JSON.stringify({k,a,s}));const n=document.querySelectorAll('#grid button').length;E('shot').click();await C(()=>document.querySelectorAll('#grid button').length===n+1,'chụp khi zoom');
+document.querySelector('[data-z="1"]').click();await xong();if(m().zoom!==1||m().may!==1)throw new Error('không về 1×');await D(2500);return `camera tới ${k?.max??'không có zoom'}, đã đặt ${s}, ${a.mm} mm, nhãn ${tk().label}`""")
+    return v
+def gat_anh():
+    """Gạt ngón tay thật trên màn hình xem ảnh; ảnh đã lưu thì không có nút Lưu."""
+    js("X();E('album').click();document.querySelectorAll('#grid button')[0].click();await D(1200);if(E('vSave').offsetParent)throw new Error('ảnh đã lưu mà còn nút Lưu');window.__src=E('pv').src;return 1")
+    r = json.loads(js("const b=E('pv').getBoundingClientRect(),k=devicePixelRatio;return JSON.stringify([b.left+b.width*.8,b.left+b.width*.2,b.top+b.height/2].map(x=>Math.round(x*k)))"))
+    adb("shell", "input", "swipe", str(r[0]), str(r[2]), str(r[1]), str(r[2]), "200")
+    js("await C(()=>E('pv').src!==__src,'sang ảnh kế bên',8000);await D(1200);window.__s2=E('pv').src;return 1"); adb("shell", "input", "swipe", str(r[1]), str(r[2]), str(r[0]), str(r[2]), "200")
+    return js("await C(()=>E('pv').src!==__s2,'quay lại ảnh trước',8000);X();return 'gạt hai phía được'")
 def mot_anh():
     co_cu = adb("shell", "stat", "-c", "%s", "/sdcard/Pictures/VivuzoStamp/*.jpg").split()
     js("E('vNote').value='Thử ghi chú';E('vNote').dispatchEvent(new Event('change'));await D(5000);X();return 1")
@@ -130,6 +143,7 @@ def luon_luu():
     if sau != truoc + 1: raise RuntimeError(f"thư viện {truoc} -> {sau}")
     return f"thư viện {truoc} -> {sau}"
 buoc("ảnh luôn lưu vào máy", luon_luu)
+buoc("zoom bằng camera của máy", zoom_may); buoc("gạt sang ảnh khác", gat_anh); anh("2b-gat")
 def ma_xac_thuc():
     """Khóa thật trong AndroidKeyStore. Máy ảo không có chip bảo mật nên phải ra 'chưa bị sửa, có lưu ý'."""
     v = js("""X();E('album').click();document.querySelector('#grid button').click();await C(()=>E('pv').naturalWidth>500,'ảnh');await D(500);const f=await(await fetch(E('pv').src)).blob(),r=await XT.kiem(f);if(r.kq!=='vua'||!r.w.includes('phanmem')&&!r.w.includes('khacban'))throw new Error(JSON.stringify(r).slice(0,300));

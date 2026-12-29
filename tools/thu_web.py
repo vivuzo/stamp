@@ -22,4 +22,43 @@ with sync_playwright() as p:
     g = mo(); n = g.evaluate(NUT + ".length"); n < 10 and loi.append(f"Trang chủ chỉ có {n} nút")
     for i in range(n):
         g = mo(); nhan = "nút " + g.evaluate(f"{NUT}[{i}]?.innerText.trim().split('\\n')[0]||'?'"); g.evaluate(f"{NUT}[{i}]?.click()"); g.wait_for_timeout(500); g.context.close()
+    # Máy giả: có phần gốc Android, camera zoom được tới 8×, ống kính 25 mm. Lưu ảnh hỏng khi __hong bật
+    MAY = """(()=>{window.__gui=[];window.__hong=false;let n=0;const tra={tieuCu:{mm:25},save:()=>{if(__hong)throw new Error('đầy bộ nhớ');return{uri:'content://a/'+(++n)}},gio:()=>({tin:Date.now(),he:Date.now(),nguon:'thử'}),loi:{ds:'[]'},geocode:{text:''}};
+window.Capacitor={isNativePlatform:()=>true,getPlatform:()=>'android',convertFileSrc:u=>u,nativePromise:async(m,k)=>{if(m==='bao')return{};const t=tra[k];if(k==='ky')throw new Error('không có chip');return typeof t==='function'?t():t||{}}};
+const P=MediaStreamTrack.prototype,g=P.getCapabilities;P.getCapabilities=function(){return{...g.call(this),zoom:{min:1,max:8,step:.1}}};P.applyConstraints=async function(c){const z=c.advanced?.[0]?.zoom;if(window.__hongZoom)throw new DOMException('không nhận','OperationError');if(z)__gui.push(z)};
+Object.defineProperty(P,'label',{get(){return 'camera2 0, facing back'}});localStorage.setItem('ghidau.huongdan','1');localStorage.setItem('ghidau.baoloi','"khong"')})()"""
+    def dung(x, ten): x or loi.append(f"{nhan}: {ten}")
+    def may(ma=MAY):
+        c = b.new_context(viewport={"width": 360, "height": 780}, has_touch=True, is_mobile=True, locale="vi-VN"); ma and c.add_init_script(ma); g = c.new_page(); g.on("pageerror", lambda e: loi.append(f"{nhan}: {e}")); g.goto(U); g.wait_for_timeout(1000)
+        for _ in range(3):
+            if g.locator("dialog[open]").count(): g.keyboard.press("Escape"); g.wait_for_timeout(150)
+        return g, c.new_cdp_session(g)
+    def cham(d, kieu, *ds): d.send("Input.dispatchTouchEvent", {"type": kieu, "touchPoints": [{"x": x, "y": y, "id": i} for i, (x, y) in enumerate(ds)]})
+    def chum(d, a, z):
+        """Hai ngón mở từ khoảng cách a ra z"""
+        cham(d, "touchStart", (180, 300)); cham(d, "touchStart", (180, 300), (180, 300 + a))
+        for i in range(1, 9): cham(d, "touchMove", (180, 300), (180, 300 + a + (z - a) * i / 8)); g.wait_for_timeout(16)
+        cham(d, "touchEnd")
+    def gat(d, dx, y=300):
+        x = 180 - dx / 2; cham(d, "touchStart", (x, y))
+        for i in range(1, 9): cham(d, "touchMove", (x + dx * i / 8, y)); g.wait_for_timeout(12)
+        cham(d, "touchEnd"); g.wait_for_timeout(500)
+    M = lambda: g.evaluate("GD.x.mucZoom"); NUTZ = lambda: g.evaluate("document.querySelector('[data-z][aria-pressed=true]').innerText.replace(/\\s+/g,' ')")
+    def mo_cam(): g.evaluate("document.getElementById('hShot').click();window.NAT||document.getElementById('shot').click()"); g.wait_for_function("GD.x.V.videoWidth>0&&!GD.x.V.hidden"); g.wait_for_timeout(400)
+    nhan = "zoom bằng camera của máy"; g, d = may(); mo_cam(); chum(d, 100, 240); dung(g.evaluate("document.getElementById('zM').classList.contains('ro')"), "không hiện mức zoom khi chụm"); g.wait_for_timeout(900)
+    m = M(); dung(abs(m["zoom"] - 2.4) < .11 and m["may"] == m["zoom"] and g.evaluate("GD.x.zoom") == 1, f"mức {m}"); dung(g.evaluate("__gui.at(-1)") == m["zoom"], "camera chưa nhận mức cuối"); dung(m["mm"] == round(25 * m["zoom"]) and NUTZ() == f"2,4× {m['mm']}mm", f"nhãn {NUTZ()}")
+    chum(d, 60, 460); g.wait_for_timeout(900); m = M(); dung(m["zoom"] == 8 and m["may"] == 8, f"mức cao nhất {m}")
+    g.evaluate("(async()=>{window.__q=await GD.camSau()})()"); g.wait_for_timeout(900); dung(g.evaluate("__gui.at(-1)") == 1, "mở quét mà camera chưa về 1×"); g.evaluate("__q.xong()"); g.wait_for_timeout(900); dung(g.evaluate("__gui.at(-1)") == 8, "đóng quét mà camera chưa về mức cũ")
+    nhan = "camera không nhận lệnh zoom"; g.click('[data-z="1"]'); g.wait_for_timeout(900); g.evaluate("window.__hongZoom=true"); g.click('[data-z="2"]'); g.wait_for_timeout(1500); m = M(); dung(m["zoom"] == 2 and m["may"] == 1 and g.evaluate("GD.x.zoom") == 2, f"chưa chuyển sang cắt khung hình {m}")
+    nhan = "tự lưu và gạt ảnh"
+    for i in range(3): g.evaluate("window.__n=GD.mem().length;document.getElementById('shot').click()"); g.wait_for_function("GD.mem().length===__n+1"); g.wait_for_timeout(700)
+    g.evaluate("document.getElementById('album').click();document.querySelectorAll('#grid button')[0].click()"); g.wait_for_timeout(500)
+    LUU = "document.getElementById('vSave').offsetParent!==null"; TT = "document.getElementById('vT').textContent"; SRC = "GD.mem().findIndex(p=>p.url===document.getElementById('pv').src)"
+    dung(not g.evaluate(LUU), "ảnh đã tự lưu mà còn nút Lưu"); dung(g.evaluate(SRC) == 0, "chưa ở ảnh mới nhất")
+    gat(d, 200); dung(g.evaluate(SRC) == 0, "gạt quá ảnh đầu"); g.focus("#vNote"); g.keyboard.type("ghi chú gạt")
+    gat(d, -200); dung(g.evaluate(SRC) == 1, "gạt trái không sang ảnh cũ hơn"); g.wait_for_timeout(1500); dung(g.evaluate("GD.mem()[0].note") == "ghi chú gạt" and g.evaluate("GD.mem()[1].note") != "ghi chú gạt", "ghi chú mất hoặc vào nhầm ảnh")
+    gat(d, -200); gat(d, -200); dung(g.evaluate(SRC) == 2, "gạt quá ảnh cuối"); gat(d, 200); dung(g.evaluate(SRC) == 1, "gạt phải không sang ảnh mới hơn"); gat(d, 14); dung(g.evaluate(SRC) == 1, "chạm nhẹ mà đổi ảnh"); dung(g.evaluate("document.getElementById('pv').style.transform+document.getElementById('pv').style.opacity") == "", "ảnh bị lệch hoặc mờ sau khi gạt")
+    nhan = "tự lưu bị lỗi"; g.evaluate("document.querySelectorAll('dialog[open]').forEach(x=>x.close());__hong=true;window.__n=GD.mem().length;document.getElementById('shot').click()"); g.wait_for_function("GD.mem().length===__n+1"); g.wait_for_timeout(700)
+    g.evaluate("document.getElementById('album').click();document.querySelectorAll('#grid button')[0].click()"); g.wait_for_timeout(300); dung(g.evaluate(LUU), "lưu hỏng mà không có nút Lưu"); g.evaluate("__hong=false;document.getElementById('vSave').click()"); g.wait_for_timeout(700); dung(not g.evaluate(LUU) and g.evaluate("!!GD.mem()[0].uri"), "bấm Lưu lại không được")
+    nhan = "zoom khi camera không hỗ trợ"; g, d = may(None); mo_cam(); chum(d, 100, 250); g.wait_for_timeout(300); m = M(); dung(abs(m["zoom"] - 2.5) < .11 and m["may"] == 1 and m["mm"] == 0, f"mức {m}")
 print(f"{len(ds)} ngôn ngữ, {n} nút, {len(loi)} lỗi"); print("\n".join(loi)); sys.exit(bool(loi))
