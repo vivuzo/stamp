@@ -1,2 +1,1 @@
-- Bấm chụp là khung ngắm chớp ngay, chụp liên tiếp được, không phải bấm lần hai.
-- Bỏ khung vuông hiện quanh nút chụp khi bấm.
+- Ảnh vừa chụp không còn bật lên che khung ngắm. Ô Album có vòng xoay khi đang xử lý ảnh, xong thì hiện ảnh mới.

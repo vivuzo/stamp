@@ -40,7 +40,9 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .ov{position:absolute;inset:0;margin:auto;pointer-events:none}.ov>*{pointer-events:auto}.thap .zoom{top:58px;gap:3px}.thap .zoom button{width:36px;height:36px;min-width:36px;min-height:36px}
 .box{position:absolute;overflow:hidden;inset:0;margin:auto}
 .box>*{position:absolute;inset:0;width:100%;height:100%}
-#chop{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}video{object-fit:cover}#frz{object-fit:contain;background:#0f2424}#bay{position:fixed;z-index:8;object-fit:cover;pointer-events:none;border-radius:6px;box-shadow:0 6px 24px #0006}
+#chop{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}video{object-fit:cover}#frz{object-fit:contain;background:#0f2424}
+/* Đang xử lý ảnh vừa chụp: ô Album tối nhẹ và có vòng xoay, khung ngắm để trống cho tấm tiếp theo */
+#thumb{position:relative}#thumb.doi::before{content:"";position:absolute;inset:0;border-radius:12px;background:#0007}#thumb.doi::after{content:"";position:absolute;inset:0;margin:auto;width:20px;height:20px;border-radius:50%;border:2.5px solid #fff5;border-top-color:#fff;animation:xoayAnh .8s linear infinite}#thumb.doi svg{visibility:hidden}@keyframes xoayAnh{to{transform:rotate(1turn)}}
 .zoom{position:absolute;right:10px;top:max(64px,calc(50% - 72px));display:flex;flex-direction:column;gap:8px}
 .zoom button{width:44px;height:44px;min-height:44px;background:#0f2424b8;color:#fff;border-radius:50%;padding:0;font-size:14px;font-weight:600}
 .zoom [aria-pressed=true]{background:#fff;color:#0f2424}.zoom small{display:block;font-size:11px;line-height:1;font-weight:600;letter-spacing:-.3px}.zoom button{line-height:1.15}
@@ -403,7 +405,7 @@ oCam:["Mở thẳng camera khi vào ứng dụng","Open the camera when the app 
 g0:["Bắt đầu từ trang chủ","Start from the home screen","从首页开始","홈에서 시작하기","ホームから始める","เริ่มจากหน้าแรก","Mulai dari beranda","Empiece por el inicio"],
 g0d:["Chọn việc cần làm, hoặc gõ vào ô tìm kiếm. Đang chụp mà muốn đổi việc khác, bấm Trang chủ ở góc dưới.","Pick what you need or type in the search box. While shooting, tap Home at the bottom to do something else.","选择要做的事，或在搜索框输入。拍摄时点击下方“首页”即可切换。","할 일을 고르거나 검색창에 입력하세요. 촬영 중에는 아래의 홈을 눌러 다른 기능으로 갈 수 있습니다.","やりたいことを選ぶか、検索欄に入力します。撮影中は下の「ホーム」で戻れます。","เลือกสิ่งที่ต้องการ หรือพิมพ์ในช่องค้นหา ขณะถ่ายภาพ แตะหน้าแรกด้านล่างเพื่อทำอย่างอื่น","Pilih yang ingin dilakukan atau ketik di kotak pencarian. Saat memotret, ketuk Beranda di bawah untuk beralih.","Elija lo que necesita o escriba en el buscador. Al fotografiar, pulse Inicio abajo para cambiar de tarea."],
 g1:["Chụp ảnh có dấu","Take a stamped photo","拍摄带水印的照片","스탬프 사진 찍기","スタンプ付きで撮る","ถ่ายภาพพร้อมตรา","Ambil foto bercap","Tomar una foto con sello"],
-g1d:["Bấm nút chụp. Ảnh tự bay về Album và bạn chụp tiếp được ngay. Cầm ngang máy thì dấu tự xoay theo.","Tap the shutter button. The photo flies to the Album and you can keep shooting. Turn the phone sideways and the stamp follows.","点击拍摄按钮，照片自动进入相册，可继续拍摄。横持手机时水印会随之旋转。","촬영 버튼을 누르면 사진이 앨범으로 이동하고 바로 이어서 찍을 수 있습니다. 가로로 들면 스탬프도 회전합니다.","撮影ボタンを押すと写真はアルバムへ入り、続けて撮影できます。横向きに持つとスタンプも回転します。","แตะปุ่มถ่าย ภาพจะเข้าอัลบั้มและถ่ายต่อได้ทันที ถือเครื่องแนวนอนตราจะหมุนตาม","Ketuk tombol rana. Foto masuk ke Album dan Anda bisa lanjut memotret. Miringkan ponsel, cap ikut berputar.","Pulse el botón de captura. La foto va al Álbum y puede seguir disparando. Si gira el teléfono, el sello también gira."],
+g1d:["Bấm nút chụp. Ảnh tự vào Album và bạn chụp tiếp được ngay. Cầm ngang máy thì dấu tự xoay theo.","Tap the shutter button. The photo goes to the Album and you can keep shooting. Turn the phone sideways and the stamp follows.","点击拍摄按钮，照片自动进入相册，可继续拍摄。横持手机时水印会随之旋转。","촬영 버튼을 누르면 사진이 앨범으로 이동하고 바로 이어서 찍을 수 있습니다. 가로로 들면 스탬프도 회전합니다.","撮影ボタンを押すと写真はアルバムへ入り、続けて撮影できます。横向きに持つとスタンプも回転します。","แตะปุ่มถ่าย ภาพจะเข้าอัลบั้มและถ่ายต่อได้ทันที ถือเครื่องแนวนอนตราจะหมุนตาม","Ketuk tombol rana. Foto masuk ke Album dan Anda bisa lanjut memotret. Miringkan ponsel, cap ikut berputar.","Pulse el botón de captura. La foto va al Álbum y puede seguir disparando. Si gira el teléfono, el sello también gira."],
 g2:["Chọn mẫu dấu","Choose a stamp style","选择水印样式","스탬프 양식 선택","スタンプの種類を選ぶ","เลือกรูปแบบตรา","Pilih gaya cap","Elegir el tipo de sello"],
 g2d:["Vuốt hàng nút dưới khung ngắm: Cơ bản, Công việc, Chấm công, Trước / Sau, Một dòng.","Swipe the row under the viewfinder: Basic, Job, Attendance, Before / After, One line.","滑动取景框下方的按钮：基本、工作、考勤、前后对比、单行。","화면 아래 버튼을 밀어 기본, 작업, 출퇴근, 전 / 후, 한 줄 중에서 고르세요.","画面下のボタンから、基本、作業、勤怠、前 / 後、一行を選びます。","ปัดแถวปุ่มใต้ช่องมองภาพ: พื้นฐาน งาน ลงเวลา ก่อน / หลัง บรรทัดเดียว","Geser deretan tombol di bawah bidikan: Dasar, Pekerjaan, Absensi, Sebelum / Sesudah, Satu baris.","Deslice la fila bajo el visor: Básico, Trabajo, Asistencia, Antes / Después, Una línea."],
 g3:["Sửa nội dung và kiểu dấu","Edit the stamp","编辑水印内容和样式","스탬프 내용과 모양 편집","スタンプの内容と見た目を編集","แก้ข้อความและรูปแบบตรา","Ubah isi dan gaya cap","Editar el sello"],
@@ -694,7 +696,7 @@ let cur=null,base=null;
 /* Ảnh vừa chụp có khi phải đợi tới lượt, nên lấy cài đặt lúc bấm máy (d.st), không lấy cài đặt hiện tại */
 async function render(src,sx,sy,sw,sh,mir,d,first=true,rot=0){await fontReady();const cs=first&&d.st||st,[mx,jq]=QL[cs.ql??st.ql],k=Math.min(1,(first?mx:1e5)/Math.max(sw,sh)),W=Math.round(sw*k),H=Math.round(sh*k),e=document.createElement("canvas");const o9=rot%180,FW=o9?H:W,FH=o9?W:H;e.width=FW;e.height=FH;const c=e.getContext("2d");
   c.save();if(rot){c.translate(FW/2,FH/2);c.rotate(rot*Math.PI/180);c.translate(-W/2,-H/2)}if(mir){c.translate(W,0);c.scale(-1,1)}if(first)c.filter=FLT[cs.filt];c.imageSmoothingQuality="high";c.drawImage(src,sx,sy,sw,sh,0,0,W,H);if(first)locTay(c,cs.filt,W,H);c.restore();const raw=document.createElement("canvas");raw.width=FW;raw.height=FH;raw.getContext("2d").drawImage(e,0,0);stamp(c,FW,FH,d);
-  let blob=await new Promise(r=>e.toBlob(r,"image/jpeg",jq));if(!blob)throw 0;blob=await kyAnh(await ganExif(blob,d),d);return{raw,blob,th:await nho(e)}}
+  const th=nho(e);let blob=await new Promise(r=>e.toBlob(r,"image/jpeg",jq));if(!blob)throw 0;blob=await kyAnh(await ganExif(blob,d),d);return{raw,blob,th:await th}}
 let seq=0;
 async function commit(res,d,open=true){const cs=d.st||st,id=Math.max(+now()*100+(seq++%100),(mem[0]?.id||0)+2),p={id,z:d.z,nk:!!d.imported,ky:d.ky?d.ma:"",cho:NAT?1:0,name:nameOf(d.t||now(),d.z||(d.t?"":mui()),d.dc,cs)+(d.t&&!d.imported?"":"_"+String(id).slice(-5))+".jpg",blob:res.blob,th:res.th,nt:!d.t,note:d.note,ts:d.t?+d.t:0};
   /* Chụp liên tiếp trong cùng một giây thì thêm số cho khỏi trùng tên */
@@ -703,14 +705,14 @@ async function commit(res,d,open=true){const cs=d.st||st,id=Math.max(+now()*100+
   if(cs.oOrig){const b=await new Promise(r=>banGoc(res.raw).toBlob(r,"image/jpeg",QL[cs.ql][1])).then(b=>b&&ganExif(b,d)).then(b=>b&&kyAnh(b,d,true));if(b)await put({id:id-1,z:p.z,nk:p.nk,cho:p.cho,ky:p.ky,name:p.name.replace(/\.jpg$/,"_goc.jpg"),blob:b,nt:p.nt,note:p.note,ts:p.ts})}
   await put(p);last1={id:p.id,b:{raw:res.raw,d}};const both=()=>{autoSave(p);const g=mem.find(x=>x.id===p.id-1);g&&autoSave(g)};
   if(open!=="shot"){if(open)show(p,last1.b);both();return}
-  both();fly(p)}
+  both();nay()}
 /* Ảnh vừa chụp còn giữ bản chưa đóng dấu trong bộ nhớ, nên mở lại từ Album vẫn sửa được ghi chú */
 let last1=null;
 async function drop(id){if(!mem.some(x=>x.id===id))return;mem=mem.filter(x=>x.id!==id);grid();try{await tx("readwrite",s=>s.delete(id))}catch{}}
-function fly(p){const h=$("thumb"),a=$("box").getBoundingClientRect(),b=h.getBoundingClientRect();if(!h.animate||matchMedia("(prefers-reduced-motion:reduce)").matches)return;$("bay")?.remove();const i=new Image;i.id="bay";i.alt="";i.src=url(p);Object.assign(i.style,{left:a.left+"px",top:a.top+"px",width:a.width+"px",height:a.height+"px",transformOrigin:"0 0"});document.body.append(i);
-  const go=()=>{const m=i.animate([{transform:"none",opacity:1},{transform:"scale(.92)",opacity:1,offset:.2},{transform:`translate(${b.left-a.left}px,${b.top-a.top}px) scale(${b.width/a.width},${b.height/a.height})`,opacity:.85}],{duration:480,easing:"cubic-bezier(.5,0,.2,1)"});m.onfinish=m.oncancel=()=>{i.remove();h.animate([{transform:"scale(1)"},{transform:"scale(1.18)"},{transform:"scale(1)"}],{duration:220})}};i.decode().then(go,()=>i.remove())}
+/* Ảnh vào Album thì ô Album nảy nhẹ. Không phóng ảnh lên khung ngắm: lúc ảnh xong người dùng đã ngắm tấm khác */
+function nay(){const h=$("thumb");if(h.animate&&!matchMedia("(prefers-reduced-motion:reduce)").matches)h.animate([{transform:"scale(1)"},{transform:"scale(1.18)"},{transform:"scale(1)"}],{duration:220})}
 /* Ghi một video vừa quay vào Album */
-async function luuV({d,bia,uri,vb,s,ten,ky,co}){const id=Math.max(+now()*100+(seq++%100),(mem[0]?.id||0)+2),p={id,z:d.z,ky,name:ten,blob:bia,th:await nho(bia),note:d.note,ts:+d.t,uri,vb,v:{s,co}};await put(p);last1=null;fly(p);return p}
+async function luuV({d,bia,uri,vb,s,ten,ky,co}){const id=Math.max(+now()*100+(seq++%100),(mem[0]?.id||0)+2),p={id,z:d.z,ky,name:ten,blob:bia,th:await nho(bia),note:d.note,ts:+d.t,uri,vb,v:{s,co}};await put(p);last1=null;nay();return p}
 /* Lưu thẳng vào thư viện; khi sửa ghi chú thì thay bản vừa lưu */
 let asQ=Promise.resolve();const autoSave=p=>{if(!NAT||p.v)return;p.dl=true;if(cur?.id===p.id)nutLuu(p);asQ=asQ.then(async()=>{const o=mem.find(x=>x.id===p.id);if(!o)return;const u=await NAT.save(p.blob,p.name,st.folder,o.uri);const q=mem.find(x=>x.id===p.id);if(q){q.uri=u;q.cho=0;q.dl=false;if(cur?.id===p.id){cur.uri=u;nutLuu(q)}tx("readwrite",s=>s.put(rec(q))).catch(()=>{})}}).catch(e=>{const q=mem.find(x=>x.id===p.id);if(q){q.cho=1;q.dl=false;if(cur?.id===p.id)nutLuu(q);tx("readwrite",s=>s.put(rec(q))).catch(()=>{})}loi(e);toast(tr("fail"))})};
 /* Tiếng chụp tạo bằng âm thanh ngắn, không cần tệp */
@@ -719,12 +721,12 @@ let cd=0;function countdown(n){return new Promise(ok=>{const e=$("count");e.hidd
 /* Khung ngắm chớp ngay khi bấm máy, để người dùng biết đã chụp dù điện thoại đang tắt tiếng */
 const chop=()=>$("chop").animate?.([{opacity:0},{opacity:.8,offset:.3},{opacity:0}],{duration:180});
 /* Ảnh từ camera gốc đóng dấu và lưu lần lượt ở phía sau, nút chụp nhận tiếp được ngay. Chờ quá 3 tấm thì đợi bớt cho nhẹ bộ nhớ */
-let xuLy=Promise.resolve(),soCho=0;
+let xuLy=Promise.resolve(),soCho=0,dangBam=false;const doiAnh=()=>$("thumb").classList.toggle("doi",dangBam||soCho>0);
 async function shoot(){
   if(!coMay()){if(noLive)return $("cam").click();try{await live()}catch(e){off();noLive=true;return $("cam").click()}
     /* Camera vừa bị ngắt, ví dụ ứng dụng khác lấy mất: mở lại rồi chụp luôn, không bắt bấm lần hai */
     if(!NAT||vid||!coMay())return}
-  if(st.timer&&!(await countdown(st.timer)))return;if(!coMay())return;click();chop();
+  if(st.timer&&!(await countdown(st.timer)))return;if(!coMay())return;click();chop();dangBam=true;doiAnh();
   /* Chốt hướng cầm máy, camera, khung hình và bấm máy ngay lúc chạm nút: chờ giờ và ảnh tĩnh mất một nhịp, người dùng có thể đã xoay máy hoặc rời màn hình */
   const mir=facing==="user"&&st.oMir,goc=tiltNow(),b=$("box"),R=b.clientWidth/b.clientHeight,tam=may?NAT.may.chup():null;let goc0=!!may;tam?.catch(()=>{});
   await Promise.race([dongGio(),new Promise(r=>setTimeout(r,400))]);let d={...luc(),st:{...st,logo:""},logo};
@@ -732,7 +734,7 @@ async function shoot(){
   let tep;if(goc0)try{tep=await tam}catch(e){if(!may)throw e;loi(e);mayHong=true;await live();if(!stream)throw e;goc0=false;d={...d,...luc()}}
   let nguon=V,vw=V.videoWidth,vh=V.videoHeight;const cat=()=>{let w=vw,h=w/R;if(h>vh){h=vh;w=h*R}return[w,h]};
   if(goc0){
-    soCho++;xuLy=xuLy.then(async()=>{const i=await createImageBitmap(tep).catch(e=>{if(may){mayHong=true;live().catch(off)}throw e});try{vw=i.width;vh=i.height;const[w,h]=cat();await commit(await render(i,(vw-w)/2,(vh-h)/2,w,h,mir,d,true,goc),d,"shot")}finally{i.close()}}).catch(e=>{loi(e);toast(tr("fail"))}).finally(()=>soCho--);
+    soCho++;xuLy=xuLy.then(async()=>{const i=await createImageBitmap(tep).catch(e=>{if(may){mayHong=true;live().catch(off)}throw e});try{vw=i.width;vh=i.height;const[w,h]=cat();await commit(await render(i,(vw-w)/2,(vh-h)/2,w,h,mir,d,true,goc),d,"shot")}finally{i.close()}}).catch(e=>{loi(e);toast(tr("fail"))}).finally(()=>{soCho--;doiAnh()});
     if(soCho>3)await xuLy;return}
   let[w,h]=cat();w/=zoom;h/=zoom;
   if(zoom>1&&NAT){const a=await anhTinh(vw,vh);if(a){const k=Math.min(a.width/vw,a.height/vh);nguon=a;w*=k;h*=k;vw=a.width;vh=a.height}}
@@ -870,7 +872,7 @@ $("veNha").onclick=veNha;$("hD").onclick=()=>locate();$("edit").onclick=()=>$("d
 document.querySelectorAll("dialog").forEach(d=>d.addEventListener("click",e=>{if(e.target===d||e.target.closest("[data-x]"))d.close()}));
 $("dView").addEventListener("close",()=>{base=null;const v=$("vv");v.onerror=null;v.pause();v.removeAttribute("src");v.load()});
 /* Bấm khi máy đang chụp dở thì nhớ lại, chụp tiếp ngay sau đó, không bỏ mất cú bấm */
-let busy=false,them=false;$("shot").onclick=async()=>{if(window.VD?.dang())return VD.dung();if(countdown.stop)return countdown.stop();if(busy){them=!vid&&!st.timer;return}busy=true;try{await Promise.race([hangMo.catch(()=>{}),nghi(8000)]);if(NAT&&vid&&!stream)await live().catch(e=>{off();throw e});if(vid&&stream){if(!st.timer||await countdown(st.timer))await VD.quay()}else await shoot()}catch(e){them=false;loi(e);toast(tr("fail"))}busy=false;if(them){them=false;if(!vid&&!nha&&coMay())$("shot").click()}};
+let busy=false,them=false;$("shot").onclick=async()=>{if(window.VD?.dang())return VD.dung();if(countdown.stop)return countdown.stop();if(busy){them=!vid&&!st.timer;return}busy=true;try{await Promise.race([hangMo.catch(()=>{}),nghi(8000)]);if(NAT&&vid&&!stream)await live().catch(e=>{off();throw e});if(vid&&stream){if(!st.timer||await countdown(st.timer))await VD.quay()}else await shoot()}catch(e){them=false;loi(e);toast(tr("fail"))}busy=dangBam=false;doiAnh();if(them){them=false;if(!vid&&!nha&&coMay())$("shot").click()}};
 $("flip").onclick=()=>{facing=facing==="user"?"environment":"user";live().catch(()=>{off();toast(tr("fail"))})};
 $("torch").onclick=async()=>{try{if(may)await NAT.may.den(!torch);else await stream.getVideoTracks()[0].applyConstraints({advanced:[{torch:!torch}]});torch=!torch;$("torch").classList.toggle("on",torch)}catch(e){loi(e);toast(tr("fail"))}};
 $("zoom").onclick=e=>{const b=e.target.closest("[data-z]");b&&setZoom(+b.dataset.z,true)};$("gps").onclick=()=>locate();
