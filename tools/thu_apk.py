@@ -148,7 +148,7 @@ def luon_luu():
     return f"thư viện {truoc} -> {sau}"
 buoc("ảnh luôn lưu vào máy", luon_luu)
 buoc("chụp khi zoom", zoom_may); buoc("gạt sang ảnh khác", gat_anh); anh("2b-gat")
-GOC = "const goc=()=>C(()=>!!GD.x.may&&!GD.x.stream,'camera gốc mở',20000),so=()=>document.querySelectorAll('#grid button').length,chup=async()=>{const n=so();E('shot').click();await C(()=>so()===n+1,'chụp: '+E('toast').textContent,15000)};"
+GOC = "const goc=()=>C(()=>!!GD.x.may&&!GD.x.stream,'camera gốc mở',20000),so=()=>document.querySelectorAll('#grid button').length,xong=()=>C(()=>!GD.x.dangChup,'chụp xong hẳn',15000),chup=async()=>{await xong();const n=so();E('shot').click();await C(()=>so()===n+1,'chụp: '+E('toast').textContent,15000);await xong()};"
 def goc_mo():
     """Bật camera gốc. Khung ngắm trên màn hình phải có hình và giống ảnh chụp ra, đúng tỉ lệ."""
     import io
@@ -180,7 +180,7 @@ def goc_chuyen():
     js(GOC + "E('flip').click();await D(500);await goc();await D(800);await chup();E('flip').click();await D(500);await goc();return 1")
     js(GOC + "for(let i=0;i<3;i++){E('mV').click();await C(()=>!!GD.x.stream&&!GD.x.may&&E('video').videoWidth>0,'camera cho video',20000);E('mA').click();await C(()=>!!GD.x.may,'về camera gốc',20000)}await chup();return 1")
     js(GOC + "for(let i=0;i<2;i++){const q=await GD.camSau();if(!q.luong())throw new Error('quét không có camera');await D(800);q.xong();await C(()=>!!GD.x.may,'quét xong',20000)}for(let i=0;i<4;i++){GD.veNha();await D(i*150);GD.vaoCam();await goc()}await chup();return 1")
-    js(GOC + "await goc();for(const[f,ms]of[60,420].flatMap(t=>[()=>GD.veNha(),()=>E('flip').click(),()=>E('mV').click()].map(f=>[f,t]))){const n=so(),m0=__bam.length;E('shot').click();await D(ms);const v=[E('video').videoWidth,!!GD.x.may];f();try{await C(()=>so()===n+1,`chụp rồi ${ms} ms sau rời ngay `+f,15000)}catch(e){throw new Error(e.message+' | '+JSON.stringify([v,__bam.slice(m0),__loi]))}if(f.toString().includes('mV'))E('mA').click();GD.vaoCam();await D(300);await goc()}return 1")
+    js(GOC + "await goc();for(const[f,ms]of[60,420].flatMap(t=>[()=>GD.veNha(),()=>E('flip').click(),()=>E('mV').click()].map(f=>[f,t]))){await xong();const n=so(),m0=__bam.length;E('shot').click();await D(ms);const v=[E('video').videoWidth,!!GD.x.may];f();try{await C(()=>so()===n+1,`chụp rồi ${ms} ms sau rời ngay `+f,15000)}catch(e){throw new Error(e.message+' | '+JSON.stringify([v,__bam.slice(m0),__loi]))}if(f.toString().includes('mV'))E('mA').click();GD.vaoCam();await D(300);await goc()}return 1")
     js(GOC + "await goc();NAT.share(GD.mem()[0].blob,'a.jpg').catch(()=>{});await D(3000);return 1"); adb("shell", "input", "keyevent", "4"); time.sleep(2); js(GOC + "await goc();await chup();return 1")   # bảng chia sẻ che một phần
     for _ in range(3): adb("shell", "input", "keyevent", "3"); time.sleep(2); adb("shell", "am", "start", "-W", "-n", f"{P}/.MainActivity"); time.sleep(1)
     v = js(GOC + "await goc();await chup();if(__loi.some(x=>/amera/.test(x)))throw new Error(__loi.join('; '));const n=__loi.join('; ');GD.veNha();await D(1500);GD.st.oGoc=false;E('hShot').click();await C(()=>!!GD.x.stream&&E('video').videoWidth>0,'về cách qua WebView',20000);return 'lỗi ghi nhận: '+(n||'không')")
