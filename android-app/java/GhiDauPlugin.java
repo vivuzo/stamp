@@ -128,7 +128,22 @@ public class GhiDauPlugin extends Plugin implements LocationListener {
     protected void handleOnPause() {
         if (huong != null) huong.disable();
         thoiVT();
-        if (may != null) may.dong(() -> {}); // trang web tự mở lại khi quay về
+    }
+
+    private boolean daDung = false;
+
+    /** Chỉ nhả camera khi ứng dụng bị che hẳn. Bảng chia sẻ, hộp xin quyền chỉ làm tạm dừng, khung ngắm vẫn chạy. */
+    @Override
+    protected void handleOnStop() {
+        if (may != null) may.dong(() -> {});
+        daDung = true;
+    }
+
+    /** Thường trang web đã tự đóng và mở lại. Báo thêm một lần, phòng khi nó không kịp biết mình bị che. */
+    @Override
+    protected void handleOnStart() {
+        if (daDung && may != null) bridge.triggerWindowJSEvent("ghidaumay", "{\"lai\":true}");
+        daDung = false;
     }
 
     @Override

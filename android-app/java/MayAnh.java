@@ -56,6 +56,7 @@ final class MayAnh {
 
     // Luồng giao diện
     private TextureView khung;
+    private KhiMo choKhung; // lệnh mở còn đợi khung ngắm sẵn sàng
     private volatile int dung = 0; // cỡ nội dung khi đứng thẳng (rộng << 16 | cao), 0 khi chưa biết
 
     // Luồng camera
@@ -71,6 +72,7 @@ final class MayAnh {
     private KhiChup choChup;
     private Runnable khiDong;
     private boolean zoomTiLe, den;
+    private volatile boolean nhe; // máy yếu không nhận khung ngắm lớn thì thử lại cỡ nhỏ
     private float nho = 1, lon = 1;
     private volatile float zoom = 1;
     private int soAnh = 0;
@@ -112,9 +114,13 @@ final class MayAnh {
             boKhung();
             dung = 0;
             TextureView t = khung = new TextureView(act);
+            choKhung = k;
             t.setSurfaceTextureListener(new TextureView.SurfaceTextureListener() {
                 @Override
                 public void onSurfaceTextureAvailable(SurfaceTexture st, int a, int b) {
+                    if (choKhung != k) return;
+                    choKhung = null;
+                    nhe = false;
                     h.post(() -> moMay(l, truoc, st, k, 0));
                 }
 
@@ -177,6 +183,9 @@ final class MayAnh {
         if (khung == null) return;
         cha.removeView(khung);
         khung = null;
+        KhiMo k = choKhung;
+        choKhung = null;
+        if (k != null) k.hong("đã đóng");
     }
 
     /* ---------- Camera ---------- */
@@ -203,7 +212,7 @@ final class MayAnh {
             tt = m.getCameraCharacteristics(id);
             StreamConfigurationMap map = tt.get(CameraCharacteristics.SCALER_STREAM_CONFIGURATION_MAP);
             Size anh = chonAnh(map.getOutputSizes(ImageFormat.JPEG));
-            coXem = chonXem(map.getOutputSizes(SurfaceTexture.class), anh);
+            coXem = chonXem(map.getOutputSizes(SurfaceTexture.class), anh, nhe);
             if (coXem == null) throw new IllegalStateException("không có cỡ khung ngắm hợp");
             Integer xoay = tt.get(CameraCharacteristics.SENSOR_ORIENTATION);
             boolean ngang = xoay != null && xoay % 180 != 0;
@@ -235,7 +244,7 @@ final class MayAnh {
                 public void onOpened(CameraDevice c) {
                     may = c;
                     if (l != luot) dongMay("đã đóng");
-                    else moPhien(l);
+                    else moPhien(l, () -> thuLai(l, truoc, st, k, lan));
                 }
 
                 @Override
@@ -290,16 +299,16 @@ final class MayAnh {
         return t;
     }
 
-    private static Size chonXem(Size[] ds, Size anh) {
+    private static Size chonXem(Size[] ds, Size anh, boolean nhe) {
         Size t = null;
         double r = (double) anh.getWidth() / anh.getHeight();
         for (Size s : ds)
-            if (s.getWidth() <= 1920 && s.getHeight() <= 1440 && Math.abs((double) s.getWidth() / s.getHeight() - r) < .02 && (t == null || s.getWidth() > t.getWidth())) t = s;
+            if (s.getWidth() <= (nhe ? 1440 : 1920) && s.getHeight() <= (nhe ? 1080 : 1440) && Math.abs((double) s.getWidth() / s.getHeight() - r) < .02 && (t == null || s.getWidth() > t.getWidth())) t = s;
         return t;
     }
 
     @SuppressWarnings("deprecation")
-    private void moPhien(int l) {
+    private void moPhien(int l, Runnable lai) {
         try {
             may.createCaptureSession(Arrays.asList(mat, doc.getSurface()), new CameraCaptureSession.StateCallback() {
                 @Override
@@ -316,7 +325,16 @@ final class MayAnh {
                 }
 
                 @Override
-                public void onConfigureFailed(CameraCaptureSession s) { dongMay("không mở được phiên chụp"); }
+                public void onConfigureFailed(CameraCaptureSession s) {
+                    if (nhe || l != luot || may == null) {
+                        dongMay("không mở được phiên chụp");
+                        return;
+                    }
+                    nhe = true;
+                    may.close();
+                    may = null;
+                    lai.run();
+                }
             }, h);
         } catch (Exception e) {
             dongMay(e.toString());
@@ -475,6 +493,6 @@ final class MayAnh {
         ++luot;
         h.post(() -> dongMay("đã đóng"));
         act.runOnUiThread(this::boKhung);
-        luong.quitSafely();
+        h.postDelayed(luong::quitSafely, 5000); // camera đang mở dở còn kịp đóng
     }
 }
