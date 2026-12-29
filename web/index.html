@@ -566,7 +566,7 @@ const FLT=["none","brightness(1.15) contrast(1.03)","contrast(1.25)","saturate(1
 function styDraw(){const e=$("styC"),b=$("box"),R=b.clientWidth/b.clientHeight,r=Math.min(2.5,devicePixelRatio||1),mw=$("styP").clientWidth||360,mh=innerHeight*.36;let w=mw,h=w/R;if(h>mh){h=mh;w=h*R}if(e.width!==Math.round(w*r)||e.height!==Math.round(h*r)){e.width=Math.round(w*r);e.height=Math.round(h*r);e.style.width=w+"px"}const c=e.getContext("2d"),W=e.width,H=e.height;c.filter=FLT[st.filt];if(stream&&V.videoWidth){const vw=V.videoWidth,vh=V.videoHeight,k=Math.max(W/vw,H/vh);c.drawImage(V,(W-vw*k)/2,(H-vh*k)/2,vw*k,vh*k)}else c.drawImage($("scene"),0,0,W,H);c.filter="none";locTay(c,st.filt,W,H);stamp(c,W,H,luc())}
 /* Chụp ảnh tĩnh xong, WebView còn dựng lại khung ngắm. Đóng camera đúng lúc đó làm văng cả app, nên phải chờ yên rồi mới đóng */
 let yen=null;const nghi=t=>new Promise(r=>setTimeout(r,t));
-function chupTinh(t){const p=new ImageCapture(t).takePhoto(),y=Promise.all([yen,Promise.race([p.catch(()=>{}),nghi(8000)]).then(()=>nghi(1200))]).then(()=>{if(yen===y)yen=null});yen=y;return p}
+function chupTinh(t,co){const p=new ImageCapture(t).takePhoto(co),y=Promise.all([yen,Promise.race([p.catch(()=>{}),nghi(8000)]).then(()=>nghi(1200))]).then(()=>{if(yen===y)yen=null});yen=y;return p}
 /* Các lần mở camera xếp hàng, không mở chồng lên nhau */
 /* Trang chủ và màn hình chụp. Ở trang chủ thì camera tắt, trừ khi màn hình quét đang mượn */
 let nha=true,muon=0;const canCam=()=>!nha||muon>0;
@@ -687,15 +687,19 @@ function fly(p){const h=$("thumb"),a=$("box").getBoundingClientRect(),b=h.getBou
 /* Ghi một video vừa quay vào Album */
 async function luuV({d,bia,uri,vb,s,ten,ky,co}){const id=Math.max(+now()*100+(seq++%100),(mem[0]?.id||0)+2),p={id,z:d.z,ky,name:ten,blob:bia,th:await nho(bia),note:d.note,ts:+d.t,uri,vb,v:{s,co}};await put(p);last1=null;fly(p);return p}
 /* Lưu thẳng vào thư viện; khi sửa ghi chú thì thay bản vừa lưu */
-let asQ=Promise.resolve();const autoSave=p=>{if(!NAT||p.v)return;asQ=asQ.then(async()=>{const o=mem.find(x=>x.id===p.id);if(!o)return;const u=await NAT.save(p.blob,p.name,st.folder,o.uri);const q=mem.find(x=>x.id===p.id);if(q){q.uri=u;q.cho=0;q.hg=false;if(cur?.id===p.id){cur.uri=u;cur.hg=false;nutLuu(q)}tx("readwrite",s=>s.put(rec(q))).catch(()=>{})}}).catch(e=>{const q=mem.find(x=>x.id===p.id);if(q){q.cho=1;q.hg=true;if(cur?.id===p.id){cur.hg=true;nutLuu(q)}tx("readwrite",s=>s.put(rec(q))).catch(()=>{})}loi(e);toast(tr("fail"))})};
+let asQ=Promise.resolve();const autoSave=p=>{if(!NAT||p.v)return;p.dl=true;if(cur?.id===p.id)nutLuu(p);asQ=asQ.then(async()=>{const o=mem.find(x=>x.id===p.id);if(!o)return;const u=await NAT.save(p.blob,p.name,st.folder,o.uri);const q=mem.find(x=>x.id===p.id);if(q){q.uri=u;q.cho=0;q.dl=false;if(cur?.id===p.id){cur.uri=u;nutLuu(q)}tx("readwrite",s=>s.put(rec(q))).catch(()=>{})}}).catch(e=>{const q=mem.find(x=>x.id===p.id);if(q){q.cho=1;q.dl=false;if(cur?.id===p.id)nutLuu(q);tx("readwrite",s=>s.put(rec(q))).catch(()=>{})}loi(e);toast(tr("fail"))})};
 /* Tiếng chụp tạo bằng âm thanh ngắn, không cần tệp */
 let ac=null;function click(){if(!st.oSnd)return;try{ac||=new AudioContext;ac.resume();for(const t of[0,.07]){const n=ac.createBufferSource(),b=ac.createBuffer(1,ac.sampleRate*.03,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**3*.5;n.buffer=b;n.connect(ac.destination);n.start(ac.currentTime+t)}}catch{}}
 let cd=0;function countdown(n){return new Promise(ok=>{const e=$("count");e.hidden=false;const end=v=>{clearInterval(cd);cd=0;e.hidden=true;countdown.stop=null;ok(v)};countdown.stop=()=>end(false);e.textContent=n;cd=setInterval(()=>{--n?e.textContent=n:end(true)},1000)})}
 async function shoot(){
   if(!stream){if(!noLive){try{await live();return}catch(e){off();noLive=true}}$("cam").click();return}
-  if(st.timer&&!(await countdown(st.timer)))return;if(zCho)await Promise.race([zCho,nghi(1500)]);if(!stream)return;click();
-  await Promise.race([dongGio(),new Promise(r=>setTimeout(r,400))]);const d={...luc(),st:{...st,logo:""},logo},b=$("box"),R=b.clientWidth/b.clientHeight,vw=V.videoWidth,vh=V.videoHeight;let w=vw,h=w/R;if(h>vh){h=vh;w=h*R}w/=zoom/zHw;h/=zoom/zHw;
-  await commit(await render(V,(vw-w)/2,(vh-h)/2,w,h,facing==="user"&&st.oMir,d,true,tiltNow()),d,"shot")}
+  if(st.timer&&!(await countdown(st.timer)))return;if(zCho)await Promise.race([zCho,nghi(3500)]);if(!stream)return;click();
+  await Promise.race([dongGio(),new Promise(r=>setTimeout(r,400))]);const d={...luc(),st:{...st,logo:""},logo},b=$("box"),R=b.clientWidth/b.clientHeight;let vw=V.videoWidth,vh=V.videoHeight,w=vw,h=w/R;if(h>vh){h=vh;w=h*R}const du=zoom/zHw;w/=du;h/=du;
+  let nguon=V;if(du>1.05&&NAT){const a=await anhTinh(vw,vh);if(a){const k=Math.min(a.width/vw,a.height/vh);nguon=a;w*=k;h*=k;vw=a.width;vh=a.height}}
+  try{await commit(await render(nguon,(vw-w)/2,(vh-h)/2,w,h,facing==="user"&&st.oMir,d,true,tiltNow()),d,"shot")}finally{if(nguon!==V)nguon.close()}}
+/* Zoom mà phải cắt khung hình thì cắt từ ảnh tĩnh đủ độ phân giải của camera, không cắt từ khung xem trước. Không lấy được thì trả null, dùng khung xem trước */
+async function anhTinh(vw,vh){try{const tk=stream.getVideoTracks()[0],m=await Promise.race([new ImageCapture(tk).getPhotoCapabilities().catch(()=>{}),nghi(800)]),mw=m?.imageWidth?.max||0,mh=m?.imageHeight?.max||0,k=Math.min(1,4096/Math.max(mw,mh,1));/* quá cỡ này thì tốn bộ nhớ mà ảnh lưu cũng không to hơn */
+  const b=await Promise.race([chupTinh(tk,Math.max(mw,mh)>=Math.max(vw,vh)?{imageWidth:Math.floor(mw*k),imageHeight:Math.floor(mh*k)}:undefined),nghi(3000)]);if(!b?.size)return null;const a=await createImageBitmap(b);if(a.width>a.height===vw>vh&&Math.max(a.width,a.height)>=Math.max(vw,vh))return a;a.close()}catch(e){console.warn(e)}return null}
 async function files(list,shot){const fs=[...list];for(const f of fs){let im;try{im=await createImageBitmap(f);const x=await exif(f),old=x.t&&Date.now()-x.t>6e5,imported=!shot||!!old,l=luc();
     const d={...(imported?{t:x.t||null,gps:x.gps||null,note:st.note}:l),imported,ngoai:true,st:{...st,logo:""},logo};let w=im.width,h=im.height;if(!imported){const[a,b]=st.ratio.split(":").map(Number),q=w>h?Math.max(a,b)/Math.min(a,b):Math.min(a,b)/Math.max(a,b);if(w/h>q*1.01)w=h*q;else if(w/h<q/1.01)h=w/q}
     await commit(await render(im,(im.width-w)/2,(im.height-h)/2,w,h,false,d),d,imported?fs.length===1:"shot")}catch(e){loi(e);toast(tr("fail"))}finally{im?.close()}}}
@@ -704,8 +708,8 @@ async function files(list,shot){const fs=[...list];for(const f of fs){let im;try
 /* Hiện ảnh nhỏ ngay, giải mã xong ảnh gốc thì thay vào đúng kích thước đó */
 function pvSet(p){const e=$("pv"),fit=()=>{const w=e.naturalWidth,h=e.naturalHeight;if(w){const k=Math.min((e.parentNode.clientWidth-36||innerWidth-36)/w,innerHeight*.62/h);e.style.width=w*k+"px"}};e.style.width="";e.onload=fit;if(!p.th){e.src=url(p);return}e.src=urlT(p);const i=new Image;i.src=url(p);i.decode().catch(()=>{}).then(()=>{if(cur===p&&$("dView").open)e.src=url(p)})}
 /* Video phát thẳng từ thư viện của máy, app không giữ thêm một bản */
-/* Ảnh, video tự vào thư viện của máy. Nút Lưu chỉ hiện khi lần tự lưu bị lỗi */
-function nutLuu(p){$("vSave").hidden=!!NAT&&(!!p.v||!p.hg)}
+/* Đã nằm trong thư viện của máy, hoặc đang lưu, thì không cần nút Lưu. Ảnh lưu hỏng và ảnh bản cũ chỉ giữ trong Album thì còn nút */
+function nutLuu(p){$("vSave").hidden=!!NAT&&!!(p.v||p.dl||p.uri&&!p.cho)}
 function xemV(p){const v=$("vv");v.pause();v.hidden=!p.v;$("pv").hidden=!!p.v;nutLuu(p);if(v._u)URL.revokeObjectURL(v._u);v._u="";v.onerror=null;v.removeAttribute("src");if(!p.v){v.load();return}v.poster=url(p);const hong=()=>{if(cur===p&&$("dView").open)toast(tr("matV"))},n=p.vb?v._u=URL.createObjectURL(p.vb):NAT?.nguon(p.uri)||"";if(n.then)n.then(u=>{if(cur===p&&$("dView").open){v.src=u;v.onerror=hong}},hong);else{v.src=n;v.onerror=hong}}
 function show(p,b=null){cur=p;base=b;pvSet(p);$("vT").textContent=p.nt?tr("noTime"):p.ts?`${day(new Date(p.ts),p.z)} ${clock(new Date(p.ts),p.z)}`:p.name.slice(7,22).replace(/(\d{4})(\d\d)(\d\d)_(\d\d)(\d\d).*/,"$3/$2/$1 $4:$5");$("vK").hidden=!p.ky;$("vK").textContent=tr(p.v?"kyV":"kyN");xemV(p);$("vH").textContent=NAT?tr("delN"):tr("hold");$("vnW").hidden=!b;$("vNote").value=b?b.d.note:"";arm(false);if(!$("dView").open)$("dView").showModal()}
 /* Gạt ngang để xem ảnh kế bên, thứ tự như Album: gạt sang trái là ảnh cũ hơn */
@@ -724,7 +728,7 @@ $("vDel").onclick=async()=>{if(!armed)return arm(true);const p=cur;mem=mem.filte
 let dl=null;const dlReady=Promise.resolve(window.claude?.use?.("downloads")).then(d=>dl=d).catch(()=>{});
 async function saveFile(blob,name){try{if(NAT){await NAT.save(blob,name,st.folder);return toast(tr(NAT.ios&&!/^(image|video)\//.test(blob.type)?"savedF":"saved"))}if(window.claude?.use){if(!dl)await Promise.race([dlReady,new Promise(r=>setTimeout(r,4000))]);if(!dl)throw 0;await dl.save({filename:name,data:blob})}else{const a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),60000)}toast(tr("saved"))}catch(e){loi(e);toast(tr("fail"))}}
 async function shareFile(blob,name){try{if(NAT)return await NAT.share(blob,name);await navigator.share({files:[new File([blob],name,{type:blob.type})]})}catch(e){if(e?.name!=="AbortError")loi(e),toast(tr("fail"))}}
-$("vSave").onclick=()=>{if(!NAT||cur.v)return saveFile(cur.vb||cur.blob,cur.name);const id=cur.id;autoSave(cur);asQ.then(()=>{const q=mem.find(x=>x.id===id);if(q&&!q.hg)toast(tr("saved"))})};
+$("vSave").onclick=()=>{if(!NAT||cur.v)return saveFile(cur.vb||cur.blob,cur.name);const id=cur.id;autoSave(cur);asQ.then(()=>{const q=mem.find(x=>x.id===id);if(q?.uri&&!q.cho)toast(tr("saved"))})};
 $("vShare").onclick=()=>cur.v&&NAT?NAT.shareN([cur]).catch(e=>{loi(e);toast(tr("fail"))}):shareFile(cur.vb||cur.blob,cur.name);
 let canShare=false;try{canShare=!!NAT||!window.claude?.use&&navigator.canShare?.({files:[new File(["x"],"x.jpg",{type:"image/jpeg"})]})}catch{}$("vShare").hidden=$("pShare").hidden=!canShare;
 

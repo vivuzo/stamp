@@ -140,7 +140,7 @@ Nội dung đã nhập được giữ cho các tấm sau. Khi chuyển sang vi�
 |:---:|:---:|
 | <img src="docs/huong-dan/album.jpg" width="220" alt="Album"> | <img src="docs/huong-dan/xemanh.jpg" width="220" alt="Xem một ảnh"> |
 
-- **Một ảnh:** chạm vào ảnh để **Chia sẻ** hoặc **Xóa**. Ảnh đã tự lưu vào máy; nút **Lưu về máy** chỉ hiện khi lần tự lưu bị lỗi.
+- **Một ảnh:** chạm vào ảnh để **Chia sẻ** hoặc **Xóa**. Ảnh đã tự lưu vào máy nên không có nút lưu. Nút **Lưu về máy** chỉ hiện khi ảnh chưa có trong thư viện, ví dụ lần tự lưu bị lỗi.
 - **Xem ảnh kế bên:** gạt sang trái hoặc phải.
 - **Nhiều ảnh:** bấm **Chọn nhiều**, chạm từng ảnh, rồi chia sẻ hoặc xóa một lượt.
 - **Sửa ghi chú:** chỉ áp dụng cho **tấm vừa chụp gần nhất**. Mở ảnh đó, sửa ô **Ghi chú**. Chụp tấm khác hoặc đóng ứng dụng thì không sửa được nữa.
