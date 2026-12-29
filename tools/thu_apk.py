@@ -187,6 +187,15 @@ def goc_chuyen():
     if adb("shell", "pidof", P).strip() != a: raise RuntimeError("ứng dụng đã khởi động lại")
     return v
 buoc("camera gốc: khung ngắm, ảnh", goc_mo); buoc("camera gốc: zoom", goc_zoom); buoc("camera gốc: chuyển qua lại", goc_chuyen); anh("2d-goc")
+def ban_moi():
+    """Bấm Tải ngay phải chuyển đường dẫn tệp cài sang trình duyệt của máy, ứng dụng vẫn sống."""
+    a = adb("shell", "pidof", P).strip(); adb("logcat", "-c")
+    js("X();GD.veNha();localStorage.removeItem('ghidau.hoiMoi');localStorage.setItem('ghidau.huongdan','1');GD.baoMoi(99999);if(!E('dUpd').open)throw new Error('không hiện bảng');E('uG').click();await D(500);return 1"); time.sleep(3)
+    m = [x for x in adb("logcat", "-d").splitlines() if "START u0" in x and "github.com" in x]; adb("shell", "am", "start", "-W", "-n", f"{P}/.MainActivity"); time.sleep(1)
+    js("E('upd').hidden=true;E('hShot').click();await C(()=>!!GD.x.stream,'camera mở lại',20000);return 1")
+    if not m or adb("shell", "pidof", P).strip() != a: raise RuntimeError(f"không mở trình duyệt {m}")
+    return m[0].split("START u0")[1][:160]
+buoc("bảng báo bản mới, nút tải", ban_moi)
 def ma_xac_thuc():
     """Khóa thật trong AndroidKeyStore. Máy ảo không có chip bảo mật nên phải ra 'chưa bị sửa, có lưu ý'."""
     v = js("""X();E('album').click();document.querySelector('#grid button').click();await C(()=>E('pv').naturalWidth>500,'ảnh');await D(500);const f=await(await fetch(E('pv').src)).blob(),r=await XT.kiem(f);if(r.kq!=='vua'||!r.w.includes('phanmem')&&!r.w.includes('khacban'))throw new Error(JSON.stringify(r).slice(0,300));

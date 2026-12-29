@@ -33,7 +33,7 @@
 | Vị trí | In tọa độ, địa chỉ, xác định múi giờ | Ảnh ghi "Chưa xác định vị trí" |
 | Micro | Ghi tiếng khi quay video | Video không có tiếng |
 
-**Cập nhật:** khi có bản mới, ứng dụng báo và hiện nút **Tải bản mới** ở cuối mục **Cài đặt**. Cài đè lên bản đang dùng. Không gỡ bản cũ, vì gỡ sẽ mất ảnh trong Album và các tài liệu đã quét.
+**Cập nhật:** khi có bản mới, ứng dụng hiện thông báo ở trang chủ. Bấm **Tải ngay**, tải xong thì mở tệp vừa tải để cài đè lên bản đang dùng. Bấm **Để sau** thì nút **Tải bản mới** vẫn còn ở cuối mục **Cài đặt**. Không gỡ bản cũ, vì gỡ sẽ mất ảnh trong Album và các tài liệu đã quét.
 
 ## 2. Trang chủ
 

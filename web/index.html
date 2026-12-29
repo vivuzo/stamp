@@ -222,6 +222,7 @@ input[type=range]{width:100%;accent-color:var(--red);min-height:44px;padding:0;b
 <div class="acts"><button class="go" id="pSave" data-t="pSave"></button><button class="alt" id="pShare" data-t="share"></button><button class="alt nat" id="pPrint" data-t="print"></button></div><div id="pages"></div></div></dialog>
 <dialog id="dGuide" class="full"><div class="head"><h2 data-t="guide"></h2><button data-x data-a="close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="body"><p style="margin:0" data-t="gd0"></p><ol id="gl"></ol><button class="go" id="gOk" data-t="gOk"></button></div></dialog>
 <dialog id="dLoi"><div class="head"><h2 data-t="erT"></h2></div><div class="body"><p style="margin:0" data-t="erM"></p><p class="note" data-t="erN"></p><div class="row"><button class="alt" id="erK" data-t="erNo"></button><button class="go" id="erC" data-t="erYes"></button></div></div></dialog>
+<dialog id="dUpd"><div class="head"><h2 id="uT"></h2></div><div class="body"><p style="margin:0" data-t="upM"></p><div class="row"><button class="alt" id="uL" data-t="upL"></button><a class="go" id="uG" data-t="upG" target="_blank" rel="noopener" style="display:grid;place-items:center;min-height:44px;border-radius:12px;text-decoration:none"></a></div></div></dialog>
 <div id="toast" popover="manual" role="status"></div>
 
 <script src="vung.js"></script><script src="xacthuc.js"></script>
@@ -424,6 +425,10 @@ folder:["Thư mục lưu","Folder","保存文件夹","저장 폴더","保存先�
 print:["In","Print","打印","인쇄","印刷","พิมพ์","Cetak","Imprimir"],
 ver:["Phiên bản","Version","版本","버전","バージョン","เวอร์ชัน","Versi","Versión"],
 upd:["Tải bản mới","Download new version","下载新版本","새 버전 다운로드","新しい版をダウンロード","ดาวน์โหลดเวอร์ชันใหม่","Unduh versi baru","Descargar la nueva versión"],
+upT:["Có bản mới","New version available","有新版本","새 버전이 있습니다","新しい版があります","มีเวอร์ชันใหม่","Versi baru tersedia","Hay una versión nueva"],
+upM:["Tải xong, mở tệp vừa tải để cài đè lên bản đang dùng. Ảnh và tài liệu vẫn còn.","When the download finishes, open the file to install it over the current version. Your photos and documents stay.","下载完成后，打开文件直接覆盖安装。照片和文档都会保留。","다운로드가 끝나면 파일을 열어 현재 버전 위에 설치하세요. 사진과 문서는 그대로 남습니다.","ダウンロードが終わったらファイルを開き、今の版に上書きしてください。写真と書類は残ります。","ดาวน์โหลดเสร็จแล้วเปิดไฟล์เพื่อติดตั้งทับเวอร์ชันเดิม รูปและเอกสารยังอยู่","Setelah selesai diunduh, buka berkasnya untuk memasang di atas versi sekarang. Foto dan dokumen tetap ada.","Al terminar la descarga, abre el archivo para instalarlo sobre la versión actual. Tus fotos y documentos se conservan."],
+upL:["Để sau","Later","以后再说","나중에","あとで","ไว้ทีหลัง","Nanti","Más tarde"],
+upG:["Tải ngay","Download now","立即下载","지금 다운로드","今すぐダウンロード","ดาวน์โหลดเลย","Unduh sekarang","Descargar ahora"],
 noTime:["Không rõ giờ chụp","Capture time unknown","拍摄时间未知","촬영 시간 알 수 없음","撮影日時不明","ไม่ทราบเวลาถ่าย","Waktu foto tidak diketahui","Hora de captura desconocida"]
 };
 if(window.NAT?.ios)for(const[k,x]of[["autoPN","Apple"],["erN","iOS"]])S[k]=S[k].map(t=>t.replace(/Android/g,x));
@@ -575,8 +580,13 @@ function chupTinh(t,co){const p=new ImageCapture(t).takePhoto(co),y=Promise.all(
 let nha=true,muon=0;const canCam=()=>!nha||muon>0;
 function vaoCam(v=false,tpl){if(v&&!window.VD?.duoc())return toast(tr("koVd"));if(tpl&&st.tpl!==tpl){st.tpl=tpl;keep();ui()}nha=false;$("home").hidden=true;$("app").classList.remove("an");cheDo(v,false);
   if(NAT){$("scene").hidden=$("hint").hidden=true;live().catch(e=>{loi(e);off()}).finally(()=>{if(!viTri()&&store.get("ghidau.huongdan",0))locate(true)})}}
-function veNha(){if(window.VD?.dang())return;countdown.stop?.();nha=true;$("home").hidden=false;$("app").classList.add("an");off();draw()}
+function veNha(){if(window.VD?.dang())return;countdown.stop?.();nha=true;$("home").hidden=false;$("app").classList.add("an");off();draw();hoiMoi()}
 function hero(){const l=luc(),h=$("hD");h.style.setProperty("--a",st.acc);const[a,b,c]=h.children;a.textContent=clock(l.t,l.z);b.textContent=`${fmt(l.t,{weekday:"long"},l.z)}, ${day(l.t,l.z)}`;c.textContent=l.gps?[st.place,l.dc].filter(Boolean).join(", ")||coordText(l.gps):gia?tr("viGia"):tr("hVT")}
+/* Bản mới: nút trong Cài đặt luôn còn đó, bảng hỏi chỉ hiện ở trang chủ, mỗi ngày nhiều nhất một lần để không chắn lúc đang cần chụp */
+let moi=0;
+function baoMoi(n){if(!(n>NAT.info.build))return;moi=n;const a=$("upd");a.hidden=false;a.textContent=`${tr("upd")} 1.0.${n}`;a.href=$("uG").href=`https://github.com/vivuzo/stamp/releases/download/v1.0.${n}/VivuzoStamp-1.0.${n}.apk`;hoiMoi()}
+function hoiMoi(){const[n,t]=store.get("ghidau.hoiMoi",[0,0]);if(!moi||!nha||document.hidden||document.querySelector("dialog[open]")||!store.get("ghidau.huongdan",0)||n===moi&&Date.now()-t<72e6)return;store.set("ghidau.hoiMoi",[moi,Date.now()]);$("uT").textContent=`${tr("upT")}: 1.0.${moi}`;$("dUpd").showModal()}
+$("uL").onclick=$("uG").onclick=()=>$("dUpd").close();
 let hangMo=Promise.resolve(),dangMo=0,tungMo=false;
 function live(){dangMo++;return hangMo=hangMo.catch(()=>{}).then(()=>moCam()).finally(()=>dangMo--)}
 /* Đang bật, hoặc đang mở dở */
@@ -866,10 +876,10 @@ window.gdBack=()=>{if(window.VD?.dang()){VD.dung();return true}if(countdown.stop
 const gdTop=[],sm=HTMLDialogElement.prototype.showModal;HTMLDialogElement.prototype.showModal=function(){const i=gdTop.indexOf(this);if(i>=0)gdTop.splice(i,1);gdTop.push(this);return sm.call(this)};
 if(st.moCam)vaoCam();
 if(NAT){$("ver").textContent=`${tr("ver")} 1.0.${NAT.info.build}`;dongGio().then(draw);if(store.get("ghidau.huongdan",0))locate(true);else{setTimeout(()=>{if(!document.querySelector("dialog[open]"))guide()},700);$("dGuide").addEventListener("close",()=>locate(true),{once:true})}
-  if(NAT.info.channel==="apk"&&NAT.info.build&&Date.now()-store.get("ghidau.upd",0)>72e6)fetch("https://api.github.com/repos/vivuzo/stamp/releases/latest",{referrerPolicy:"no-referrer",credentials:"omit"}).then(r=>r.ok?r.json():null).then(j=>{store.set("ghidau.upd",Date.now());const n=+(/^v1\.0\.(\d+)$/.exec(j?.tag_name||"")||[])[1];if(n>NAT.info.build){const a=$("upd");a.hidden=false;a.textContent=`${tr("upd")} 1.0.${n}`;toast(a.textContent)}}).catch(()=>{})}
+  if(NAT.info.channel==="apk"&&NAT.info.build){baoMoi(store.get("ghidau.moi",0));if(Date.now()-store.get("ghidau.upd",0)>72e6)fetch("https://api.github.com/repos/vivuzo/stamp/releases/latest",{referrerPolicy:"no-referrer",credentials:"omit"}).then(r=>r.ok?r.json():null).then(j=>{store.set("ghidau.upd",Date.now());const n=+(/^v1\.0\.(\d+)$/.exec(j?.tag_name||"")||[])[1];if(n&&j.assets?.some(x=>x.name===`VivuzoStamp-1.0.${n}.apk`)){store.set("ghidau.moi",n);baoMoi(n)}}).catch(()=>{})}}
 else if(store.get("ghidau.gps",0)){locate(true)}setInterval(()=>{if(document.hidden)return;if(NAT)dongGio().then(draw);else if(gps)locate(true)},30000);
 tx("readonly",s=>s.getAll()).then(a=>{mem=[...mem,...a.sort((x,y)=>y.id-x.id)];grid();/* Ảnh chưa kịp vào thư viện lần trước thì lưu lại */setTimeout(()=>mem.filter(p=>p.cho&&!p.uri).forEach(autoSave),4000)}).catch(()=>{});
-window.GD={x:{V,stamp,FLT,locTay,gmNow:()=>!!gm,nameOf,mui,luuV,loi,ban,get zoom(){return zoom},get mmZ(){return mmZ()},get facing(){return facing},get stream(){return stream},get may(){return may},get zoomNho(){return zMin()},get logo(){return logo},tiltNow},now,luc,ganExif,exif,camSau,chupTinh,vaoCam,veNha,mem:()=>mem,anhN,aUI,xem:p=>show(p,last1?.id===p.id?last1.b:null),$,S,LK,LANG,st,store,keep,tr,sl,toast,saveFile,shareFile,btns,wrap,FF,RED,put,ui,commit,clock,day,seqId:()=>Date.now()*100+(seq++%100),get canShare(){return canShare}};
+window.GD={x:{V,stamp,FLT,locTay,gmNow:()=>!!gm,nameOf,mui,luuV,loi,ban,get zoom(){return zoom},get mmZ(){return mmZ()},get facing(){return facing},get stream(){return stream},get may(){return may},get zoomNho(){return zMin()},get logo(){return logo},tiltNow},now,luc,ganExif,exif,camSau,chupTinh,vaoCam,veNha,baoMoi,mem:()=>mem,anhN,aUI,xem:p=>show(p,last1?.id===p.id?last1.b:null),$,S,LK,LANG,st,store,keep,tr,sl,toast,saveFile,shareFile,btns,wrap,FF,RED,put,ui,commit,clock,day,seqId:()=>Date.now()*100+(seq++%100),get canShare(){return canShare}};
 }
 </script>
 <script src="xuly.js"></script>
