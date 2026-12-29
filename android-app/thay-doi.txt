@@ -1,8 +1,2 @@
-- Sửa lỗi giờ trên ảnh có thể chậm vài giây đến một phút khi mạng chặn máy chủ giờ.
-- Chuyển địa chỉ cập nhật sang kho mới của Vivuzo.
-- Ứng dụng đổi tên thành Vivuzo Stamp, có logo mới. Cài đè lên bản cũ, ảnh và tài liệu vẫn còn.
-- Ảnh, video, PDF mới lưu vào thư mục VivuzoStamp. Tệp cũ vẫn ở thư mục GhiDau.
-- Giao diện đổi sang màu xanh theo biểu tượng mới.
-- Ảnh chụp luôn được lưu vào thư viện của máy.
-- Ảnh, video, kể cả ảnh gốc không dấu, có biểu tượng và tên vivuzo.com ở góc.
+- Ảnh vừa chụp không còn bật lên che khung ngắm. Ô Album có vòng xoay khi đang xử lý ảnh, xong thì hiện ảnh mới.
 - Quét nhiều trang: chụp trang nào lưu ngay trang đó, ứng dụng bị hệ thống tắt giữa chừng vẫn còn.

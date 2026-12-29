@@ -33,7 +33,7 @@
 | Vị trí | In tọa độ, địa chỉ, xác định múi giờ | Ảnh ghi "Chưa xác định vị trí" |
 | Micro | Ghi tiếng khi quay video | Video không có tiếng |
 
-**Cập nhật:** khi có bản mới, ứng dụng báo và hiện nút **Tải bản mới** ở cuối mục **Cài đặt**. Cài đè lên bản đang dùng. Không gỡ bản cũ, vì gỡ sẽ mất ảnh trong Album và các tài liệu đã quét.
+**Cập nhật:** khi có bản mới, ứng dụng hiện thông báo ở trang chủ. Bấm **Tải ngay**, tải xong thì mở tệp vừa tải để cài đè lên bản đang dùng. Bấm **Để sau** thì nút **Tải bản mới** vẫn còn ở cuối mục **Cài đặt**. Không gỡ bản cũ, vì gỡ sẽ mất ảnh trong Album và các tài liệu đã quét.
 
 ## 2. Trang chủ
 
@@ -52,7 +52,7 @@
 
 1. Ở trang chủ, bấm **Chụp ảnh**.
 2. Đợi địa chỉ hiện trên khung ngắm. Chưa thấy thì bấm biểu tượng vị trí ở góc trên bên phải.
-3. Bấm nút chụp. Ảnh bay về Album và bạn chụp tiếp được ngay.
+3. Bấm nút chụp. Ảnh tự vào Album và bạn chụp tiếp được ngay.
 
 Các nút trên màn hình chụp:
 
@@ -64,7 +64,7 @@ Các nút trên màn hình chụp:
 | Đồng hồ | Hẹn giờ 3, 5 hoặc 10 giây |
 | Ô lưới | Bật lưới canh khung |
 | Ba vòng tròn | Bộ lọc: Gốc, Sáng, Rõ nét, Đậm màu, Đen trắng |
-| `1×` `2×` `3×` | Phóng to |
+| `1×` `2×` `3×` | Phóng to nhanh. Muốn mức khác, chụm hoặc mở hai ngón trên khung ngắm. Nút đang chọn ghi mức zoom và tiêu cự quy đổi 35 mm, nếu máy công bố thông số này. Máy có ống kính góc rộng thì có thêm nút dưới 1× |
 | **Trang chủ** | Quay về trang chủ, tắt camera |
 
 Cầm ngang máy thì dấu tự xoay theo.
@@ -140,7 +140,8 @@ Nội dung đã nhập được giữ cho các tấm sau. Khi chuyển sang vi�
 |:---:|:---:|
 | <img src="docs/huong-dan/album.jpg" width="220" alt="Album"> | <img src="docs/huong-dan/xemanh.jpg" width="220" alt="Xem một ảnh"> |
 
-- **Một ảnh:** chạm vào ảnh để **Lưu về máy**, **Chia sẻ** hoặc **Xóa**.
+- **Một ảnh:** chạm vào ảnh để **Chia sẻ** hoặc **Xóa**. Ảnh đã tự lưu vào máy nên không có nút lưu. Nút **Lưu về máy** chỉ hiện khi ảnh chưa có trong thư viện, ví dụ lần tự lưu bị lỗi.
+- **Xem ảnh kế bên:** gạt sang trái hoặc phải.
 - **Nhiều ảnh:** bấm **Chọn nhiều**, chạm từng ảnh, rồi chia sẻ hoặc xóa một lượt.
 - **Sửa ghi chú:** chỉ áp dụng cho **tấm vừa chụp gần nhất**. Mở ảnh đó, sửa ô **Ghi chú**. Chụp tấm khác hoặc đóng ứng dụng thì không sửa được nữa.
 - **Xóa** cần bấm hai lần. Xóa trong Album không xóa bản đã lưu vào thư viện.
@@ -241,6 +242,7 @@ Chọn công cụ ở nhóm **Xử lý PDF**, rồi chọn tệp trong máy.
 | **Ngôn ngữ** | Ngôn ngữ ứng dụng và ngôn ngữ trên ảnh chọn riêng được | Theo máy |
 | **Chụp ảnh** | Chất lượng ảnh | Cao, 2560 × 1920 |
 | | Mở thẳng camera khi vào ứng dụng | Tắt |
+| | Zoom bằng ống kính của máy. Khung ngắm hoặc ảnh có vấn đề thì tắt mục này | Bật |
 | | Xoay dấu theo hướng cầm máy | Bật |
 | | Âm thanh chụp | Tắt |
 | **Video** | Chất lượng video | 720p |
@@ -259,7 +261,7 @@ Chọn công cụ ở nhóm **Xử lý PDF**, rồi chọn tệp trong máy.
 | Có tọa độ nhưng không có địa chỉ | Kiểm tra mạng. Trong **Sửa dấu**, bật **Tự điền địa chỉ theo vị trí** và **Hiện địa điểm** |
 | Ảnh ghi "Giờ máy, chưa đối chiếu" | Bật mạng hoặc định vị, đợi vài giây rồi chụp lại |
 | Báo "Đồng hồ điện thoại đang sai" | Ảnh vẫn ghi giờ chuẩn. Nên chỉnh lại đồng hồ của máy |
-| Không thấy ảnh trong thư viện | Mở ảnh trong Album, bấm **Lưu về máy** |
+| Không thấy ảnh trong thư viện | Mở ảnh trong Album. Có nút **Lưu về máy** thì bấm để lưu lại; không có thì bấm **Chia sẻ** để gửi hoặc lưu sang ứng dụng khác |
 | Video không có tiếng | Cấp quyền micro và bật **Ghi âm thanh khi quay** |
 | Báo máy chưa hỗ trợ quay video | Thử cập nhật Android System WebView trên CH Play. Vẫn không được thì máy chưa hỗ trợ |
 | Người nhận kiểm tra báo không có mã | Gửi lại tệp gốc dưới dạng tệp, không gửi dạng ảnh |

@@ -7,6 +7,8 @@ import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.hardware.camera2.CameraCharacteristics;
+import android.hardware.camera2.CameraManager;
 import android.location.Address;
 import android.location.Geocoder;
 import android.location.Location;
@@ -61,6 +63,7 @@ import org.json.JSONObject;
 @CapacitorPlugin(
     name = "GhiDau",
     permissions = {
+        @Permission(alias = "may", strings = { Manifest.permission.CAMERA }),
         @Permission(alias = "luu", strings = { Manifest.permission.WRITE_EXTERNAL_STORAGE }),
         @Permission(alias = "vitri", strings = { Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION })
     }
@@ -127,9 +130,26 @@ public class GhiDauPlugin extends Plugin implements LocationListener {
         thoiVT();
     }
 
+    private boolean daDung = false;
+
+    /** Chỉ nhả camera khi ứng dụng bị che hẳn. Bảng chia sẻ, hộp xin quyền chỉ làm tạm dừng, khung ngắm vẫn chạy. */
+    @Override
+    protected void handleOnStop() {
+        if (may != null) may.dong(() -> {});
+        daDung = true;
+    }
+
+    /** Thường trang web đã tự đóng và mở lại. Báo thêm một lần, phòng khi nó không kịp biết mình bị che. */
+    @Override
+    protected void handleOnStart() {
+        if (daDung && may != null) bridge.triggerWindowJSEvent("ghidaumay", "{\"lai\":true}");
+        daDung = false;
+    }
+
     @Override
     protected void handleOnDestroy() {
         thoiVT();
+        if (may != null) may.tat();
         io.shutdown();
         khoa.shutdown();
         tieng.execute(nenAm::tat);
@@ -418,6 +438,112 @@ public class GhiDauPlugin extends Plugin implements LocationListener {
         });
     }
 
+    /** Tiêu cự quy đổi 35 mm ở mức 1× của camera thứ "so". Chỉ đọc thông số, không mở camera. Máy không công bố thì trả 0. */
+    @PluginMethod
+    public void tieuCu(PluginCall call) {
+        double mm = 0;
+        try {
+            CameraManager m = (CameraManager) getContext().getSystemService(Context.CAMERA_SERVICE);
+            CameraCharacteristics c = m.getCameraCharacteristics(m.getCameraIdList()[call.getInt("so", 0)]);
+            mm = MayAnh.tieuCu(c);
+        } catch (Exception ignored) {}
+        JSObject j = new JSObject();
+        j.put("mm", mm);
+        call.resolve(j);
+    }
+
+    /* ---------- Camera gốc, xem MayAnh.java ---------- */
+
+    private volatile MayAnh may;
+
+    @PluginMethod
+    public void mayMo(PluginCall call) {
+        if (getPermissionState("may") != PermissionState.GRANTED) requestPermissionForAlias("may", call, "sauMay");
+        else sauMay(call);
+    }
+
+    @PermissionCallback
+    private void sauMay(PluginCall call) {
+        if (getPermissionState("may") != PermissionState.GRANTED) {
+            call.reject("Chưa được cấp quyền camera");
+            return;
+        }
+        getActivity().runOnUiThread(() -> {
+            if (may == null) may = new MayAnh(getActivity(), bridge.getWebView(), thuMuc(), () -> bridge.triggerWindowJSEvent("ghidaumay", "{}"));
+            int[] k = khung(call);
+            may.mo(Boolean.TRUE.equals(call.getBoolean("truoc")), k[0], k[1], k[2], k[3], call.getInt("nen", 0xffffffff), loc(call), new MayAnh.KhiMo() {
+                @Override
+                public void duoc(double mm, float nho, float lon, boolean den) {
+                    JSObject j = new JSObject();
+                    j.put("mm", mm);
+                    j.put("min", (double) nho);
+                    j.put("max", (double) lon);
+                    j.put("den", den);
+                    call.resolve(j);
+                }
+
+                @Override
+                public void hong(String vi) { call.reject(vi); }
+            });
+        });
+    }
+
+    private static int[] khung(PluginCall call) {
+        return new int[] { call.getInt("x", 0), call.getInt("y", 0), call.getInt("w", 0), call.getInt("h", 0) };
+    }
+
+    private static float[] loc(PluginCall call) {
+        JSONArray a = call.getArray("loc", null);
+        if (a == null) return null;
+        float[] r = new float[a.length()];
+        for (int i = 0; i < r.length; i++) r[i] = (float) a.optDouble(i);
+        return r;
+    }
+
+    @PluginMethod
+    public void mayKhung(PluginCall call) {
+        int[] k = khung(call);
+        if (may != null) may.doi(k[0], k[1], k[2], k[3], loc(call));
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void mayZoom(PluginCall call) {
+        if (may != null) may.zoom(call.getDouble("z", 1.0).floatValue());
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void mayDen(PluginCall call) {
+        if (may != null) may.den(Boolean.TRUE.equals(call.getBoolean("on")));
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void mayChup(PluginCall call) {
+        if (may == null) {
+            call.reject("camera chưa mở");
+            return;
+        }
+        may.chup(new MayAnh.KhiChup() {
+            @Override
+            public void duoc(File f) {
+                JSObject j = new JSObject();
+                j.put("duong", f.getAbsolutePath());
+                call.resolve(j);
+            }
+
+            @Override
+            public void hong(String vi) { call.reject(vi); }
+        });
+    }
+
+    @PluginMethod
+    public void mayDong(PluginCall call) {
+        if (may == null) call.resolve();
+        else may.dong(call::resolve);
+    }
+
     /** Ký nội dung mã xác thực. Xem Khoa.java. */
     @PluginMethod
     public void ky(PluginCall call) {
@@ -576,7 +702,10 @@ public class GhiDauPlugin extends Plugin implements LocationListener {
                     coAnh = true;
                     String id = x.getString("id");
                     if (!id.matches("[A-Za-z0-9_]{1,60}")) throw new IOException("id");
-                    File o = new File(d, sach(x.getString("name"), "VivuzoStamp.jpg"));
+                    String ten = sach(x.getString("name"), "VivuzoStamp.jpg");
+                    File o = new File(d, ten);
+                    // Hai ảnh chụp trong cùng một giây có thể trùng tên
+                    for (int j = 2, c = ten.lastIndexOf('.'); o.exists(); j++) o = new File(d, c < 0 ? ten + "_" + j : ten.substring(0, c) + "_" + j + ten.substring(c));
                     if (!new File(thuMuc(), id).renameTo(o)) throw new IOException("rename");
                     Uri u = FileProvider.getUriForFile(getContext(), getContext().getPackageName() + ".fileprovider", o);
                     us.add(u);

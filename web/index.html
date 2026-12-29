@@ -21,7 +21,7 @@ if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.protot
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Be Vietnam Pro",system-ui,"Noto Sans",sans-serif;overflow:hidden}
 button,input,select,textarea{font:inherit;color:inherit}
-button{border:0;background:none;cursor:pointer;touch-action:manipulation;min-height:48px;min-width:44px;padding:0 12px;border-radius:12px}
+button{border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;min-height:48px;min-width:44px;padding:0 12px;border-radius:12px}
 button:not(:disabled):not(#shot):not(#cS):active{opacity:.7}
 .k{--bg:var(--card);background:var(--card);border-radius:20px;padding:4px 16px 16px}.k:empty{display:none}#home,#dSet,#dTools{--bg:var(--page)}
 :focus-visible{outline:3px solid var(--redink);outline-offset:2px}
@@ -40,10 +40,13 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .ov{position:absolute;inset:0;margin:auto;pointer-events:none}.ov>*{pointer-events:auto}.thap .zoom{top:58px;gap:3px}.thap .zoom button{width:36px;height:36px;min-width:36px;min-height:36px}
 .box{position:absolute;overflow:hidden;inset:0;margin:auto}
 .box>*{position:absolute;inset:0;width:100%;height:100%}
-video{object-fit:cover}#frz{object-fit:contain;background:#0f2424}#bay{position:fixed;z-index:8;object-fit:cover;pointer-events:none;border-radius:6px;box-shadow:0 6px 24px #0006}
+#chop{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}video{object-fit:cover}#frz{object-fit:contain;background:#0f2424}
+/* Đang xử lý ảnh vừa chụp: ô Album tối nhẹ và có vòng xoay, khung ngắm để trống cho tấm tiếp theo */
+#thumb{position:relative}#thumb.doi::before{content:"";position:absolute;inset:0;border-radius:12px;background:#0007}#thumb.doi::after{content:"";position:absolute;inset:0;margin:auto;width:20px;height:20px;border-radius:50%;border:2.5px solid #fff5;border-top-color:#fff;animation:xoayAnh .8s linear infinite}#thumb.doi svg{visibility:hidden}@keyframes xoayAnh{to{transform:rotate(1turn)}}
 .zoom{position:absolute;right:10px;top:max(64px,calc(50% - 72px));display:flex;flex-direction:column;gap:8px}
 .zoom button{width:44px;height:44px;min-height:44px;background:#0f2424b8;color:#fff;border-radius:50%;padding:0;font-size:14px;font-weight:600}
-.zoom [aria-pressed=true]{background:#fff;color:#0f2424}
+.zoom [aria-pressed=true]{background:#fff;color:#0f2424}.zoom small{display:block;font-size:11px;line-height:1;font-weight:600;letter-spacing:-.3px}.zoom button{line-height:1.15}
+.view{touch-action:none}/* Camera gốc nằm sau trang web: chừa trống khung ngắm */.goc,.goc body,.goc .view{background:transparent}#zM{position:absolute;left:0;right:0;bottom:50%;margin:auto;width:fit-content;background:#0f2424b8;color:#fff;border-radius:20px;padding:6px 14px;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;pointer-events:none;opacity:0;transition:opacity .25s}#zM.ro{opacity:1}
 .hint{position:absolute;left:10px;top:62px;max-width:72%;background:#fff;color:#0f2424;border-radius:10px;padding:6px 12px;font-size:14px}
 .on{color:var(--redink)}.top h1 svg:first-child{width:34px;height:34px}.top h1 svg:last-child{height:32px;width:auto}
 @media(max-width:360px){.top{gap:0;padding:6px 4px}.top button{min-width:40px;padding:0 8px}}
@@ -56,10 +59,10 @@ video{object-fit:cover}#frz{object-fit:contain;background:#0f2424}#bay{position:
 <button id="flip" hidden><svg class="i" viewBox="0 0 24 24"><path d="M4 9a8 8 0 0 1 14-3l2 2M20 3v5h-5M20 15a8 8 0 0 1-14 3l-2-2M4 21v-5h5"/></svg></button>
 <button id="gps"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-11a7 7 0 0 0-14 0c0 4.800 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></svg></button>
 </header>
-<main class="view" id="view"><div class="box" id="box"><canvas id="scene"></canvas><video id="video" playsinline muted hidden></video><canvas id="over"></canvas><img id="frz" alt="" hidden></div>
+<main class="view" id="view"><div class="box" id="box"><canvas id="scene"></canvas><video id="video" playsinline muted hidden></video><canvas id="over"></canvas><img id="frz" alt="" hidden><div id="chop"></div></div>
 <div class="ov" id="ov"><p class="hint" id="hint" style="margin:0"></p>
 <div class="qk"><button id="qS"></button><button id="qR"></button><button id="qT"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span></span></button><button id="qG"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 9.300h16M4 14.700h16M9.300 4v16M14.700 4v16"/></svg></button><button id="qF"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="5"/><circle cx="8.500" cy="15" r="5"/><circle cx="15.500" cy="15" r="5"/></svg><span></span></button></div><div id="count" hidden></div><div id="vT0" role="timer" hidden></div>
-<div class="zoom" id="zoom" hidden><button data-z="3">3×</button><button data-z="2">2×</button><button data-z="1" aria-pressed="true">1×</button></div></div></main>
+<div class="zoom" id="zoom" hidden><button data-z="3">3×</button><button data-z="2">2×</button><button data-z="1" aria-pressed="true">1×</button><button data-z="" id="zW" hidden></button></div><div id="zM" aria-hidden="true"></div></div></main>
 <style>
 .tr{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end}.mo{display:flex;margin:10px 0 4px 12px;background:var(--soft);border-radius:22px}.mo button{display:flex;align-items:center;gap:6px;border-radius:22px;padding:0 11px;font-size:14px;font-weight:600}.mo svg.i{margin:0;width:22px;height:22px}.mo button:not([aria-pressed=true]) span{display:none}.mo [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .vid #shot svg{display:none}.vid #shot{display:grid;place-items:center}.vid #shot::after{content:"";width:34px;height:34px;border-radius:50%;background:#fff;margin:auto;transition:.15s}.quay #shot::after{border-radius:7px;width:28px;height:28px}.quay .top,.quay .tr,.quay .side,.quay .qk{opacity:.3;pointer-events:none}
@@ -136,7 +139,7 @@ input[type=range]{width:100%;accent-color:var(--red);min-height:44px;padding:0;b
 #pages{display:grid;gap:14px}#pages img{width:100%;border:1px solid var(--mute)}
 .grid button{padding:0;aspect-ratio:3/4;border-radius:6px;overflow:hidden}.grid img{width:100%;height:100%;object-fit:cover;display:block}
 #aBar{position:sticky;bottom:0;background:var(--bg);padding:10px 0 4px;display:flex;align-items:center;gap:8px}#aBar[hidden]{display:none}#aBar b{flex:1}#aBar button{padding:0 18px}
-#pv{display:block;max-width:100%;max-height:62vh;margin:auto;border-radius:6px}
+#dView .body{touch-action:pan-y;overflow-x:clip}#pv{-webkit-user-drag:none;display:block;max-width:100%;max-height:62vh;margin:auto;border-radius:6px}
 .acts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}.acts>button{display:grid;justify-items:center;align-content:center;gap:4px;min-height:72px;padding:8px 6px;font-size:14px;line-height:1.3;text-align:center;overflow-wrap:anywhere}.acts>button::before,.nx::before,.trong::before{content:"";width:24px;height:24px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}#vDel{color:var(--redink)}
 #rep,#pSave,#dFile{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h5'/%3E%3C/svg%3E")}#imp,#vSave{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11m-4-4 4 4 4-4M4 16v4h16v-4'/%3E%3C/svg%3E")}#aSel{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6h9M4 12h9M4 18h5m5-1 2.500 2.500L21 15'/%3E%3C/svg%3E")}#vShare,#pShare{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 15V4m-4 4 4-4 4 4M6 11H5v9h14v-9h-1'/%3E%3C/svg%3E")}#vDel{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13'/%3E%3C/svg%3E")}#pPrint{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7z'/%3E%3C/svg%3E")}#dShot{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h3l2-3h6l2 3h3v11H4zM8.500 13a3.500 3.500 0 1 0 7 0 3.500 3.500 0 1 0-7 0'/%3E%3C/svg%3E")}#dImg{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4h18v16H3zm1 13 5-5 4 4 3-3 4 4'/%3E%3C/svg%3E")}
 .nx{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9l-4-4L4 16zM13 7l4 4'/%3E%3C/svg%3E");display:flex;align-items:center;gap:12px;text-align:start;min-height:56px;padding:0 16px}.nx::before{flex:none;color:var(--redink)}.nx::after{content:"";margin-left:auto;width:9px;height:9px;border:solid var(--mute);border-width:2px 2px 0 0;transform:rotate(45deg)}
@@ -180,6 +183,7 @@ input[type=range]{width:100%;accent-color:var(--red);min-height:44px;padding:0;b
 <label class="sw"><span data-t="grid"></span><input type="checkbox" id="oGrid"></label>
 <label class="sw"><span data-t="mirror"></span><input type="checkbox" id="oMir"></label>
 <label class="sw"><span data-t="sound"></span><input type="checkbox" id="oSnd"></label>
+<label class="sw nat" id="oGocL"><span data-t="oGoc"></span><input type="checkbox" id="oGoc"></label>
 <label class="sw nat"><span data-t="oTilt"></span><input type="checkbox" id="oTilt"></label>
 </section>
 <section class="k"><h3 class="h3" data-t="hVid"></h3>
@@ -220,6 +224,7 @@ input[type=range]{width:100%;accent-color:var(--red);min-height:44px;padding:0;b
 <div class="acts"><button class="go" id="pSave" data-t="pSave"></button><button class="alt" id="pShare" data-t="share"></button><button class="alt nat" id="pPrint" data-t="print"></button></div><div id="pages"></div></div></dialog>
 <dialog id="dGuide" class="full"><div class="head"><h2 data-t="guide"></h2><button data-x data-a="close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="body"><p style="margin:0" data-t="gd0"></p><ol id="gl"></ol><button class="go" id="gOk" data-t="gOk"></button></div></dialog>
 <dialog id="dLoi"><div class="head"><h2 data-t="erT"></h2></div><div class="body"><p style="margin:0" data-t="erM"></p><p class="note" data-t="erN"></p><div class="row"><button class="alt" id="erK" data-t="erNo"></button><button class="go" id="erC" data-t="erYes"></button></div></div></dialog>
+<dialog id="dUpd"><div class="head"><h2 id="uT"></h2></div><div class="body"><p style="margin:0" data-t="upM"></p><div class="row"><button class="alt" id="uL" data-t="upL"></button><a class="go" id="uG" data-t="upG" target="_blank" rel="noopener" style="display:grid;place-items:center;min-height:44px;border-radius:12px;text-decoration:none"></a></div></div></dialog>
 <div id="toast" popover="manual" role="status"></div>
 
 <script src="vung.js"></script><script src="xacthuc.js"></script>
@@ -400,13 +405,13 @@ oCam:["Mở thẳng camera khi vào ứng dụng","Open the camera when the app 
 g0:["Bắt đầu từ trang chủ","Start from the home screen","从首页开始","홈에서 시작하기","ホームから始める","เริ่มจากหน้าแรก","Mulai dari beranda","Empiece por el inicio"],
 g0d:["Chọn việc cần làm, hoặc gõ vào ô tìm kiếm. Đang chụp mà muốn đổi việc khác, bấm Trang chủ ở góc dưới.","Pick what you need or type in the search box. While shooting, tap Home at the bottom to do something else.","选择要做的事，或在搜索框输入。拍摄时点击下方“首页”即可切换。","할 일을 고르거나 검색창에 입력하세요. 촬영 중에는 아래의 홈을 눌러 다른 기능으로 갈 수 있습니다.","やりたいことを選ぶか、検索欄に入力します。撮影中は下の「ホーム」で戻れます。","เลือกสิ่งที่ต้องการ หรือพิมพ์ในช่องค้นหา ขณะถ่ายภาพ แตะหน้าแรกด้านล่างเพื่อทำอย่างอื่น","Pilih yang ingin dilakukan atau ketik di kotak pencarian. Saat memotret, ketuk Beranda di bawah untuk beralih.","Elija lo que necesita o escriba en el buscador. Al fotografiar, pulse Inicio abajo para cambiar de tarea."],
 g1:["Chụp ảnh có dấu","Take a stamped photo","拍摄带水印的照片","스탬프 사진 찍기","スタンプ付きで撮る","ถ่ายภาพพร้อมตรา","Ambil foto bercap","Tomar una foto con sello"],
-g1d:["Bấm nút chụp. Ảnh tự bay về Album và bạn chụp tiếp được ngay. Cầm ngang máy thì dấu tự xoay theo.","Tap the shutter button. The photo flies to the Album and you can keep shooting. Turn the phone sideways and the stamp follows.","点击拍摄按钮，照片自动进入相册，可继续拍摄。横持手机时水印会随之旋转。","촬영 버튼을 누르면 사진이 앨범으로 이동하고 바로 이어서 찍을 수 있습니다. 가로로 들면 스탬프도 회전합니다.","撮影ボタンを押すと写真はアルバムへ入り、続けて撮影できます。横向きに持つとスタンプも回転します。","แตะปุ่มถ่าย ภาพจะเข้าอัลบั้มและถ่ายต่อได้ทันที ถือเครื่องแนวนอนตราจะหมุนตาม","Ketuk tombol rana. Foto masuk ke Album dan Anda bisa lanjut memotret. Miringkan ponsel, cap ikut berputar.","Pulse el botón de captura. La foto va al Álbum y puede seguir disparando. Si gira el teléfono, el sello también gira."],
+g1d:["Bấm nút chụp. Ảnh tự vào Album và bạn chụp tiếp được ngay. Cầm ngang máy thì dấu tự xoay theo.","Tap the shutter button. The photo goes to the Album and you can keep shooting. Turn the phone sideways and the stamp follows.","点击拍摄按钮，照片自动进入相册，可继续拍摄。横持手机时水印会随之旋转。","촬영 버튼을 누르면 사진이 앨범으로 이동하고 바로 이어서 찍을 수 있습니다. 가로로 들면 스탬프도 회전합니다.","撮影ボタンを押すと写真はアルバムへ入り、続けて撮影できます。横向きに持つとスタンプも回転します。","แตะปุ่มถ่าย ภาพจะเข้าอัลบั้มและถ่ายต่อได้ทันที ถือเครื่องแนวนอนตราจะหมุนตาม","Ketuk tombol rana. Foto masuk ke Album dan Anda bisa lanjut memotret. Miringkan ponsel, cap ikut berputar.","Pulse el botón de captura. La foto va al Álbum y puede seguir disparando. Si gira el teléfono, el sello también gira."],
 g2:["Chọn mẫu dấu","Choose a stamp style","选择水印样式","스탬프 양식 선택","スタンプの種類を選ぶ","เลือกรูปแบบตรา","Pilih gaya cap","Elegir el tipo de sello"],
 g2d:["Vuốt hàng nút dưới khung ngắm: Cơ bản, Công việc, Chấm công, Trước / Sau, Một dòng.","Swipe the row under the viewfinder: Basic, Job, Attendance, Before / After, One line.","滑动取景框下方的按钮：基本、工作、考勤、前后对比、单行。","화면 아래 버튼을 밀어 기본, 작업, 출퇴근, 전 / 후, 한 줄 중에서 고르세요.","画面下のボタンから、基本、作業、勤怠、前 / 後、一行を選びます。","ปัดแถวปุ่มใต้ช่องมองภาพ: พื้นฐาน งาน ลงเวลา ก่อน / หลัง บรรทัดเดียว","Geser deretan tombol di bawah bidikan: Dasar, Pekerjaan, Absensi, Sebelum / Sesudah, Satu baris.","Deslice la fila bajo el visor: Básico, Trabajo, Asistencia, Antes / Después, Una línea."],
 g3:["Sửa nội dung và kiểu dấu","Edit the stamp","编辑水印内容和样式","스탬프 내용과 모양 편집","スタンプの内容と見た目を編集","แก้ข้อความและรูปแบบตรา","Ubah isi dan gaya cap","Editar el sello"],
 g3d:["Nhập tên công việc, người thực hiện, ghi chú. Đổi font, cỡ chữ, màu, vị trí và thêm logo.","Enter a job name, person and note. Change font, size, colour and position, or add a logo.","填写工作名称、人员和备注，更改字体、字号、颜色、位置，并可添加标志。","작업명, 담당자, 메모를 입력하고 글꼴, 크기, 색상, 위치, 로고를 바꿉니다.","作業名、担当者、メモを入力し、フォント、大きさ、色、位置、ロゴを変更できます。","ใส่ชื่องาน ผู้ปฏิบัติงาน หมายเหตุ เปลี่ยนแบบอักษร ขนาด สี ตำแหน่ง และเพิ่มโลโก้","Isi nama pekerjaan, petugas, catatan. Ubah font, ukuran, warna, posisi, dan tambah logo.","Escriba trabajo, responsable y nota. Cambie fuente, tamaño, color y posición, o añada un logo."],
 g4:["Xem lại, chia sẻ","Review and share","查看与分享","보기와 공유","確認と共有","ดูและแชร์","Lihat dan bagikan","Revisar y compartir"],
-g4d:["Mở Album, chạm vào ảnh để lưu, chia sẻ hoặc xóa. Ảnh vừa chụp còn sửa được ghi chú.","Open the Album and tap a photo to save, share or delete it. The latest photo's note can still be edited.","打开相册，点击照片即可保存、分享或删除。刚拍的照片仍可修改备注。","앨범에서 사진을 눌러 저장, 공유, 삭제하세요. 방금 찍은 사진은 메모를 고칠 수 있습니다.","アルバムで写真を押すと、保存、共有、削除ができます。直前の写真はメモを編集できます。","เปิดอัลบั้มแล้วแตะภาพเพื่อบันทึก แชร์ หรือลบ ภาพล่าสุดยังแก้หมายเหตุได้","Buka Album, ketuk foto untuk menyimpan, berbagi, atau menghapus. Catatan foto terakhir masih bisa diubah.","Abra el Álbum y toque una foto para guardarla, compartirla o eliminarla. La nota de la última foto aún se puede editar."],
+g4d:["Mở Album, chạm vào ảnh để xem, chia sẻ hoặc xóa. Gạt sang trái, phải để xem ảnh kế bên. Ảnh vừa chụp còn sửa được ghi chú.","Open the Album and tap a photo to view, share or delete it. Swipe left or right for the next one. The latest photo's note can still be edited.","打开相册，点击照片即可查看、分享或删除。左右滑动可切换照片。刚拍的照片仍可修改备注。","앨범에서 사진을 눌러 보기, 공유, 삭제하세요. 좌우로 밀면 다른 사진으로 넘어갑니다. 방금 찍은 사진은 메모를 고칠 수 있습니다.","アルバムで写真を押すと、表示、共有、削除ができます。左右にスワイプすると隣の写真に移ります。撮ったばかりの写真はメモを直せます。","เปิดอัลบั้มแล้วแตะภาพเพื่อดู แชร์ หรือลบ ปัดซ้ายหรือขวาเพื่อดูภาพถัดไป ภาพที่เพิ่งถ่ายยังแก้บันทึกได้","Buka Album lalu ketuk foto untuk melihat, membagikan, atau menghapus. Geser ke kiri atau kanan untuk foto lain. Catatan foto terbaru masih bisa diubah.","Abra el Álbum y toque una foto para verla, compartirla o borrarla. Deslice a izquierda o derecha para ver otra. La nota de la última foto aún se puede editar."],
 g5:["Làm báo cáo PDF từ nhiều ảnh","Build a PDF report","用多张照片生成 PDF 报告","여러 사진으로 PDF 보고서 만들기","複数の写真からPDFレポート","สร้างรายงาน PDF จากหลายภาพ","Buat laporan PDF dari banyak foto","Crear un informe PDF"],
 g5d:["Bấm Báo cáo PDF, chọn ảnh theo thứ tự, thêm chú thích rồi tạo tệp.","Tap PDF report, pick photos in order, add captions and create the file.","点击“PDF 报告”，按顺序选择照片，添加说明后生成文件。","PDF 보고서를 누르고 순서대로 사진을 고른 뒤 설명을 넣어 만드세요.","PDFレポートを押し、順に写真を選び、説明を付けて作成します。","แตะรายงาน PDF เลือกภาพตามลำดับ ใส่คำบรรยาย แล้วสร้างไฟล์","Ketuk Laporan PDF, pilih foto berurutan, beri keterangan, lalu buat file.","Pulse Informe PDF, elija fotos en orden, añada pies de foto y cree el archivo."],
 g6:["Quét giấy tờ, xử lý PDF","Scan papers and handle PDFs","扫描文件与处理 PDF","문서 스캔과 PDF 작업","書類スキャンとPDF処理","สแกนเอกสารและจัดการ PDF","Pindai dokumen dan olah PDF","Escanear papeles y trabajar con PDF"],
@@ -416,18 +421,23 @@ g7d:["Ngày giờ, tọa độ, địa chỉ do ứng dụng tự ghi, không s�
 gTry:["Mở thử","Try it","打开试试","열어 보기","開いてみる","ลองเปิด","Coba buka","Probar"],
 autoP:["Tự điền địa chỉ theo vị trí","Fill in address from location","根据位置自动填写地址","위치로 주소 자동 입력","位置から住所を自動入力","กรอกที่อยู่จากตำแหน่งอัตโนมัติ","Isi alamat otomatis dari lokasi","Rellenar dirección según la ubicación"],
 autoPN:["Dùng dịch vụ địa chỉ của Android, có thể gửi tọa độ tới nhà cung cấp dịch vụ đó. Tắt thì ảnh chỉ ghi tọa độ.", "Uses Android's address service, which may send coordinates to its provider. When off, photos show coordinates only.", "使用 Android 地址服务，可能会向其提供商发送坐标。关闭后照片只显示坐标。", "Android 주소 서비스를 사용하며 제공업체에 좌표가 전송될 수 있습니다. 끄면 좌표만 표시됩니다.", "Androidの住所サービスを使い、座標が提供元に送られることがあります。オフにすると座標だけを記録します。", "ใช้บริการที่อยู่ของ Android ซึ่งอาจส่งพิกัดไปยังผู้ให้บริการ หากปิด ภาพจะแสดงเฉพาะพิกัด", "Memakai layanan alamat Android yang mungkin mengirim koordinat ke penyedianya. Jika dimatikan, foto hanya memuat koordinat.", "Usa el servicio de direcciones de Android, que puede enviar coordenadas a su proveedor. Si lo desactiva, la foto solo muestra coordenadas."],
+oGoc:["Zoom bằng ống kính của máy","Zoom with the phone's own lenses","使用手机自带镜头变焦","휴대폰 렌즈로 확대","端末のレンズでズーム","ซูมด้วยเลนส์ของเครื่อง","Zoom dengan lensa ponsel","Zoom con las lentes del teléfono"],
 oTilt:["Xoay dấu theo hướng cầm máy","Rotate stamp with the phone","水印随手机方向旋转","휴대폰 방향에 맞춰 스탬프 회전","端末の向きに合わせて回転","หมุนตราตามทิศทางเครื่อง","Putar cap sesuai arah ponsel","Girar el sello con el teléfono"],
 folder:["Thư mục lưu","Folder","保存文件夹","저장 폴더","保存先フォルダー","โฟลเดอร์ที่บันทึก","Folder penyimpanan","Carpeta"],
 print:["In","Print","打印","인쇄","印刷","พิมพ์","Cetak","Imprimir"],
 ver:["Phiên bản","Version","版本","버전","バージョン","เวอร์ชัน","Versi","Versión"],
 upd:["Tải bản mới","Download new version","下载新版本","새 버전 다운로드","新しい版をダウンロード","ดาวน์โหลดเวอร์ชันใหม่","Unduh versi baru","Descargar la nueva versión"],
+upT:["Có bản mới","New version available","有新版本","새 버전이 있습니다","新しい版があります","มีเวอร์ชันใหม่","Versi baru tersedia","Hay una versión nueva"],
+upM:["Tải xong, mở tệp vừa tải để cài đè lên bản đang dùng. Ảnh và tài liệu vẫn còn.","When the download finishes, open the file to install it over the current version. Your photos and documents stay.","下载完成后，打开文件直接覆盖安装。照片和文档都会保留。","다운로드가 끝나면 파일을 열어 현재 버전 위에 설치하세요. 사진과 문서는 그대로 남습니다.","ダウンロードが終わったらファイルを開き、今の版に上書きしてください。写真と書類は残ります。","ดาวน์โหลดเสร็จแล้วเปิดไฟล์เพื่อติดตั้งทับเวอร์ชันเดิม รูปและเอกสารยังอยู่","Setelah selesai diunduh, buka berkasnya untuk memasang di atas versi sekarang. Foto dan dokumen tetap ada.","Al terminar la descarga, abre el archivo para instalarlo sobre la versión actual. Tus fotos y documentos se conservan."],
+upL:["Để sau","Later","以后再说","나중에","あとで","ไว้ทีหลัง","Nanti","Más tarde"],
+upG:["Tải ngay","Download now","立即下载","지금 다운로드","今すぐダウンロード","ดาวน์โหลดเลย","Unduh sekarang","Descargar ahora"],
 noTime:["Không rõ giờ chụp","Capture time unknown","拍摄时间未知","촬영 시간 알 수 없음","撮影日時不明","ไม่ทราบเวลาถ่าย","Waktu foto tidak diketahui","Hora de captura desconocida"]
 };
 if(window.NAT?.ios)for(const[k,x]of[["autoPN","Apple"],["erN","iOS"]])S[k]=S[k].map(t=>t.replace(/Android/g,x));
 const NAT=window.NAT||null,loi=(e,w="app")=>NAT?.bao("handled",w,e);
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const sys=(navigator.language||"vi").slice(0,2);
-const st=Object.assign({lang:LK.includes(sys)?sys:"en",slang:"",tpl:"basic",pos:"bl",sPlace:true,sGps:true,job:"",by:"",place:"",note:"",check:"in",stage:"before",logo:"",places:[],rTitle:"",rBy:"",rSum:"",rPer:2,font:0,scale:100,ink:"#ffffff",acc:"#d4291c",shade:true,ls:100,lo:100,ratio:"3:4",ql:3,timer:0,filt:0,vq:720,oMic:true,moCam:false,oGrid:false,oMir:true,oSnd:false,oOrig:false,fnP:"VivuzoStamp",fnJ:false,fnL:false,autoP:true,oTilt:true,folder:"VivuzoStamp"},store.get("ghidau.v1",{}));
+const st=Object.assign({lang:LK.includes(sys)?sys:"en",slang:"",tpl:"basic",pos:"bl",sPlace:true,sGps:true,job:"",by:"",place:"",note:"",check:"in",stage:"before",logo:"",places:[],rTitle:"",rBy:"",rSum:"",rPer:2,font:0,scale:100,ink:"#ffffff",acc:"#d4291c",shade:true,ls:100,lo:100,ratio:"3:4",ql:3,timer:0,filt:0,vq:720,oMic:true,moCam:false,oGrid:false,oMir:true,oSnd:false,oOrig:false,fnP:"VivuzoStamp",fnJ:false,fnL:false,autoP:true,oTilt:true,oGoc:true,folder:"VivuzoStamp"},store.get("ghidau.v1",{}));
 delete st.autoS;delete st.after;/* ảnh luôn lưu vào thư viện máy */
 if("size"in st){if(store.get("ghidau.v1",{}).scale==null)st.scale=[80,100,130][st.size]??100;delete st.size}
 delete st.sDate;if(!st.v2){if(st.autoP&&NAT){st.place="";st.places=[]}st.v2=1}
@@ -550,8 +560,8 @@ let vid=false,stream=null,facing="environment",zoom=1,noLive=false,torch=false;
 const V=$("video");
 const ro=new ResizeObserver(layout);
 function layout(){const a=$("view"),ap=$("app"),cs=getComputedStyle(ap),aw=a.clientWidth,ah=ap.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-document.querySelector(".top").offsetHeight-$("tabs").offsetHeight-108;if(!aw||ah<60)return;const land=innerWidth>innerHeight&&innerHeight<560,q0=st.ratio.split(":"),r0=q0[0]/q0[1],R=land?1/r0:r0;let w=aw,h=w/R;if(h>ah){h=ah;w=h*R}
-  const b=$("box");b.style.width=w+"px";b.style.height=h+"px";$("ov").style.width=w+"px";$("ov").style.height=h+"px";a.style.height=h+"px";$("ov").classList.toggle("thap",h<212);const p=Math.min(devicePixelRatio||1,2.5);for(const i of["scene","over"]){$(i).width=w*p;$(i).height=h*p}scene();draw()}
-function draw(){if(nha)return hero();const o=$("over"),c=o.getContext("2d");c.clearRect(0,0,o.width,o.height);const g=stream?tiltNow():0,sw=g%180,OW=sw?o.height:o.width,OH=sw?o.width:o.height;c.save();c.translate(o.width/2,o.height/2);c.rotate(-g*Math.PI/180);c.translate(-OW/2,-OH/2);stamp(c,OW,OH,{...luc(),giay:vid});c.restore();if(st.oGrid){const W=o.width,H=o.height;c.strokeStyle="#ffffffa0";c.lineWidth=devicePixelRatio||1;c.beginPath();for(const f of[1/3,2/3]){c.moveTo(W*f,0);c.lineTo(W*f,H);c.moveTo(0,H*f);c.lineTo(W,H*f)}c.stroke()}if($("dSty").open)styDraw()}
+  const b=$("box");b.style.width=w+"px";b.style.height=h+"px";$("ov").style.width=w+"px";$("ov").style.height=h+"px";a.style.height=h+"px";$("ov").classList.toggle("thap",h<212);const p=Math.min(devicePixelRatio||1,2.5);for(const i of["scene","over"]){$(i).width=w*p;$(i).height=h*p}scene();draw();datMay()}
+function draw(){if(nha)return hero();const o=$("over"),c=o.getContext("2d");c.clearRect(0,0,o.width,o.height);const g=coMay()?tiltNow():0,sw=g%180,OW=sw?o.height:o.width,OH=sw?o.width:o.height;c.save();c.translate(o.width/2,o.height/2);c.rotate(-g*Math.PI/180);c.translate(-OW/2,-OH/2);stamp(c,OW,OH,{...luc(),giay:vid});c.restore();if(st.oGrid){const W=o.width,H=o.height;c.strokeStyle="#ffffffa0";c.lineWidth=devicePixelRatio||1;c.beginPath();for(const f of[1/3,2/3]){c.moveTo(W*f,0);c.lineTo(W*f,H);c.moveTo(0,H*f);c.lineTo(W,H*f)}c.stroke()}if($("dSty").open)styDraw()}
 /* Safari không có ctx.filter. Pha màu bằng các phép trộn có sẵn (nhanh, chính xác như bộ lọc CSS); riêng đậm màu phải tính từng điểm ảnh.
    Gọi ngay sau khi vẽ ảnh kín khung W × H */
 const coLoc="filter"in CanvasRenderingContext2D.prototype;
@@ -562,41 +572,77 @@ function locTay(c,i,W,H){if(coLoc||!i)return;const to=(op,g)=>{const v=Math.roun
   c.restore()}
 const FLT=["none","brightness(1.15) contrast(1.03)","contrast(1.25)","saturate(1.45) contrast(1.05)","grayscale(1) contrast(1.05)"],QL=[[640,.8],[1600,.82],[1920,.88],[2560,.9],[4160,.9],[4160,.96]];
 /* Xem trước trong bảng kiểu chữ */
-function styDraw(){const e=$("styC"),b=$("box"),R=b.clientWidth/b.clientHeight,r=Math.min(2.5,devicePixelRatio||1),mw=$("styP").clientWidth||360,mh=innerHeight*.36;let w=mw,h=w/R;if(h>mh){h=mh;w=h*R}if(e.width!==Math.round(w*r)||e.height!==Math.round(h*r)){e.width=Math.round(w*r);e.height=Math.round(h*r);e.style.width=w+"px"}const c=e.getContext("2d"),W=e.width,H=e.height;c.filter=FLT[st.filt];if(stream&&V.videoWidth){const vw=V.videoWidth,vh=V.videoHeight,k=Math.max(W/vw,H/vh);c.drawImage(V,(W-vw*k)/2,(H-vh*k)/2,vw*k,vh*k)}else c.drawImage($("scene"),0,0,W,H);c.filter="none";locTay(c,st.filt,W,H);stamp(c,W,H,luc())}
+let hinhMay=null;/* khung camera gốc chụp tạm để xem thử kiểu chữ, không lưu */
+function styDraw(){const e=$("styC"),b=$("box"),R=b.clientWidth/b.clientHeight,r=Math.min(2.5,devicePixelRatio||1),mw=$("styP").clientWidth||360,mh=innerHeight*.36;let w=mw,h=w/R;if(h>mh){h=mh;w=h*R}if(e.width!==Math.round(w*r)||e.height!==Math.round(h*r)){e.width=Math.round(w*r);e.height=Math.round(h*r);e.style.width=w+"px"}const c=e.getContext("2d"),W=e.width,H=e.height;c.filter=FLT[st.filt];if(hinhMay||stream&&V.videoWidth){const s=hinhMay||V,vw=s.videoWidth||s.width,vh=s.videoHeight||s.height,k=Math.max(W/vw,H/vh);c.drawImage(s,(W-vw*k)/2,(H-vh*k)/2,vw*k,vh*k)}else c.drawImage($("scene"),0,0,W,H);c.filter="none";locTay(c,st.filt,W,H);stamp(c,W,H,luc())}
 /* Chụp ảnh tĩnh xong, WebView còn dựng lại khung ngắm. Đóng camera đúng lúc đó làm văng cả app, nên phải chờ yên rồi mới đóng */
 let yen=null;const nghi=t=>new Promise(r=>setTimeout(r,t));
-function chupTinh(t){const p=new ImageCapture(t).takePhoto(),y=Promise.all([yen,Promise.race([p.catch(()=>{}),nghi(8000)]).then(()=>nghi(1200))]).then(()=>{if(yen===y)yen=null});yen=y;return p}
+function chupTinh(t,co){const p=new ImageCapture(t).takePhoto(co),y=Promise.all([yen,Promise.race([p.catch(()=>{}),nghi(8000)]).then(()=>nghi(1200))]).then(()=>{if(yen===y)yen=null});yen=y;return p}
 /* Các lần mở camera xếp hàng, không mở chồng lên nhau */
 /* Trang chủ và màn hình chụp. Ở trang chủ thì camera tắt, trừ khi màn hình quét đang mượn */
 let nha=true,muon=0;const canCam=()=>!nha||muon>0;
 function vaoCam(v=false,tpl){if(v&&!window.VD?.duoc())return toast(tr("koVd"));if(tpl&&st.tpl!==tpl){st.tpl=tpl;keep();ui()}nha=false;$("home").hidden=true;$("app").classList.remove("an");cheDo(v,false);
   if(NAT){$("scene").hidden=$("hint").hidden=true;live().catch(e=>{loi(e);off()}).finally(()=>{if(!viTri()&&store.get("ghidau.huongdan",0))locate(true)})}}
-function veNha(){if(window.VD?.dang())return;countdown.stop?.();nha=true;$("home").hidden=false;$("app").classList.add("an");off();draw()}
+function veNha(){if(window.VD?.dang())return;countdown.stop?.();nha=true;$("home").hidden=false;$("app").classList.add("an");off();draw();hoiMoi()}
 function hero(){const l=luc(),h=$("hD");h.style.setProperty("--a",st.acc);const[a,b,c]=h.children;a.textContent=clock(l.t,l.z);b.textContent=`${fmt(l.t,{weekday:"long"},l.z)}, ${day(l.t,l.z)}`;c.textContent=l.gps?[st.place,l.dc].filter(Boolean).join(", ")||coordText(l.gps):gia?tr("viGia"):tr("hVT")}
+/* Bản mới: nút trong Cài đặt luôn còn đó, bảng hỏi chỉ hiện ở trang chủ, mỗi ngày nhiều nhất một lần để không chắn lúc đang cần chụp */
+let moi=0;
+function baoMoi(n){if(!(n>NAT.info.build))return;moi=n;const a=$("upd");a.hidden=false;a.textContent=`${tr("upd")} 1.0.${n}`;a.href=$("uG").href=`https://github.com/vivuzo/stamp/releases/download/v1.0.${n}/VivuzoStamp-1.0.${n}.apk`;hoiMoi()}
+function hoiMoi(){const[n,t]=store.get("ghidau.hoiMoi",[0,0]);if(!moi||!nha||document.hidden||document.querySelector("dialog[open]")||!store.get("ghidau.huongdan",0)||n===moi&&Date.now()-t<72e6)return;store.set("ghidau.hoiMoi",[moi,Date.now()]);$("uT").textContent=`${tr("upT")}: 1.0.${moi}`;$("dUpd").showModal()}
+$("uL").onclick=$("uG").onclick=()=>$("dUpd").close();
 let hangMo=Promise.resolve(),dangMo=0,tungMo=false;
-function live(){dangMo++;return hangMo=hangMo.catch(()=>{}).then(moCam).finally(()=>dangMo--)}
+function live(){dangMo++;return hangMo=hangMo.catch(()=>{}).then(()=>moCam()).finally(()=>dangMo--)}
 /* Đang bật, hoặc đang mở dở */
-const coCam=()=>!!stream||dangMo>0;
-async function moCam(){
+const coCam=()=>coMay()||dangMo>0;
+/* Camera gốc của Android: khung ngắm và ảnh lấy thẳng từ camera, zoom bằng ống kính của máy. Chỉ dùng khi chụp ảnh; quay video và quét vẫn qua WebView.
+   Máy nào mở không được thì trong lần chạy đó dùng cách qua WebView */
+let may=null,mayDang=false,mayHong=false,lanMay=0,dongMay=null,ngatMay=()=>{};const coMay=()=>!!(stream||may),nenMay=()=>!!NAT?.may&&st.oGoc&&!vid&&!muon&&!mayHong;
+/* Bộ lọc của khung ngắm, cùng công thức với FLT: tương phản, đậm nhạt, sáng */
+const mauMay=i=>{if(!i)return null;const[b,k,s]=[,[1.15,1.03,1],[1,1.25,1],[1,1.05,1.45],[1,1.05,0]][i],L=[.213,.715,.072],o=127.5*(1-k);return[0,1,2].flatMap(r=>[...L.map((l,c)=>((r===c?s:0)+(1-s)*l)*b*k),0,o]).concat(0,0,0,1,0)};
+const khungMay=()=>{const r=$("box").getBoundingClientRect(),p=devicePixelRatio||1,n=getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();return{x:Math.round(r.left*p),y:Math.round(r.top*p),w:Math.round(r.width*p),h:Math.round(r.height*p),loc:mauMay(st.filt),nen:(0xff000000|parseInt(n.slice(1),16))|0}};
+function datMay(){if(may)NAT.may.khung(khungMay()).catch(loi)}
+/* Trả về false khi trong lúc mở đã có lệnh đóng */
+async function moMay(){const l=lanMay;mayDang=true;let r;try{r=await Promise.race([NAT.may.mo({...khungMay(),truoc:facing==="user"}),new Promise((_,no)=>ngatMay=()=>no(new Error("đã đóng"))),nghi(20000).then(()=>{throw new Error("Camera gốc không trả lời")})]);if(!(r?.max>=1))throw new Error("Không có camera gốc")}catch(e){if(l!==lanMay)return false;stop();throw e}finally{if(l===lanMay)mayDang=false}
+  if(l!==lanMay)return false;may=r;zMm=r.mm||0;tungMo=true;torch=false;document.documentElement.classList.add("goc");V.hidden=$("scene").hidden=$("hint").hidden=true;$("zoom").hidden=$("flip").hidden=false;$("torch").classList.remove("on");$("torch").hidden=!r.den;setZoom(zoom);datMay();draw();dispatchEvent(new Event("ghidaucam"));return true}
+addEventListener("ghidaumay",e=>{if(may)e.lai&&!document.hidden?live().catch(off):off()});
+async function moCam(lai=true){
   if(!navigator.mediaDevices?.getUserMedia)throw 0;
-  stop();if(!canCam())return;if(yen){await yen;if(document.hidden){resume=true;return}}
+  stop();if(!canCam())return;if(yen){await yen;if(document.hidden){resume=true;return}}if(dongMay)await dongMay;
+  if(nenMay()){try{await moMay();return}catch(e){
+    /* Ứng dụng bị che đúng lúc đang mở: không phải máy hỏng. Đang ẩn thì đợi hiện lại, vẫn hiện thì mở lại một lần */
+    if(lai&&e.message==="đã đóng"){await nghi(600);if(document.hidden){resume=canCam();return}return moCam(false)}
+    loi(e);mayHong=true;if(dongMay)await dongMay;if(!canCam()||document.hidden)return}}
   const o={video:{facingMode:facing,...(vid?{width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30}}:{width:{ideal:3840},height:{ideal:2160}})}},xin=()=>navigator.mediaDevices.getUserMedia(o);
   /* Camera vừa đóng có khi chưa nhả hẳn: đợi một nhịp rồi thử lại một lần */
   const s=await xin().catch(async e=>{if(!/NotReadable|Abort|TrackStart/.test(e.name))throw e;console.warn(e);await nghi(900);return xin()});
   if(!canCam())return s.getTracks().forEach(t=>t.stop());
-  stream=s;tungMo=true;V.srcObject=s;await V.play();V.hidden=false;$("scene").hidden=true;$("hint").hidden=true;$("zoom").hidden=false;$("flip").hidden=false;
-  const tk=s.getVideoTracks()[0];torch=false;$("torch").classList.remove("on");$("torch").hidden=!tk.getCapabilities?.().torch;setZoom(zoom);tk.onended=off;dispatchEvent(new Event("ghidaucam"));
+  stream=s;zMm=0;tungMo=true;V.srcObject=s;await V.play();V.hidden=false;$("scene").hidden=true;$("hint").hidden=true;$("zoom").hidden=false;$("flip").hidden=false;
+  const tk=s.getVideoTracks()[0];torch=false;$("torch").classList.remove("on");$("torch").hidden=!tk.getCapabilities?.().torch;setZoom(zoom);layMm(tk);tk.onended=off;dispatchEvent(new Event("ghidaucam"));
 }
 /* Mượn camera sau cho màn hình quét. Trả lại thì camera chính về như cũ */
-async function camSau(){const bat=!nha&&coCam(),cu=facing;muon++;if(!stream||facing!=="environment"){facing="environment";try{await live();if(!stream)throw new Error("camera")}catch(e){muon--;facing=cu;bat&&!document.hidden?live().catch(off):off();throw e}}let xong=false;return{luong:()=>stream,xong(){if(xong)return;xong=true;muon--;if(!bat){facing=cu;off()}else if(cu!=="environment"){facing=cu;live().catch(off)}}}}
-function stop(){const ts=stream?.getTracks()||[];stream=null;for(const t of ts)t.onended=null;const x=()=>ts.forEach(t=>t.stop());yen?yen.then(x):x()}
+async function camSau(){const bat=!nha&&coCam(),cu=facing;muon++;if(!stream||facing!=="environment"){facing="environment";try{await live();if(!stream)throw new Error("camera")}catch(e){muon--;facing=cu;bat&&!document.hidden?live().catch(off):off();throw e}}let xong=false;return{luong:()=>stream,xong(){if(xong)return;xong=true;muon--;if(!bat){facing=cu;off()}else if(cu!=="environment"||nenMay()){facing=cu;live().catch(off)}}}}
+function stop(){lanMay++;ngatMay();if(may||mayDang){may=null;mayDang=false;document.documentElement.classList.remove("goc");const d=dongMay=Promise.race([NAT.may.dong().catch(()=>{}),nghi(9000)]).then(()=>{if(dongMay===d)dongMay=null})}
+  const ts=stream?.getTracks()||[];stream=null;for(const t of ts)t.onended=null;const x=()=>ts.forEach(t=>t.stop());yen?yen.then(x):x()}
 function off(){stop();V.hidden=true;$("scene").hidden=false;$("hint").hidden=false;for(const i of["zoom","flip","torch"])$(i).hidden=true}
-function setZoom(z){zoom=z;V.style.transform=`scale(${facing==="user"?-z:z},${z})`;document.querySelectorAll("[data-z]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.z===z))}
+/* WebView của Android không cho trang web ra lệnh zoom cho camera (đã thử 29/12/2026: getCapabilities không có zoom), nên zoom là cắt khung hình. Ảnh thì cắt từ ảnh tĩnh, xem anhTinh */
+let zMm=0,zTat=0;const ZMAX=5,soZ=z=>z.toLocaleString(LANG[st.lang]?.[1]||"vi",{maximumFractionDigits:1})+"×",mmZ=()=>zMm?Math.round(zMm*zoom):0;
+function setZoom(z,bao=false){zoom=Math.max(zMin(),Math.min(may?Math.min(10,may.max):ZMAX,z));if(may)NAT.may.zoom(zoom).catch(loi);else V.style.transform=`scale(${facing==="user"?-zoom:zoom},${zoom})`;veZ();
+  if(bao){const e=$("zM");e.textContent=soZ(zoom)+(zMm?` · ${mmZ()} mm`:"");e.classList.add("ro");clearTimeout(zTat);zTat=setTimeout(()=>e.classList.remove("ro"),1200)}}
+/* Nút của mức gần nhất ghi luôn mức đang dùng và tiêu cự */
+/* Máy có ống kính góc rộng thì thêm nút dưới 1× */
+const zMin=()=>may&&may.min<.95?Math.ceil(may.min*10-.001)/10:1;
+function veZ(){const w=zMin();$("zW").hidden=w===1;$("zW").dataset.z=w===1?"":w;const ds=[...document.querySelectorAll("[data-z]")].filter(b=>+b.dataset.z),m=Math.max(...ds.map(b=>+b.dataset.z).filter(x=>x<=zoom+.01));for(const b of ds){const n=+b.dataset.z,c=n===m;b.setAttribute("aria-pressed",c);b.textContent=soZ(c?zoom:n);if(c&&zMm){const t=document.createElement("small");t.textContent=mmZ()+"mm";b.append(t)}}}
+/* Tiêu cự quy đổi 35 mm ở mức 1×, đọc từ thông số ống kính của máy. Máy không công bố thì không ghi */
+async function layMm(tk){const m=/camera2? (\d+), facing/.exec(tk.label);if(!m||!NAT?.tieuCu)return;try{const v=await NAT.tieuCu(+m[1]);if(stream?.getVideoTracks()[0]===tk){zMm=v;veZ()}}catch{}}
+/* Chụm hai ngón trên khung ngắm */
+{const v=$("view"),ng=new Map;let d0=0,z0=1;const kc=()=>{const[a,b]=[...ng.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])},dat=()=>{if(ng.size===2){d0=kc();z0=zoom}};
+  v.addEventListener("pointerdown",e=>{if(e.pointerType==="touch"){ng.set(e.pointerId,[e.clientX,e.clientY]);dat()}});
+  v.addEventListener("pointermove",e=>{if(!ng.has(e.pointerId))return;ng.set(e.pointerId,[e.clientX,e.clientY]);if(ng.size===2&&coMay()&&d0>20){let z=Math.round(z0*kc()/d0*20)/20;if(Math.abs(z-1)<.06)z=1;setZoom(z,true)}});
+  for(const k of["pointerup","pointercancel"])addEventListener(k,e=>{if(ng.delete(e.pointerId))dat()})}
 /* Chuyển Ảnh / Video. Video dùng khung nhỏ hơn cho nhẹ máy */
 function cheDo(v,mo=true){vid=v;$("app").classList.toggle("vid",v);$("mA").setAttribute("aria-pressed",!v);$("mV").setAttribute("aria-pressed",v);draw();if(mo&&coCam())live().catch(off)}
 $("mA").onclick=()=>vid&&cheDo(false);$("mV").onclick=()=>{if(vid)return;if(!window.VD?.duoc())return toast(tr("koVd"));cheDo(true)};
 let resume=false;
-document.addEventListener("visibilitychange",()=>{if(document.hidden){if(NAT){gps=null;gia=false}if(stream||dangMo&&tungMo){resume=true;off()}}else{dongGio().then(draw);if(resume){resume=false;live().catch(off)}}});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){if(NAT){gps=null;gia=false}if(coCam()&&(coMay()||tungMo)){resume=true;off()}}else{dongGio().then(draw);if(resume){resume=false;live().catch(off)}}});
 
 /* ---------- EXIF: giờ chụp và tọa độ gốc của ảnh ---------- */
 async function exif(f){const r={};try{const v=new DataView(await f.slice(0,262144).arrayBuffer());if(v.getUint16(0)!==0xffd8)return r;let p=2;
@@ -643,37 +689,59 @@ let aS=null,aX=false;function aUI(){for(const[id,n]of nut){const k=aS?aS.indexOf
 function chonA(id){const k=aS.indexOf(id);k<0?aS.push(id):aS.splice(k,1);aX=false;aUI()}
 const p2=n=>String(n).padStart(2,"0"),clean=x=>x.normalize("NFC").replace(/[^\p{L}\p{M}\p{N}]+/gu,"_").replace(/^_+|_+$/g,"").slice(0,40);
 const dau=(t,z)=>{const[a,b,c,d,e,f]=tach(t,z).map(p2);return `${a}${b}${c}_${d}${e}${f}`};
-const nameOf=(t,z,dc)=>[clean(st.fnP)||"VivuzoStamp",dau(t,z),st.fnJ&&clean(st.job),st.fnL&&clean([st.place,dc].filter(Boolean).join("_"))].filter(Boolean).join("_");
+const nameOf=(t,z,dc,s=st)=>[clean(s.fnP)||"VivuzoStamp",dau(t,z),s.fnJ&&clean(s.job),s.fnL&&clean([s.place,dc].filter(Boolean).join("_"))].filter(Boolean).join("_");
 
 /* ---------- Chụp, đóng dấu ---------- */
 let cur=null,base=null;
-async function render(src,sx,sy,sw,sh,mir,d,first=true,rot=0){await fontReady();const[mx,jq]=QL[st.ql],k=Math.min(1,(first?mx:1e5)/Math.max(sw,sh)),W=Math.round(sw*k),H=Math.round(sh*k),e=document.createElement("canvas");const o9=rot%180,FW=o9?H:W,FH=o9?W:H;e.width=FW;e.height=FH;const c=e.getContext("2d");
-  c.save();if(rot){c.translate(FW/2,FH/2);c.rotate(rot*Math.PI/180);c.translate(-W/2,-H/2)}if(mir){c.translate(W,0);c.scale(-1,1)}if(first)c.filter=FLT[st.filt];c.imageSmoothingQuality="high";c.drawImage(src,sx,sy,sw,sh,0,0,W,H);if(first)locTay(c,st.filt,W,H);c.restore();const raw=document.createElement("canvas");raw.width=FW;raw.height=FH;raw.getContext("2d").drawImage(e,0,0);stamp(c,FW,FH,d);
-  let blob=await new Promise(r=>e.toBlob(r,"image/jpeg",jq));if(!blob)throw 0;blob=await kyAnh(await ganExif(blob,d),d);return{raw,blob,th:await nho(e)}}
+/* Ảnh vừa chụp có khi phải đợi tới lượt, nên lấy cài đặt lúc bấm máy (d.st), không lấy cài đặt hiện tại */
+async function render(src,sx,sy,sw,sh,mir,d,first=true,rot=0){await fontReady();const cs=first&&d.st||st,[mx,jq]=QL[cs.ql??st.ql],k=Math.min(1,(first?mx:1e5)/Math.max(sw,sh)),W=Math.round(sw*k),H=Math.round(sh*k),e=document.createElement("canvas");const o9=rot%180,FW=o9?H:W,FH=o9?W:H;e.width=FW;e.height=FH;const c=e.getContext("2d");
+  c.save();if(rot){c.translate(FW/2,FH/2);c.rotate(rot*Math.PI/180);c.translate(-W/2,-H/2)}if(mir){c.translate(W,0);c.scale(-1,1)}if(first)c.filter=FLT[cs.filt];c.imageSmoothingQuality="high";c.drawImage(src,sx,sy,sw,sh,0,0,W,H);if(first)locTay(c,cs.filt,W,H);c.restore();const raw=document.createElement("canvas");raw.width=FW;raw.height=FH;raw.getContext("2d").drawImage(e,0,0);stamp(c,FW,FH,d);
+  const th=nho(e);let blob=await new Promise(r=>e.toBlob(r,"image/jpeg",jq));if(!blob)throw 0;blob=await kyAnh(await ganExif(blob,d),d);return{raw,blob,th:await th}}
 let seq=0;
-async function commit(res,d,open=true){const id=Math.max(+now()*100+(seq++%100),(mem[0]?.id||0)+2),p={id,z:d.z,nk:!!d.imported,ky:d.ky?d.ma:"",cho:NAT?1:0,name:nameOf(d.t||now(),d.z||(d.t?"":mui()),d.dc)+(d.t&&!d.imported?"":"_"+String(id).slice(-5))+".jpg",blob:res.blob,th:res.th,nt:!d.t,note:d.note,ts:d.t?+d.t:0};
+async function commit(res,d,open=true){const cs=d.st||st,id=Math.max(+now()*100+(seq++%100),(mem[0]?.id||0)+2),p={id,z:d.z,nk:!!d.imported,ky:d.ky?d.ma:"",cho:NAT?1:0,name:nameOf(d.t||now(),d.z||(d.t?"":mui()),d.dc,cs)+(d.t&&!d.imported?"":"_"+String(id).slice(-5))+".jpg",blob:res.blob,th:res.th,nt:!d.t,note:d.note,ts:d.t?+d.t:0};
+  /* Chụp liên tiếp trong cùng một giây thì thêm số cho khỏi trùng tên */
+  {const a=p.name.slice(0,-4),co=new Set(mem.map(x=>x.name));for(let i=2;co.has(p.name);i++)p.name=`${a}_${i}.jpg`}
   if(st.place&&!st.places.includes(st.place)){st.places=[st.place,...st.places].slice(0,20);keep();places()}
-  if(st.oOrig){const b=await new Promise(r=>banGoc(res.raw).toBlob(r,"image/jpeg",QL[st.ql][1])).then(b=>b&&ganExif(b,d)).then(b=>b&&kyAnh(b,d,true));if(b)await put({id:id-1,z:p.z,nk:p.nk,cho:p.cho,ky:p.ky,name:p.name.replace(/\.jpg$/,"_goc.jpg"),blob:b,nt:p.nt,note:p.note,ts:p.ts})}
+  if(cs.oOrig){const b=await new Promise(r=>banGoc(res.raw).toBlob(r,"image/jpeg",QL[cs.ql][1])).then(b=>b&&ganExif(b,d)).then(b=>b&&kyAnh(b,d,true));if(b)await put({id:id-1,z:p.z,nk:p.nk,cho:p.cho,ky:p.ky,name:p.name.replace(/\.jpg$/,"_goc.jpg"),blob:b,nt:p.nt,note:p.note,ts:p.ts})}
   await put(p);last1={id:p.id,b:{raw:res.raw,d}};const both=()=>{autoSave(p);const g=mem.find(x=>x.id===p.id-1);g&&autoSave(g)};
   if(open!=="shot"){if(open)show(p,last1.b);both();return}
-  both();fly(p)}
+  both();nay()}
 /* Ảnh vừa chụp còn giữ bản chưa đóng dấu trong bộ nhớ, nên mở lại từ Album vẫn sửa được ghi chú */
 let last1=null;
 async function drop(id){if(!mem.some(x=>x.id===id))return;mem=mem.filter(x=>x.id!==id);grid();try{await tx("readwrite",s=>s.delete(id))}catch{}}
-function fly(p){const h=$("thumb"),a=$("box").getBoundingClientRect(),b=h.getBoundingClientRect();if(!h.animate||matchMedia("(prefers-reduced-motion:reduce)").matches)return;$("bay")?.remove();const i=new Image;i.id="bay";i.alt="";i.src=url(p);Object.assign(i.style,{left:a.left+"px",top:a.top+"px",width:a.width+"px",height:a.height+"px",transformOrigin:"0 0"});document.body.append(i);
-  const go=()=>{const m=i.animate([{transform:"none",opacity:1},{transform:"scale(.92)",opacity:1,offset:.2},{transform:`translate(${b.left-a.left}px,${b.top-a.top}px) scale(${b.width/a.width},${b.height/a.height})`,opacity:.85}],{duration:480,easing:"cubic-bezier(.5,0,.2,1)"});m.onfinish=m.oncancel=()=>{i.remove();h.animate([{transform:"scale(1)"},{transform:"scale(1.18)"},{transform:"scale(1)"}],{duration:220})}};i.decode().then(go,()=>i.remove())}
+/* Ảnh vào Album thì ô Album nảy nhẹ. Không phóng ảnh lên khung ngắm: lúc ảnh xong người dùng đã ngắm tấm khác */
+function nay(){const h=$("thumb");if(h.animate&&!matchMedia("(prefers-reduced-motion:reduce)").matches)h.animate([{transform:"scale(1)"},{transform:"scale(1.18)"},{transform:"scale(1)"}],{duration:220})}
 /* Ghi một video vừa quay vào Album */
-async function luuV({d,bia,uri,vb,s,ten,ky,co}){const id=Math.max(+now()*100+(seq++%100),(mem[0]?.id||0)+2),p={id,z:d.z,ky,name:ten,blob:bia,th:await nho(bia),note:d.note,ts:+d.t,uri,vb,v:{s,co}};await put(p);last1=null;fly(p);return p}
+async function luuV({d,bia,uri,vb,s,ten,ky,co}){const id=Math.max(+now()*100+(seq++%100),(mem[0]?.id||0)+2),p={id,z:d.z,ky,name:ten,blob:bia,th:await nho(bia),note:d.note,ts:+d.t,uri,vb,v:{s,co}};await put(p);last1=null;nay();return p}
 /* Lưu thẳng vào thư viện; khi sửa ghi chú thì thay bản vừa lưu */
-let asQ=Promise.resolve();const autoSave=p=>{if(!NAT||p.v)return;asQ=asQ.then(async()=>{const o=mem.find(x=>x.id===p.id);if(!o)return;const u=await NAT.save(p.blob,p.name,st.folder,o.uri);const q=mem.find(x=>x.id===p.id);if(q){q.uri=u;q.cho=0;if(cur?.id===p.id)cur.uri=u;tx("readwrite",s=>s.put(rec(q))).catch(()=>{})}}).catch(e=>{const q=mem.find(x=>x.id===p.id);if(q){q.cho=1;tx("readwrite",s=>s.put(rec(q))).catch(()=>{})}loi(e);toast(tr("fail"))})};
+let asQ=Promise.resolve();const autoSave=p=>{if(!NAT||p.v)return;p.dl=true;if(cur?.id===p.id)nutLuu(p);asQ=asQ.then(async()=>{const o=mem.find(x=>x.id===p.id);if(!o)return;const u=await NAT.save(p.blob,p.name,st.folder,o.uri);const q=mem.find(x=>x.id===p.id);if(q){q.uri=u;q.cho=0;q.dl=false;if(cur?.id===p.id){cur.uri=u;nutLuu(q)}tx("readwrite",s=>s.put(rec(q))).catch(()=>{})}}).catch(e=>{const q=mem.find(x=>x.id===p.id);if(q){q.cho=1;q.dl=false;if(cur?.id===p.id)nutLuu(q);tx("readwrite",s=>s.put(rec(q))).catch(()=>{})}loi(e);toast(tr("fail"))})};
 /* Tiếng chụp tạo bằng âm thanh ngắn, không cần tệp */
 let ac=null;function click(){if(!st.oSnd)return;try{ac||=new AudioContext;ac.resume();for(const t of[0,.07]){const n=ac.createBufferSource(),b=ac.createBuffer(1,ac.sampleRate*.03,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**3*.5;n.buffer=b;n.connect(ac.destination);n.start(ac.currentTime+t)}}catch{}}
 let cd=0;function countdown(n){return new Promise(ok=>{const e=$("count");e.hidden=false;const end=v=>{clearInterval(cd);cd=0;e.hidden=true;countdown.stop=null;ok(v)};countdown.stop=()=>end(false);e.textContent=n;cd=setInterval(()=>{--n?e.textContent=n:end(true)},1000)})}
+/* Khung ngắm chớp ngay khi bấm máy, để người dùng biết đã chụp dù điện thoại đang tắt tiếng */
+const chop=()=>$("chop").animate?.([{opacity:0},{opacity:.8,offset:.3},{opacity:0}],{duration:180});
+/* Ảnh từ camera gốc đóng dấu và lưu lần lượt ở phía sau, nút chụp nhận tiếp được ngay. Chờ quá 3 tấm thì đợi bớt cho nhẹ bộ nhớ */
+let xuLy=Promise.resolve(),soCho=0,dangBam=false;const doiAnh=()=>$("thumb").classList.toggle("doi",dangBam||soCho>0);
 async function shoot(){
-  if(!stream){if(!noLive){try{await live();return}catch(e){off();noLive=true}}$("cam").click();return}
-  if(st.timer&&!(await countdown(st.timer)))return;if(!stream)return;click();
-  await Promise.race([dongGio(),new Promise(r=>setTimeout(r,400))]);const d={...luc(),st:{...st,logo:""},logo},b=$("box"),R=b.clientWidth/b.clientHeight,vw=V.videoWidth,vh=V.videoHeight;let w=vw,h=w/R;if(h>vh){h=vh;w=h*R}w/=zoom;h/=zoom;
-  await commit(await render(V,(vw-w)/2,(vh-h)/2,w,h,facing==="user"&&st.oMir,d,true,tiltNow()),d,"shot")}
+  if(!coMay()){if(noLive)return $("cam").click();try{await live()}catch(e){off();noLive=true;return $("cam").click()}
+    /* Camera vừa bị ngắt, ví dụ ứng dụng khác lấy mất: mở lại rồi chụp luôn, không bắt bấm lần hai */
+    if(!NAT||vid||!coMay())return}
+  if(st.timer&&!(await countdown(st.timer)))return;if(!coMay())return;click();chop();dangBam=true;doiAnh();
+  /* Chốt hướng cầm máy, camera, khung hình và bấm máy ngay lúc chạm nút: chờ giờ và ảnh tĩnh mất một nhịp, người dùng có thể đã xoay máy hoặc rời màn hình */
+  const mir=facing==="user"&&st.oMir,goc=tiltNow(),b=$("box"),R=b.clientWidth/b.clientHeight,tam=may?NAT.may.chup():null;let goc0=!!may;tam?.catch(()=>{});
+  await Promise.race([dongGio(),new Promise(r=>setTimeout(r,400))]);let d={...luc(),st:{...st,logo:""},logo};
+  /* Camera gốc chụp lỗi thì chuyển sang cách qua WebView cho các lần sau, và chụp lại luôn tấm này */
+  let tep;if(goc0)try{tep=await tam}catch(e){if(!may)throw e;loi(e);mayHong=true;await live();if(!stream)throw e;goc0=false;d={...d,...luc()}}
+  let nguon=V,vw=V.videoWidth,vh=V.videoHeight;const cat=()=>{let w=vw,h=w/R;if(h>vh){h=vh;w=h*R}return[w,h]};
+  if(goc0){
+    soCho++;xuLy=xuLy.then(async()=>{const i=await createImageBitmap(tep).catch(e=>{if(may){mayHong=true;live().catch(off)}throw e});try{vw=i.width;vh=i.height;const[w,h]=cat();await commit(await render(i,(vw-w)/2,(vh-h)/2,w,h,mir,d,true,goc),d,"shot")}finally{i.close()}}).catch(e=>{loi(e);toast(tr("fail"))}).finally(()=>{soCho--;doiAnh()});
+    if(soCho>3)await xuLy;return}
+  let[w,h]=cat();w/=zoom;h/=zoom;
+  if(zoom>1&&NAT){const a=await anhTinh(vw,vh);if(a){const k=Math.min(a.width/vw,a.height/vh);nguon=a;w*=k;h*=k;vw=a.width;vh=a.height}}
+  try{await commit(await render(nguon,(vw-w)/2,(vh-h)/2,w,h,mir,d,true,goc),d,"shot")}finally{if(nguon!==V)nguon.close()}}
+/* Ảnh zoom cắt từ ảnh tĩnh đủ độ phân giải của camera, không cắt từ khung xem trước. Không lấy được thì trả null, dùng khung xem trước */
+async function anhTinh(vw,vh){try{const tk=stream.getVideoTracks()[0],m=await Promise.race([new ImageCapture(tk).getPhotoCapabilities().catch(()=>{}),nghi(800)]),mw=m?.imageWidth?.max||0,mh=m?.imageHeight?.max||0,k=Math.min(1,4096/Math.max(mw,mh,1));/* quá cỡ này thì tốn bộ nhớ mà ảnh lưu cũng không to hơn */
+  const b=await Promise.race([chupTinh(tk,Math.max(mw,mh)>=Math.max(vw,vh)?{imageWidth:Math.floor(mw*k),imageHeight:Math.floor(mh*k)}:undefined),nghi(3000)]);if(!b?.size)return null;const a=await createImageBitmap(b);if(a.width>a.height===vw>vh&&Math.max(a.width,a.height)>=Math.max(vw,vh))return a;a.close()}catch(e){console.warn(e)}return null}
 async function files(list,shot){const fs=[...list];for(const f of fs){let im;try{im=await createImageBitmap(f);const x=await exif(f),old=x.t&&Date.now()-x.t>6e5,imported=!shot||!!old,l=luc();
     const d={...(imported?{t:x.t||null,gps:x.gps||null,note:st.note}:l),imported,ngoai:true,st:{...st,logo:""},logo};let w=im.width,h=im.height;if(!imported){const[a,b]=st.ratio.split(":").map(Number),q=w>h?Math.max(a,b)/Math.min(a,b):Math.min(a,b)/Math.max(a,b);if(w/h>q*1.01)w=h*q;else if(w/h<q/1.01)h=w/q}
     await commit(await render(im,(im.width-w)/2,(im.height-h)/2,w,h,false,d),d,imported?fs.length===1:"shot")}catch(e){loi(e);toast(tr("fail"))}finally{im?.close()}}}
@@ -682,15 +750,27 @@ async function files(list,shot){const fs=[...list];for(const f of fs){let im;try
 /* Hiện ảnh nhỏ ngay, giải mã xong ảnh gốc thì thay vào đúng kích thước đó */
 function pvSet(p){const e=$("pv"),fit=()=>{const w=e.naturalWidth,h=e.naturalHeight;if(w){const k=Math.min((e.parentNode.clientWidth-36||innerWidth-36)/w,innerHeight*.62/h);e.style.width=w*k+"px"}};e.style.width="";e.onload=fit;if(!p.th){e.src=url(p);return}e.src=urlT(p);const i=new Image;i.src=url(p);i.decode().catch(()=>{}).then(()=>{if(cur===p&&$("dView").open)e.src=url(p)})}
 /* Video phát thẳng từ thư viện của máy, app không giữ thêm một bản */
-function xemV(p){const v=$("vv");v.pause();v.hidden=!p.v;$("pv").hidden=!!p.v;$("vSave").hidden=!!(p.v&&NAT);if(v._u)URL.revokeObjectURL(v._u);v._u="";v.onerror=null;v.removeAttribute("src");if(!p.v){v.load();return}v.poster=url(p);const hong=()=>{if(cur===p&&$("dView").open)toast(tr("matV"))},n=p.vb?v._u=URL.createObjectURL(p.vb):NAT?.nguon(p.uri)||"";if(n.then)n.then(u=>{if(cur===p&&$("dView").open){v.src=u;v.onerror=hong}},hong);else{v.src=n;v.onerror=hong}}
+/* Đã nằm trong thư viện của máy, hoặc đang lưu, thì không cần nút Lưu. Ảnh lưu hỏng và ảnh bản cũ chỉ giữ trong Album thì còn nút */
+function nutLuu(p){$("vSave").hidden=!!NAT&&!!(p.v||p.dl||p.uri&&!p.cho)}
+function xemV(p){const v=$("vv");v.pause();v.hidden=!p.v;$("pv").hidden=!!p.v;nutLuu(p);if(v._u)URL.revokeObjectURL(v._u);v._u="";v.onerror=null;v.removeAttribute("src");if(!p.v){v.load();return}v.poster=url(p);const hong=()=>{if(cur===p&&$("dView").open)toast(tr("matV"))},n=p.vb?v._u=URL.createObjectURL(p.vb):NAT?.nguon(p.uri)||"";if(n.then)n.then(u=>{if(cur===p&&$("dView").open){v.src=u;v.onerror=hong}},hong);else{v.src=n;v.onerror=hong}}
 function show(p,b=null){cur=p;base=b;pvSet(p);$("vT").textContent=p.nt?tr("noTime"):p.ts?`${day(new Date(p.ts),p.z)} ${clock(new Date(p.ts),p.z)}`:p.name.slice(7,22).replace(/(\d{4})(\d\d)(\d\d)_(\d\d)(\d\d).*/,"$3/$2/$1 $4:$5");$("vK").hidden=!p.ky;$("vK").textContent=tr(p.v?"kyV":"kyN");xemV(p);$("vH").textContent=NAT?tr("delN"):tr("hold");$("vnW").hidden=!b;$("vNote").value=b?b.d.note:"";arm(false);if(!$("dView").open)$("dView").showModal()}
+/* Gạt ngang để xem ảnh kế bên, thứ tự như Album: gạt sang trái là ảnh cũ hơn */
+const keBen=h=>{const i=mem.findIndex(x=>x.id===cur?.id);return i<0?null:mem[i+h]};
+function chuyen(h){const p=keBen(h);if(!p)return false;if(document.activeElement===$("vNote"))$("vNote").blur();show(p,last1?.id===p.id?last1.b:null);const e=$(p.v?"vv":"pv");e.style.transform="";if(!e.animate||matchMedia("(prefers-reduced-motion:reduce)").matches)return true;
+  e.style.opacity=0;const ve=()=>{e.style.opacity="";if(cur===p)e.animate([{transform:`translateX(${h*45}%)`,opacity:.2},{transform:"none",opacity:1}],{duration:190,easing:"cubic-bezier(.2,.7,.3,1)"})};p.v?ve():Promise.race([e.decode().catch(()=>{}),nghi(400)]).then(ve);return true}
+{const d=$("dView"),b=d.querySelector(".body");let g=null;const the=()=>$(cur?.v?"vv":"pv"),ve0=e=>{const c=e.style.transform;e.style.transform="";if(c&&e.animate&&!matchMedia("(prefers-reduced-motion:reduce)").matches)e.animate([{transform:c},{transform:"none"}],{duration:160,easing:"ease-out"})},bo=()=>{if(g){const e=g.e;g=null;ve0(e)}};
+  b.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse")return;if(!e.isPrimary)return bo();if(e.target.closest("button,input"))return;const t=the();/* chừa thanh tua của video */if(cur?.v&&e.target===t&&e.clientY>t.getBoundingClientRect().bottom-72)return;g={id:e.pointerId,x:e.clientX,y:e.clientY,t:e.timeStamp,e:t,dx:0}});
+  const di=e=>{const dx=e.clientX-g.x;if(!g.dx&&(Math.abs(dx)<10||Math.abs(dx)<Math.abs(e.clientY-g.y)))return;g.dx=dx;g.e.style.transform=`translateX(${keBen(dx<0?1:-1)?dx:dx/4}px)`};b.addEventListener("pointermove",e=>{if(g?.id===e.pointerId)di(e)});
+  addEventListener("pointerup",e=>{if(g?.id!==e.pointerId)return;di(e);const{dx,t,e:x}=g,nhanh=Math.abs(dx)/Math.max(1,e.timeStamp-t)>.4;if(Math.abs(dx)>70||nhanh&&Math.abs(dx)>24){g=null;if(chuyen(dx<0?1:-1))x.style.transform="";else ve0(x)}else bo()});
+  addEventListener("pointercancel",e=>{if(g?.id===e.pointerId)bo()});d.addEventListener("close",()=>{if(g){g.e.style.transform="";g=null}});
+  d.addEventListener("keydown",e=>{if(/^Arrow(Left|Right)$/.test(e.key)&&!e.target.closest("input,video")){e.preventDefault();chuyen(e.key==="ArrowRight"?1:-1)}})}
 let armed=false;function arm(v){armed=v;$("vDel").textContent=tr(v?"del2":"del")}
 $("vNote").onchange=async()=>{if(!base)return;const b=base,p=cur;b.d.note=$("vNote").value.trim();b.d.sua=+now();const r=await render(b.raw,0,0,b.raw.width,b.raw.height,false,b.d,false);const n={...p,blob:r.blob,th:r.th,url:null,urlT:null,note:b.d.note};if(cur===p){cur=n;$("pv").src=url(n)}await put(n);autoSave(n)};
 $("vDel").onclick=async()=>{if(!armed)return arm(true);const p=cur;mem=mem.filter(x=>x.id!==p.id);grid();$("dView").close();try{await tx("readwrite",s=>s.delete(p.id))}catch{}};
 let dl=null;const dlReady=Promise.resolve(window.claude?.use?.("downloads")).then(d=>dl=d).catch(()=>{});
 async function saveFile(blob,name){try{if(NAT){await NAT.save(blob,name,st.folder);return toast(tr(NAT.ios&&!/^(image|video)\//.test(blob.type)?"savedF":"saved"))}if(window.claude?.use){if(!dl)await Promise.race([dlReady,new Promise(r=>setTimeout(r,4000))]);if(!dl)throw 0;await dl.save({filename:name,data:blob})}else{const a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),60000)}toast(tr("saved"))}catch(e){loi(e);toast(tr("fail"))}}
 async function shareFile(blob,name){try{if(NAT)return await NAT.share(blob,name);await navigator.share({files:[new File([blob],name,{type:blob.type})]})}catch(e){if(e?.name!=="AbortError")loi(e),toast(tr("fail"))}}
-$("vSave").onclick=()=>saveFile(cur.vb||cur.blob,cur.name);
+$("vSave").onclick=()=>{if(!NAT||cur.v)return saveFile(cur.vb||cur.blob,cur.name);const id=cur.id;autoSave(cur);asQ.then(()=>{const q=mem.find(x=>x.id===id);if(q?.uri&&!q.cho)toast(tr("saved"))})};
 $("vShare").onclick=()=>cur.v&&NAT?NAT.shareN([cur]).catch(e=>{loi(e);toast(tr("fail"))}):shareFile(cur.vb||cur.blob,cur.name);
 let canShare=false;try{canShare=!!NAT||!window.claude?.use&&navigator.canShare?.({files:[new File(["x"],"x.jpg",{type:"image/jpeg"})]})}catch{}$("vShare").hidden=$("pShare").hidden=!canShare;
 
@@ -767,7 +847,7 @@ function setUI(){
   {const l=st.tpl==="check"?["in","out"]:st.tpl==="stage"?["before","during","after"]:null,k=st.tpl==="check"?"check":"stage",b=$("qS");b.hidden=!l;if(l){b.textContent=tr(st[k]);b.ariaLabel=tr(st.tpl)+": "+tr(st[k]);b.onclick=()=>{st[k]=l[(l.indexOf(st[k])+1)%l.length];keep();ui();draw()}}}
   $("ql").replaceChildren(...QL.map(([m],i)=>{const o=document.createElement("option");o.value=i;o.textContent=`${tr("ql"+i)}, ${m} × ${m*3/4}`;return o}));$("ql").value=st.ql;
   $("qR").textContent=st.ratio;$("qR").ariaLabel=tr("ratio");$("qT").lastChild.textContent=st.timer?st.timer+" s":"";$("qT").ariaLabel=tr("timer");$("qT").setAttribute("aria-pressed",!!st.timer);$("qG").ariaLabel=tr("grid");$("qG").setAttribute("aria-pressed",st.oGrid);$("qF").lastChild.textContent=st.filt?tr("fl"+st.filt):"";$("qF").ariaLabel=tr("filt");$("qF").setAttribute("aria-pressed",!!st.filt);
-  for(const i of["shade","oGrid","oMir","oSnd","oOrig","fnJ","fnL","autoP","oTilt","oMic","moCam"])$(i).checked=st[i];V.style.filter=$("scene").style.filter=FLT[st.filt];$("fnX").textContent=nameOf(now(),mui(),luc().dc)+".jpg"}
+  for(const i of["shade","oGrid","oMir","oSnd","oOrig","fnJ","fnL","autoP","oTilt","oMic","moCam"])$(i).checked=st[i];V.style.filter=$("scene").style.filter=FLT[st.filt];datMay();$("oGoc").checked=st.oGoc;$("oGocL").hidden=!NAT?.may;$("fnX").textContent=nameOf(now(),mui(),luc().dc)+".jpg"}
 const cyc=(k,l)=>{st[k]=l[(l.indexOf(st[k])+1)%l.length];keep();setUI();layout()};
 function places(){$("places").replaceChildren(...st.places.map(v=>{const o=document.createElement("option");o.value=v;return o}))}
 function ui(){document.documentElement.lang=st.lang;document.querySelectorAll("[data-t]").forEach(e=>e.textContent=tr(e.dataset.t));document.querySelectorAll("[data-a]").forEach(e=>e.ariaLabel=tr(e.dataset.a));
@@ -783,17 +863,19 @@ $("qR").onclick=()=>cyc("ratio",RT);$("qT").onclick=()=>cyc("timer",[0,3,5,10]);
 for(const[i,k]of[["scl","scale"],["ls","ls"],["lo","lo"]])$(i).oninput=()=>{st[k]=+$(i).value;keep();$({scl:"scV",ls:"lsV",lo:"loV"}[i]).textContent=st[k]+"%";draw()};
 for(const i of["shade","oGrid","oMir","oSnd","oOrig","fnJ","fnL","autoP","oTilt","oMic","moCam"])$(i).onchange=()=>{st[i]=$(i).checked;keep();setUI();draw();if(i==="autoP"){hen=0;addr();draw()}};
 $("folder").value=st.folder;$("folder").oninput=()=>{st.folder=$("folder").value.trim()||"VivuzoStamp";keep()};$("fnP").value=st.fnP;$("fnP").oninput=()=>{st.fnP=$("fnP").value;keep();$("fnX").textContent=nameOf(now(),mui(),luc().dc)+".jpg"};$("ql").onchange=()=>{st.ql=+$("ql").value;keep()};
-$("styB").onclick=()=>{$("dEdit").close();$("dSty").showModal();setUI();styDraw()};$("styR").onclick=()=>{Object.assign(st,{font:0,scale:100,ink:"#ffffff",acc:RED,shade:true,ls:100,lo:100,pos:"bl"});keep();ui();draw()};
+$("styB").onclick=()=>{$("dEdit").close();$("dSty").showModal();setUI();styDraw();if(may)NAT.may.chup().then(createImageBitmap).then(i=>{if(!$("dSty").open)return i.close();hinhMay?.close();hinhMay=i;styDraw()}).catch(loi)};
+$("dSty").addEventListener("close",()=>{hinhMay?.close();hinhMay=null});$("oGoc").onchange=()=>{st.oGoc=$("oGoc").checked;keep();mayHong=false;if(coCam())live().catch(off)};$("styR").onclick=()=>{Object.assign(st,{font:0,scale:100,ink:"#ffffff",acc:RED,shade:true,ls:100,lo:100,pos:"bl"});keep();ui();draw()};
 const GI=[["g0","M3 11.500 12 4l9 7.500M5.500 10v10h13V10M10 20v-6h4v6"],["g1","M4 8h3l2-3h6l2 3h3v11H4zM8.500 13a3.500 3.500 0 1 0 7 0 3.500 3.500 0 0 0-7 0"],["g8","M3 7h12v10H3zM15 11l6-4v10l-6-4z"],["g2","M4 6h16v5H4zM4 15h7v3H4zM15 15h5v3h-5z"],["g3","M4 20h4L19 9l-4-4L4 16zM13 7l4 4","edit"],["g4","M3 4h18v16H3zM4 17l5-5 4 4 3-3 4 4","album"],["g5","M6 3h8l5 5v13H6zM9 12h7M9 16h5","rep"],["g6","M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M8 9h8M8 12h8M8 15h5","toolsB"],["g7","M12 8v5M12 16.500v.1M12 3l9.500 17h-19z"]];
 function guide(){$("gl").replaceChildren(...GI.map(([k,d,to])=>{const li=document.createElement("li"),b=document.createElement("b"),p=document.createElement("p");li.innerHTML=`<span class="ph"><svg class="i" viewBox="0 0 24 24"><path d="${d}"/></svg></span>`;b.textContent=tr(k);p.textContent=tr(k+"d");li.append(b,p);if(to){const t=document.createElement("button");t.textContent=tr("gTry");t.onclick=()=>{$("dGuide").close();if(to==="rep")$("album").click();if(to==="edit"&&nha)vaoCam(false);$(to).click()};li.append(t)}return li}));store.set("ghidau.huongdan",1);$("dGuide").showModal()}
 $("help").onclick=guide;$("gOk").onclick=()=>$("dGuide").close();
 $("veNha").onclick=veNha;$("hD").onclick=()=>locate();$("edit").onclick=()=>$("dEdit").showModal();$("set").onclick=()=>{setUI();$("dSet").showModal()};$("album").onclick=()=>{aUI();$("dAlbum").showModal()};
 document.querySelectorAll("dialog").forEach(d=>d.addEventListener("click",e=>{if(e.target===d||e.target.closest("[data-x]"))d.close()}));
 $("dView").addEventListener("close",()=>{base=null;const v=$("vv");v.onerror=null;v.pause();v.removeAttribute("src");v.load()});
-let busy=false;$("shot").onclick=async()=>{if(window.VD?.dang())return VD.dung();if(countdown.stop)return countdown.stop();if(busy)return;busy=true;try{await Promise.race([hangMo.catch(()=>{}),nghi(8000)]);if(vid&&stream){if(!st.timer||await countdown(st.timer))await VD.quay()}else await shoot()}catch(e){loi(e);toast(tr("fail"))}busy=false};
+/* Bấm khi máy đang chụp dở thì nhớ lại, chụp tiếp ngay sau đó, không bỏ mất cú bấm */
+let busy=false,them=false;$("shot").onclick=async()=>{if(window.VD?.dang())return VD.dung();if(countdown.stop)return countdown.stop();if(busy){them=!vid&&!st.timer;return}busy=true;try{await Promise.race([hangMo.catch(()=>{}),nghi(8000)]);if(NAT&&vid&&!stream)await live().catch(e=>{off();throw e});if(vid&&stream){if(!st.timer||await countdown(st.timer))await VD.quay()}else await shoot()}catch(e){them=false;loi(e);toast(tr("fail"))}busy=dangBam=false;doiAnh();if(them){them=false;if(!vid&&!nha&&coMay())$("shot").click()}};
 $("flip").onclick=()=>{facing=facing==="user"?"environment":"user";live().catch(()=>{off();toast(tr("fail"))})};
-$("torch").onclick=async()=>{try{await stream.getVideoTracks()[0].applyConstraints({advanced:[{torch:!torch}]});torch=!torch;$("torch").classList.toggle("on",torch)}catch(e){loi(e);toast(tr("fail"))}};
-$("zoom").onclick=e=>e.target.dataset.z&&setZoom(+e.target.dataset.z);$("gps").onclick=()=>locate();
+$("torch").onclick=async()=>{try{if(may)await NAT.may.den(!torch);else await stream.getVideoTracks()[0].applyConstraints({advanced:[{torch:!torch}]});torch=!torch;$("torch").classList.toggle("on",torch)}catch(e){loi(e);toast(tr("fail"))}};
+$("zoom").onclick=e=>{const b=e.target.closest("[data-z]");b&&setZoom(+b.dataset.z,true)};$("gps").onclick=()=>locate();
 $("cam").onchange=async e=>{await files(e.target.files,true);e.target.value=""};$("imp").onclick=()=>$("pick").click();$("pick").onchange=async e=>{const n=e.target.files.length;await files(e.target.files,false);e.target.value="";if(nha&&n>1&&!$("dAlbum").open)$("album").click()};
 const loadLogo=()=>{if(!st.logo){logo=null;return draw()}const i=new Image;i.onload=()=>{logo=i;draw()};i.src=st.logo};
 $("logoB").onclick=()=>$("logoIn").click();$("logoX").onclick=()=>{st.logo="";keep();ui();loadLogo()};
@@ -810,10 +892,10 @@ window.gdBack=()=>{if(window.VD?.dang()){VD.dung();return true}if(countdown.stop
 const gdTop=[],sm=HTMLDialogElement.prototype.showModal;HTMLDialogElement.prototype.showModal=function(){const i=gdTop.indexOf(this);if(i>=0)gdTop.splice(i,1);gdTop.push(this);return sm.call(this)};
 if(st.moCam)vaoCam();
 if(NAT){$("ver").textContent=`${tr("ver")} 1.0.${NAT.info.build}`;dongGio().then(draw);if(store.get("ghidau.huongdan",0))locate(true);else{setTimeout(()=>{if(!document.querySelector("dialog[open]"))guide()},700);$("dGuide").addEventListener("close",()=>locate(true),{once:true})}
-  if(NAT.info.channel==="apk"&&NAT.info.build&&Date.now()-store.get("ghidau.upd",0)>72e6)fetch("https://api.github.com/repos/vivuzo/stamp/releases/latest",{referrerPolicy:"no-referrer",credentials:"omit"}).then(r=>r.ok?r.json():null).then(j=>{store.set("ghidau.upd",Date.now());const n=+(/^v1\.0\.(\d+)$/.exec(j?.tag_name||"")||[])[1];if(n>NAT.info.build){const a=$("upd");a.hidden=false;a.textContent=`${tr("upd")} 1.0.${n}`;toast(a.textContent)}}).catch(()=>{})}
+  if(NAT.info.channel==="apk"&&NAT.info.build){baoMoi(store.get("ghidau.moi",0));if(Date.now()-store.get("ghidau.upd",0)>72e6)fetch("https://api.github.com/repos/vivuzo/stamp/releases/latest",{referrerPolicy:"no-referrer",credentials:"omit"}).then(r=>r.ok?r.json():null).then(j=>{store.set("ghidau.upd",Date.now());const n=+(/^v1\.0\.(\d+)$/.exec(j?.tag_name||"")||[])[1];if(n&&j.assets?.some(x=>x.name===`VivuzoStamp-1.0.${n}.apk`)){store.set("ghidau.moi",n);baoMoi(n)}}).catch(()=>{})}}
 else if(store.get("ghidau.gps",0)){locate(true)}setInterval(()=>{if(document.hidden)return;if(NAT)dongGio().then(draw);else if(gps)locate(true)},30000);
 tx("readonly",s=>s.getAll()).then(a=>{mem=[...mem,...a.sort((x,y)=>y.id-x.id)];grid();/* Ảnh chưa kịp vào thư viện lần trước thì lưu lại */setTimeout(()=>mem.filter(p=>p.cho&&!p.uri).forEach(autoSave),4000)}).catch(()=>{});
-window.GD={x:{V,stamp,FLT,locTay,gmNow:()=>!!gm,nameOf,mui,luuV,loi,ban,get zoom(){return zoom},get facing(){return facing},get stream(){return stream},get logo(){return logo},tiltNow},now,luc,ganExif,exif,camSau,chupTinh,vaoCam,veNha,mem:()=>mem,anhN,aUI,xem:p=>show(p,last1?.id===p.id?last1.b:null),$,S,LK,LANG,st,store,keep,tr,sl,toast,saveFile,shareFile,btns,wrap,FF,RED,put,ui,commit,clock,day,seqId:()=>Date.now()*100+(seq++%100),get canShare(){return canShare}};
+window.GD={x:{V,stamp,FLT,locTay,gmNow:()=>!!gm,nameOf,mui,luuV,loi,ban,get zoom(){return zoom},get mmZ(){return mmZ()},get facing(){return facing},get stream(){return stream},get may(){return may},get dangChup(){return busy||soCho>0},get zoomNho(){return zMin()},get logo(){return logo},tiltNow},now,luc,ganExif,exif,camSau,chupTinh,vaoCam,veNha,baoMoi,mem:()=>mem,anhN,aUI,xem:p=>show(p,last1?.id===p.id?last1.b:null),$,S,LK,LANG,st,store,keep,tr,sl,toast,saveFile,shareFile,btns,wrap,FF,RED,put,ui,commit,clock,day,seqId:()=>Date.now()*100+(seq++%100),get canShare(){return canShare}};
 }
 </script>
 <script src="xuly.js"></script>
