@@ -723,7 +723,7 @@ let xuLy=Promise.resolve(),soCho=0;
 async function shoot(){
   if(!coMay()){if(noLive)return $("cam").click();try{await live()}catch(e){off();noLive=true;return $("cam").click()}
     /* Camera vừa bị ngắt, ví dụ ứng dụng khác lấy mất: mở lại rồi chụp luôn, không bắt bấm lần hai */
-    if(!NAT||!coMay())return}
+    if(!NAT||vid||!coMay())return}
   if(st.timer&&!(await countdown(st.timer)))return;if(!coMay())return;click();chop();
   /* Chốt hướng cầm máy, camera, khung hình và bấm máy ngay lúc chạm nút: chờ giờ và ảnh tĩnh mất một nhịp, người dùng có thể đã xoay máy hoặc rời màn hình */
   const mir=facing==="user"&&st.oMir,goc=tiltNow(),b=$("box"),R=b.clientWidth/b.clientHeight,tam=may?NAT.may.chup():null;let goc0=!!may;tam?.catch(()=>{});
@@ -870,7 +870,7 @@ $("veNha").onclick=veNha;$("hD").onclick=()=>locate();$("edit").onclick=()=>$("d
 document.querySelectorAll("dialog").forEach(d=>d.addEventListener("click",e=>{if(e.target===d||e.target.closest("[data-x]"))d.close()}));
 $("dView").addEventListener("close",()=>{base=null;const v=$("vv");v.onerror=null;v.pause();v.removeAttribute("src");v.load()});
 /* Bấm khi máy đang chụp dở thì nhớ lại, chụp tiếp ngay sau đó, không bỏ mất cú bấm */
-let busy=false,them=false;$("shot").onclick=async()=>{if(window.VD?.dang())return VD.dung();if(countdown.stop)return countdown.stop();if(busy){them=!vid&&!st.timer;return}busy=true;try{await Promise.race([hangMo.catch(()=>{}),nghi(8000)]);if(vid&&stream){if(!st.timer||await countdown(st.timer))await VD.quay()}else await shoot()}catch(e){them=false;loi(e);toast(tr("fail"))}busy=false;if(them){them=false;if(!vid&&!nha&&coMay())$("shot").click()}};
+let busy=false,them=false;$("shot").onclick=async()=>{if(window.VD?.dang())return VD.dung();if(countdown.stop)return countdown.stop();if(busy){them=!vid&&!st.timer;return}busy=true;try{await Promise.race([hangMo.catch(()=>{}),nghi(8000)]);if(NAT&&vid&&!stream)await live().catch(e=>{off();throw e});if(vid&&stream){if(!st.timer||await countdown(st.timer))await VD.quay()}else await shoot()}catch(e){them=false;loi(e);toast(tr("fail"))}busy=false;if(them){them=false;if(!vid&&!nha&&coMay())$("shot").click()}};
 $("flip").onclick=()=>{facing=facing==="user"?"environment":"user";live().catch(()=>{off();toast(tr("fail"))})};
 $("torch").onclick=async()=>{try{if(may)await NAT.may.den(!torch);else await stream.getVideoTracks()[0].applyConstraints({advanced:[{torch:!torch}]});torch=!torch;$("torch").classList.toggle("on",torch)}catch(e){loi(e);toast(tr("fail"))}};
 $("zoom").onclick=e=>{const b=e.target.closest("[data-z]");b&&setZoom(+b.dataset.z,true)};$("gps").onclick=()=>locate();
