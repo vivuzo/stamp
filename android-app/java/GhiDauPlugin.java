@@ -30,7 +30,6 @@ import android.print.PrintDocumentInfo;
 import android.print.PrintManager;
 import android.provider.MediaStore;
 import android.util.Base64;
-import android.util.SizeF;
 import android.view.OrientationEventListener;
 import android.view.WindowManager;
 import androidx.activity.OnBackPressedCallback;
@@ -64,6 +63,7 @@ import org.json.JSONObject;
 @CapacitorPlugin(
     name = "GhiDau",
     permissions = {
+        @Permission(alias = "may", strings = { Manifest.permission.CAMERA }),
         @Permission(alias = "luu", strings = { Manifest.permission.WRITE_EXTERNAL_STORAGE }),
         @Permission(alias = "vitri", strings = { Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION })
     }
@@ -130,9 +130,26 @@ public class GhiDauPlugin extends Plugin implements LocationListener {
         thoiVT();
     }
 
+    private boolean daDung = false;
+
+    /** Chỉ nhả camera khi ứng dụng bị che hẳn. Bảng chia sẻ, hộp xin quyền chỉ làm tạm dừng, khung ngắm vẫn chạy. */
+    @Override
+    protected void handleOnStop() {
+        if (may != null) may.dong(() -> {});
+        daDung = true;
+    }
+
+    /** Thường trang web đã tự đóng và mở lại. Báo thêm một lần, phòng khi nó không kịp biết mình bị che. */
+    @Override
+    protected void handleOnStart() {
+        if (daDung && may != null) bridge.triggerWindowJSEvent("ghidaumay", "{\"lai\":true}");
+        daDung = false;
+    }
+
     @Override
     protected void handleOnDestroy() {
         thoiVT();
+        if (may != null) may.tat();
         io.shutdown();
         khoa.shutdown();
         tieng.execute(nenAm::tat);
@@ -428,14 +445,103 @@ public class GhiDauPlugin extends Plugin implements LocationListener {
         try {
             CameraManager m = (CameraManager) getContext().getSystemService(Context.CAMERA_SERVICE);
             CameraCharacteristics c = m.getCameraCharacteristics(m.getCameraIdList()[call.getInt("so", 0)]);
-            float[] f = c.get(CameraCharacteristics.LENS_INFO_AVAILABLE_FOCAL_LENGTHS);
-            SizeF s = c.get(CameraCharacteristics.SENSOR_INFO_PHYSICAL_SIZE);
-            if (f != null && f.length > 0 && s != null && s.getWidth() > 0) mm = f[0] * 43.27 / Math.hypot(s.getWidth(), s.getHeight());
-            if (mm < 8 || mm > 300) mm = 0; // thông số vô lý thì coi như không có
+            mm = MayAnh.tieuCu(c);
         } catch (Exception ignored) {}
         JSObject j = new JSObject();
         j.put("mm", mm);
         call.resolve(j);
+    }
+
+    /* ---------- Camera gốc, xem MayAnh.java ---------- */
+
+    private volatile MayAnh may;
+
+    @PluginMethod
+    public void mayMo(PluginCall call) {
+        if (getPermissionState("may") != PermissionState.GRANTED) requestPermissionForAlias("may", call, "sauMay");
+        else sauMay(call);
+    }
+
+    @PermissionCallback
+    private void sauMay(PluginCall call) {
+        if (getPermissionState("may") != PermissionState.GRANTED) {
+            call.reject("Chưa được cấp quyền camera");
+            return;
+        }
+        getActivity().runOnUiThread(() -> {
+            if (may == null) may = new MayAnh(getActivity(), bridge.getWebView(), thuMuc(), () -> bridge.triggerWindowJSEvent("ghidaumay", "{}"));
+            int[] k = khung(call);
+            may.mo(Boolean.TRUE.equals(call.getBoolean("truoc")), k[0], k[1], k[2], k[3], call.getInt("nen", 0xffffffff), loc(call), new MayAnh.KhiMo() {
+                @Override
+                public void duoc(double mm, float nho, float lon, boolean den) {
+                    JSObject j = new JSObject();
+                    j.put("mm", mm);
+                    j.put("min", (double) nho);
+                    j.put("max", (double) lon);
+                    j.put("den", den);
+                    call.resolve(j);
+                }
+
+                @Override
+                public void hong(String vi) { call.reject(vi); }
+            });
+        });
+    }
+
+    private static int[] khung(PluginCall call) {
+        return new int[] { call.getInt("x", 0), call.getInt("y", 0), call.getInt("w", 0), call.getInt("h", 0) };
+    }
+
+    private static float[] loc(PluginCall call) {
+        JSONArray a = call.getArray("loc", null);
+        if (a == null) return null;
+        float[] r = new float[a.length()];
+        for (int i = 0; i < r.length; i++) r[i] = (float) a.optDouble(i);
+        return r;
+    }
+
+    @PluginMethod
+    public void mayKhung(PluginCall call) {
+        int[] k = khung(call);
+        if (may != null) may.doi(k[0], k[1], k[2], k[3], loc(call));
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void mayZoom(PluginCall call) {
+        if (may != null) may.zoom(call.getDouble("z", 1.0).floatValue());
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void mayDen(PluginCall call) {
+        if (may != null) may.den(Boolean.TRUE.equals(call.getBoolean("on")));
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void mayChup(PluginCall call) {
+        if (may == null) {
+            call.reject("camera chưa mở");
+            return;
+        }
+        may.chup(new MayAnh.KhiChup() {
+            @Override
+            public void duoc(File f) {
+                JSObject j = new JSObject();
+                j.put("duong", f.getAbsolutePath());
+                call.resolve(j);
+            }
+
+            @Override
+            public void hong(String vi) { call.reject(vi); }
+        });
+    }
+
+    @PluginMethod
+    public void mayDong(PluginCall call) {
+        if (may == null) call.resolve();
+        else may.dong(call::resolve);
     }
 
     /** Ký nội dung mã xác thực. Xem Khoa.java. */

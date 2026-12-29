@@ -18,6 +18,8 @@ window.NAT=on?{
   bam:id=>call("bam",{id}),gui1:b=>send(b),luu1:async(id,name,mime,folder)=>(await call("save",{id,name,mime,folder,replace:""})).uri,/* iPhone không cho trang web đọc thẳng thư viện: nhờ phần máy chép ra tệp tạm trước */
   nguon:u=>ios?call("mo",{uri:u}).then(r=>C.convertFileSrc(r.duong)):C.convertFileSrc(u),sang:on=>call("sang",{on}),am:a=>call("am",a),
   ky:du=>call("ky",{du}),gio:()=>call("gio"),batVT:hoi=>call("batVT",{hoi:!!hoi}),
+  /* Camera gốc cho màn hình chụp ảnh, xem MayAnh.java */
+  may:ios?null:{hang:Promise.resolve(),mo:o=>call("mayMo",o),khung:o=>call("mayKhung",o),zoom:z=>call("mayZoom",{z}),den:on=>call("mayDen",{on}),dong:()=>call("mayDong"),/* lần lượt từng tấm */chup(){return this.hang=this.hang.catch(()=>{}).then(async()=>{const r=await fetch(C.convertFileSrc((await call("mayChup")).duong));if(!r.ok)throw new Error("Không đọc được ảnh vừa chụp");return r.blob()})}},
   tieuCu:ios?null:async so=>(await call("tieuCu",{so})).mm||0,
   loi:()=>call("loi")
 }:null;
