@@ -177,6 +177,7 @@ def goc_chuyen():
     """Chụp nhanh, đổi camera, quay, quét, về trang chủ, ẩn ứng dụng: lần nào quay lại cũng phải chụp được."""
     a = adb("shell", "pidof", P).strip()
     js(GOC + "window.__bam=[];const f=NAT.may.chup;NAT.may.chup=function(){const x=[Math.round(performance.now())];__bam.push(x);const p=f.call(NAT.may);p.then(()=>x.push(Math.round(performance.now()),'xong'),e=>x.push(Math.round(performance.now()),String(e.message)));return p};await goc();for(let i=0;i<5;i++)await chup();return 1")
+    js(GOC + "const n=so();for(let i=0;i<3;i++){E('shot').click();await D(700)}await C(()=>so()===n+3,'bấm nhanh 3 lần, có '+(so()-n),20000);await xong();return 1")
     js(GOC + "E('flip').click();await D(500);await goc();await D(800);await chup();E('flip').click();await D(500);await goc();return 1")
     js(GOC + "for(let i=0;i<3;i++){E('mV').click();await C(()=>!!GD.x.stream&&!GD.x.may&&E('video').videoWidth>0,'camera cho video',20000);E('mA').click();await C(()=>!!GD.x.may,'về camera gốc',20000)}await chup();return 1")
     js(GOC + "for(let i=0;i<2;i++){const q=await GD.camSau();if(!q.luong())throw new Error('quét không có camera');await D(800);q.xong();await C(()=>!!GD.x.may,'quét xong',20000)}for(let i=0;i<4;i++){GD.veNha();await D(i*150);GD.vaoCam();await goc()}await chup();return 1")
