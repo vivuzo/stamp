@@ -162,7 +162,7 @@ const tx=async(m,f)=>{const d=await DB;if(!d)throw 0;return new Promise((ok,no)=
 const pad2=n=>String(n).padStart(2,"0"),stampName=()=>{const n=new Date;return`VivuzoStamp_${n.getFullYear()}${pad2(n.getMonth()+1)}${pad2(n.getDate())}_${pad2(n.getHours())}${pad2(n.getMinutes())}`};
 const fresh=()=>({id:window.GD.seqId(),name:stampName(),t:Date.now(),pages:[],src:{}});
 /* Gộp các lần ghi liền nhau. Rời app hoặc đóng bảng thì ghi ngay */
-let saveQ=Promise.resolve(),saveT=0,saveD=null,nhapBao=false;const flush=()=>{clearTimeout(saveT);const d=saveD;saveD=null;if(d?.pages.length){const used=new Set(d.pages.map(p=>p.s));for(const k in d.src)if(!used.has(k))delete d.src[k];const o={...d,pages:d.pages.map(({url,el,x,...p})=>p)};saveQ=saveQ.then(()=>tx("readwrite",s=>s.put(o))).then(()=>{nhapBao=false}).catch(()=>{/* không ghi được thì báo, mỗi đợt hỏng một lần, kẻo người dùng tưởng đã có nháp */if(!nhapBao){nhapBao=true;window.GD.toast(window.GD.tr("nhapLoi"))}})}return saveQ};
+let saveQ=Promise.resolve(),saveT=0,saveD=null,nhapBao=0;const baoNhap=()=>window.GD.toast(window.GD.tr("nhapLoi"));const flush=()=>{clearTimeout(saveT);const d=saveD;saveD=null;if(d?.pages.length){const used=new Set(d.pages.map(p=>p.s));for(const k in d.src)if(!used.has(k))delete d.src[k];const o={...d,pages:d.pages.map(({url,el,x,...p})=>p)};saveQ=saveQ.then(()=>tx("readwrite",s=>s.put(o))).then(()=>{nhapBao=0}).catch(()=>{/* không ghi được thì báo, mỗi tài liệu một lần cho mỗi đợt hỏng, kẻo người dùng tưởng đã có nháp */if(nhapBao!==o.id){nhapBao=o.id;baoNhap()}})}return saveQ};
 const save=()=>{if(!doc?.pages.length)return;doc.t=Date.now();if(saveD&&saveD!==doc)flush();saveD=doc;clearTimeout(saveT);saveT=setTimeout(flush,700)};
 document.addEventListener("visibilitychange",()=>document.hidden&&flush());
 const pj=new Map;async function pdfjs(){await lib("lib/pdf.min.js");const L=window.pdfjsLib||window["pdfjs-dist/build/pdf"];L.GlobalWorkerOptions.workerSrc="lib/pdf.worker.min.js";return L}
@@ -314,7 +314,7 @@ $("fImg").onchange=e=>{const fs=[...e.target.files];e.target.value="";if(!fs.len
 function trangTho(f,d=doc){const p={k:"img",raw:f,q:FULL(),f:0,rot:0,or:0,signs:[],out:f,th:null};d.pages.push(p);if(doc===d){save();flush()}return p}
 function boTrang(d,p){const i=d.pages.indexOf(p);if(i<0)return;d.pages.splice(i,1);if(d.pages.length)return save();if(saveD===d){clearTimeout(saveT);saveD=null}saveQ=saveQ.then(()=>tx("readwrite",s=>s.delete(d.id))).catch(()=>{})}
 /* Một ảnh: tìm mép, cho chỉnh, rồi thành tài liệu */
-async function motAnh(f,p=trangTho(f)){const d=doc;p.f=f0();try{await build(p,true,true)}catch(e){boTrang(d,p);throw e}changed();flush();at=doc.pages.length-1;await openCrop(p);cp.quet=1}
+async function motAnh(f,p=trangTho(f)){const d=doc;p.f=f0();try{await build(p,true,true)}catch(e){boTrang(d,p);throw e}changed();await flush();at=doc.pages.length-1;await openCrop(p);cp.quet=1;/* màn Cắt và lọc mở sau sẽ che câu báo: báo lại cho nằm trên */if(nhapBao===d.id)baoNhap()}
 /* Sau khi chỉnh mép ảnh vừa quét: thẻ thì chụp tiếp mặt sau, tài liệu một trang thì mở luôn bảng lưu */
 function sauCat(){if(mode==="idc"&&doc.pages.length===1)return openCam();if(mode==="doc"&&doc.pages.length===1)openExp()}
 
