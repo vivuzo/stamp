@@ -1,1 +1,9 @@
 - Quét nhiều trang: chụp trang nào lưu ngay trang đó, ứng dụng bị hệ thống tắt giữa chừng vẫn còn.
+- Quét một trang cũng lưu ngay lúc chụp. Đang quay video mà ứng dụng bị tắt đột ngột thì lần mở sau cứu lại phần đã quay.
+- Chọn giao diện Sáng, Tối hoặc Theo máy trong Cài đặt.
+- Trang chủ báo rõ giờ đã chuẩn chưa và sai số vị trí.
+- Album lọc theo ảnh, video và tìm theo ghi chú, tên tệp, ngày.
+- Lưu tối đa 5 mẫu công việc, chọn một chạm là điền xong.
+- Báo cáo: đổi thứ tự ảnh bằng nút lên, xuống. Tạo PDF, đọc chữ, xuất tệp có nút Hủy.
+- Địa chỉ dài không còn tràn hoặc quá nhỏ trên ảnh 16:9 và ở mọi ngôn ngữ.
+- Từ chối quyền camera thì có hướng dẫn và nút mở Cài đặt máy. Video không phát được thì mở bằng trình phát của máy.

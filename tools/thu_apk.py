@@ -87,9 +87,10 @@ def buoc(ten, f):
         try: anh("hong-" + re.sub(r"\W+", "-", ten))
         except Exception: pass
 
-js("""window.E=i=>document.getElementById(i);window.D=t=>new Promise(r=>setTimeout(r,t));
+PHU = """window.E=i=>document.getElementById(i);window.D=t=>new Promise(r=>setTimeout(r,t));
 window.C=async(f,n,t=60000)=>{const e=Date.now()+t;while(Date.now()<e){if(await f())return true;await D(250)}throw new Error('Hết giờ: '+n)};
-localStorage.setItem("ghidau.huongdan","1");E("lang").value="vi";E("lang").dispatchEvent(new Event("change"));window.X=()=>document.querySelectorAll('dialog[open]').forEach(d=>d.close());return 1""")
+localStorage.setItem("ghidau.huongdan","1");E("lang").value="vi";E("lang").dispatchEvent(new Event("change"));window.X=()=>document.querySelectorAll('dialog[open]').forEach(d=>d.close());"""
+js(PHU + "return 1")
 
 def tep(): return adb("shell", "ls", "-R", "/sdcard/Pictures/VivuzoStamp", "/sdcard/Download/VivuzoStamp")
 def co(mau, n=1):
@@ -300,6 +301,26 @@ buoc("chụp tĩnh rồi đóng camera ngay", dong_nhanh); js("X();return 1"); t
 buoc("đọc chữ tiếng Việt", lambda: giong(js("X();E('toolsB').click();HTMLInputElement.prototype.click=()=>{};document.querySelectorAll('.tl button')[2].click();" + mau + "E('fShot').files=dt.files;E('fShot').dispatchEvent(new Event('change'));await C(()=>E('dCrop').open,'cắt',30000);await D(1500);E('cOk').click();await C(()=>E('dOcr').open,'ocr',30000);await D(1500);E('oL').value='vi';E('oGo').click();await C(()=>E('ot').value,'đọc chữ',150000);return E('ot').value.replace(/\\n+/g,' / ')"))); anh("6-docchu"); js("X();E('toolsB').click();return 1"); time.sleep(1.5); anh("7-congcu"); js("X();E('edit').click();E('styB').click();return 1"); time.sleep(1.5); anh("8-kieuchu"); js("X();E('toolsB').click();E('dTools').close();E('dDoc').showModal();return 1")
 buoc("xuất PDF có mật khẩu", lambda: (js("E('dOcr').close();E('dExp').click();E('eName').value='ThuKhoa';E('ePass').value='abc123';E('ePdf').click();await D(9000);X();return 1"), co(r"ThuKhoa\.pdf"))[1])
 
+def giao_dien():
+    """Đổi giao diện: màu nền đổi theo, lệnh đổi màu chữ thanh trạng thái chạy được."""
+    r = js("""X();const o=[],nen=()=>getComputedStyle(E('dSet')).backgroundColor;for(const g of ['dark','light','']){GD.st.gdien=g;if(g)document.documentElement.dataset.theme=g;else delete document.documentElement.dataset.theme;await NAT.giaoDien(g);await D(400);o.push(nen())}if(o[0]===o[1])throw new Error('nền không đổi '+o);return o.join(' | ')""")
+    return r
+def trinh_phat():
+    """Video không còn trong máy thì báo lỗi, không mở trình phát lên."""
+    return js("try{await NAT.moV('content://media/external/video/media/999999999')}catch(e){return 'từ chối: '+e.message}throw new Error('không báo lỗi')")
+def quay_do():
+    """Đang quay thì ứng dụng bị tắt hẳn: mở lại phải cứu được phần đã quay vào thư viện và Album, tệp giải mã được."""
+    global ws
+    phim = lambda: {x for x in adb("shell", "ls", "/sdcard/Movies/VivuzoStamp").split() if x.endswith(".mp4")}
+    truoc = phim(); n = js("X();GD.st.oMic=true;if(!E('app').classList.contains('vid')){E('mV').click();await D(4000)}const n=document.querySelectorAll('#grid button').length;E('shot').click();await C(()=>E('app').classList.contains('quay'),'bắt đầu quay '+E('toast').textContent,30000);return n")
+    time.sleep(10); adb("shell", "am", "force-stop", P); time.sleep(2)
+    adb("shell", "am", "start", "-W", "-n", f"{P}/.MainActivity"); time.sleep(9); ws = noi(); js(PHU + "return 1")
+    js("await C(()=>document.querySelectorAll('#grid button').length===%d,'cứu video: '+E('toast').textContent+' '+localStorage.getItem('ghidau.loi'),40000);await C(async()=>!(await NAT.doDang()).length,'dọn tệp tạm',10000);return 1" % (n + 1))
+    them = phim() - truoc
+    if len(them) != 1: raise RuntimeError(f"thư viện thêm {them}")
+    f = str(A / "video-2.mp4"); adb("pull", f"/sdcard/Movies/VivuzoStamp/{them.pop()}", f); r = mp4(f); o = giai_ma(2)
+    if r["dai"] < 5 or r["tieng"] != "AAC" or r["ma"]: raise RuntimeError(str(r))
+    return f"{r} | {o}"
 def bao_loi():
     global ws
     # Thay hàm gửi mạng bằng bản giả: bài thử không gửi gì lên bảng log thật
@@ -332,6 +353,8 @@ def vang_android():
 
 print("     bộ nén:", js("""const o=[];for(const c of['avc1.640028','avc1.42e028','avc1.42001f'])o.push(c+':'+(typeof VideoEncoder!=='undefined'&&(await VideoEncoder.isConfigSupported({codec:c,width:720,height:960,bitrate:4e6}).catch(()=>({}))).supported));return o.join(' ')"""), flush=True)
 buoc("quay video không tiếng", lambda: quay(False)); buoc("quay video có tiếng", lambda: quay(True)); buoc("ffmpeg đọc video không tiếng", lambda: giai_ma(0)); buoc("ffmpeg đọc video có tiếng", lambda: giai_ma(1)); js("X();E('mA').click();await D(2500);return 1")
+buoc("đổi giao diện sáng, tối", giao_dien); buoc("trình phát của máy: video đã mất", trinh_phat)
+buoc("cứu video đang quay thì bị tắt", quay_do); anh("8d-cuu"); js("X();return 1")
 buoc("báo lỗi: đồng ý và che dữ liệu", bao_loi)
 chot()
 buoc("tự dựng lại khi WebView chết", chet_hien_thi)

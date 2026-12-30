@@ -1,6 +1,6 @@
 /* Vivuzo Stamp: trang chủ. Mọi chức năng nằm trên một màn hình, camera chỉ bật khi người dùng chọn chụp. */
 {
-const {$,S,st,tr,ui,vaoCam,mem,anhN,xem,aUI}=window.GD,CC=window.CC;
+const {$,S,st,tr,ui,vaoCam,mem,anhN,xem,aUI,boDau:bo}=window.GD,CC=window.CC;
 /* vi, en, zh, ko, ja, th, id, es */
 Object.assign(S,{
 hMau:["Chụp theo mẫu","Shoot with a style","按样式拍摄","양식으로 촬영","種類を選んで撮影","ถ่ายตามรูปแบบ","Foto dengan gaya","Fotos con formato"],
@@ -31,7 +31,6 @@ const anhR=()=>{const a=mem().slice(0,8),k=a.map(p=>p.id+"|"+(p.th||p.blob).size
 addEventListener("ghidaualbum",anhR);anhR();
 
 /* Tìm chức năng, không phân biệt dấu và chữ hoa */
-const bo=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").toLowerCase();
 const ALL=[["shot",()=>vaoCam(false),"g1d"],["hQuay",()=>vaoCam(true),"g8d"],...N.flatMap(([, ,d],i)=>d.map(x=>[x[0],x[1],x[2],x[3],i+1])),["style",()=>{vaoCam(false);$("edit").click()},"g3d"],["setT",()=>$("set").click()],["guide",()=>$("help").click()]];
 P.shot='<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/>';P.hQuay='<rect x="3" y="6" width="12" height="12" rx="3"/><path d="m15 11 6-4v10l-6-4z"/>';P.style='<path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/>';P.setT='<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.200"/><circle cx="8" cy="17" r="2.200"/>';P.guide='<circle cx="12" cy="12" r="9"/><path d="M9.200 9.300a2.900 2.900 0 1 1 4 2.700c-.8.400-1.200 1-1.200 1.900M12 17.200v.1"/>';
 function tim(){const q=bo($("hQ").value.trim()).split(/\s+/).filter(Boolean),co=q.length>0;$("hB").hidden=co;$("hK").hidden=!co;$("hX").hidden=!$("hQ").value;if(!co)return;

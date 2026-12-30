@@ -40,7 +40,7 @@
 <img src="docs/huong-dan/trangchu.jpg" width="240" alt="Trang chủ">
 
 - **Ô tìm chức năng:** gõ việc cần làm, không cần dấu. Ví dụ: `ky ten`, `quet`, `nen`.
-- **Khung giờ và địa điểm:** chạm vào để lấy lại vị trí.
+- **Khung giờ và địa điểm:** chạm vào để lấy lại vị trí. Hai nhãn nhỏ cho biết giờ đã chuẩn chưa và sai số vị trí bao nhiêu mét.
 - **Chụp ảnh, Quay video:** mở camera. Camera chỉ bật khi bạn chọn chụp, quay hoặc quét.
 - **Các nhóm chức năng:** Chụp theo mẫu, Ảnh gần đây, Ảnh và báo cáo, Quét, Xử lý PDF.
 - **Xem tất cả** ở nhóm Xử lý PDF: danh sách đầy đủ có mô tả từng công cụ, kèm **Tài liệu gần đây**.
@@ -114,6 +114,8 @@ Với mẫu Chấm công và Trước / Sau, chạm nút trạng thái ở **gó
 
 Nội dung đã nhập được giữ cho các tấm sau. Khi chuyển sang việc khác, nhớ sửa lại.
 
+**Mẫu công việc:** hay làm vài việc lặp lại thì lưu thành mẫu, tối đa 5 mẫu. Mỗi mẫu giữ tên công việc, vị trí cụ thể và người thực hiện. Lần sau mở **Sửa dấu**, chạm mẫu là điền xong.
+
 **Kiểu dấu:** trong bảng Sửa dấu, bấm **Kiểu chữ và màu**:
 
 - 6 font chữ, cỡ chữ từ 60% đến 200%.
@@ -132,6 +134,7 @@ Nội dung đã nhập được giữ cho các tấm sau. Khi chuyển sang vi�
 
 - Giờ trên video chạy theo từng giây, vị trí cập nhật khi bạn di chuyển.
 - Mỗi video tối đa 10 phút. Rời ứng dụng khi đang quay thì phần đã quay được lưu lại.
+- Ứng dụng bị tắt đột ngột khi đang quay: mở lại ứng dụng và đợi vài giây, phần đã quay được cứu vào Album và thư viện. Video cứu lại không có mã xác thực.
 - Chất lượng 720p hoặc 1080p và ghi âm chỉnh trong **Cài đặt**, nhóm **Video**.
 
 ## 7. Album: xem, chia sẻ, xóa
@@ -142,10 +145,11 @@ Nội dung đã nhập được giữ cho các tấm sau. Khi chuyển sang vi�
 
 - **Một ảnh:** chạm vào ảnh để **Chia sẻ** hoặc **Xóa**. Ảnh đã tự lưu vào máy nên không có nút lưu. Nút **Lưu về máy** chỉ hiện khi ảnh chưa có trong thư viện, ví dụ lần tự lưu bị lỗi.
 - **Xem ảnh kế bên:** gạt sang trái hoặc phải.
+- **Lọc và tìm:** chọn **Tất cả**, **Ảnh** hoặc **Video**, hoặc gõ ghi chú, tên tệp, ngày chụp. Gõ không dấu cũng tìm được. Muốn tìm theo tên công việc thì bật thêm tên công việc vào tên tệp trong Cài đặt trước khi chụp.
 - **Nhiều ảnh:** bấm **Chọn nhiều**, chạm từng ảnh, rồi chia sẻ hoặc xóa một lượt.
 - **Sửa ghi chú:** chỉ áp dụng cho **tấm vừa chụp gần nhất**. Mở ảnh đó, sửa ô **Ghi chú**. Chụp tấm khác hoặc đóng ứng dụng thì không sửa được nữa.
 - **Xóa** cần bấm hai lần. Xóa trong Album không xóa bản đã lưu vào thư viện.
-- Video phát thẳng từ thư viện. Xóa video khỏi thư viện thì Album không mở được nữa.
+- Video phát thẳng từ thư viện. Xóa video khỏi thư viện thì Album không mở được nữa. Máy không phát được trong ứng dụng thì có nút **Mở bằng trình phát của máy**.
 
 **Tệp nằm ở đâu:** ảnh ở `Pictures/VivuzoStamp`, video ở `Movies/VivuzoStamp`, PDF và Word ở `Download/VivuzoStamp`. Tên thư mục đổi được trong Cài đặt.
 
@@ -166,8 +170,8 @@ Nội dung đã nhập được giữ cho các tấm sau. Khi chuyển sang vi�
 2. Nhập **Tên báo cáo**, **Người lập, đơn vị**, **Nội dung, nhận xét**. Bỏ trống tên thì báo cáo dùng tên "Báo cáo hình ảnh hiện trường".
 3. Chọn số ảnh mỗi trang: 1, 2, 4 hoặc 6.
 4. Chạm ảnh theo thứ tự muốn xếp. **Chọn tất cả** xếp từ ảnh cũ đến ảnh mới.
-5. Kéo xuống để sửa chú thích từng ảnh. Ghi chú của ảnh được điền sẵn.
-6. Bấm **Tạo PDF**, xem lại rồi **Lưu PDF**, **Chia sẻ** hoặc **In**.
+5. Kéo xuống để sửa chú thích từng ảnh. Ghi chú của ảnh được điền sẵn. Bấm mũi tên lên, xuống để đổi thứ tự.
+6. Bấm **Tạo PDF**, xem lại rồi **Lưu PDF**, **Chia sẻ** hoặc **In**. Đang tạo mà muốn dừng thì bấm **Hủy**.
 
 Báo cáo tự ghi ngày lập, số ảnh và số trang. Video được chọn sẽ hiện bằng một hình đại diện.
 
@@ -240,6 +244,7 @@ Chọn công cụ ở nhóm **Xử lý PDF**, rồi chọn tệp trong máy.
 | Nhóm | Mục đáng chú ý | Mặc định |
 |---|---|---|
 | **Ngôn ngữ** | Ngôn ngữ ứng dụng và ngôn ngữ trên ảnh chọn riêng được | Theo máy |
+| **Giao diện** | Sáng, Tối hoặc Theo máy | Theo máy |
 | **Chụp ảnh** | Chất lượng ảnh | Cao, 2560 × 1920 |
 | | Mở thẳng camera khi vào ứng dụng | Tắt |
 | | Zoom bằng ống kính của máy. Khung ngắm hoặc ảnh có vấn đề thì tắt mục này | Bật |
@@ -258,6 +263,7 @@ Chọn công cụ ở nhóm **Xử lý PDF**, rồi chọn tệp trong máy.
 | Hiện tượng | Cách xử lý |
 |---|---|
 | Ảnh ghi "Chưa xác định vị trí" | Bật định vị của máy, cho phép ứng dụng dùng vị trí, ra chỗ thoáng, bấm biểu tượng vị trí |
+| Camera không mở vì chưa cho quyền | Chạm dòng nhắc trên khung ngắm để mở Cài đặt máy, cho phép **Camera** rồi quay lại ứng dụng |
 | Có tọa độ nhưng không có địa chỉ | Kiểm tra mạng. Trong **Sửa dấu**, bật **Tự điền địa chỉ theo vị trí** và **Hiện địa điểm** |
 | Ảnh ghi "Giờ máy, chưa đối chiếu" | Bật mạng hoặc định vị, đợi vài giây rồi chụp lại |
 | Báo "Đồng hồ điện thoại đang sai" | Ảnh vẫn ghi giờ chuẩn. Nên chỉnh lại đồng hồ của máy |

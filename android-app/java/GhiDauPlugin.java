@@ -87,7 +87,7 @@ public class GhiDauPlugin extends Plugin implements LocationListener {
             } catch (Exception ignored) {}
         });
         File[] cu = thuMuc().listFiles();
-        if (cu != null) for (File f : cu) xoa(f);
+        if (cu != null) for (File f : cu) if (!quayDo(f)) xoa(f);
 
         huong = new OrientationEventListener(getContext()) {
             @Override
@@ -166,6 +166,94 @@ public class GhiDauPlugin extends Plugin implements LocationListener {
         File[] con = f.listFiles();
         if (con != null) for (File c : con) xoa(c);
         f.delete();
+    }
+
+    /** Tệp của video đang quay thì ứng dụng bị tắt: giữ 3 ngày để trang web cứu lại, xem video.js. */
+    private boolean quayDo(File f) {
+        String t = f.getName();
+        if (!t.matches("v\\d+(_so|_bia)?") || System.currentTimeMillis() - f.lastModified() > 3 * 86_400_000L) return false;
+        String id = t.replaceAll("_.*", "");
+        return new File(thuMuc(), id).isFile() && new File(thuMuc(), id + "_so").isFile();
+    }
+
+    private static byte[] doc(File f) throws IOException {
+        java.io.ByteArrayOutputStream o = new java.io.ByteArrayOutputStream();
+        try (InputStream in = new FileInputStream(f)) {
+            chep(in, o);
+        }
+        return o.toByteArray();
+    }
+
+    @PluginMethod
+    public void doDang(PluginCall call) {
+        io.execute(() -> {
+            JSONArray ds = new JSONArray();
+            File[] a = thuMuc().listFiles();
+            if (a != null) for (File f : a) {
+                if (!f.getName().matches("v\\d+") || !quayDo(f)) continue;
+                try {
+                    File b = new File(thuMuc(), f.getName() + "_bia");
+                    JSONObject x = new JSONObject();
+                    x.put("id", f.getName());
+                    x.put("n", f.length());
+                    x.put("so", new String(doc(new File(thuMuc(), f.getName() + "_so")), "UTF-8"));
+                    x.put("bia", b.isFile() ? Base64.encodeToString(doc(b), Base64.NO_WRAP) : "");
+                    ds.put(x);
+                } catch (Exception ignored) {}
+            }
+            JSObject j = new JSObject();
+            j.put("ds", ds);
+            call.resolve(j);
+        });
+    }
+
+    /** Xong hoặc bỏ một video quay dở: xóa tệp tạm và sổ kèm theo. */
+    @PluginMethod
+    public void boDo(PluginCall call) {
+        io.execute(() -> {
+            String id = call.getString("id", "");
+            if (id != null && id.matches("v\\d+")) for (String d : new String[] { "", "_so", "_bia" }) new File(thuMuc(), id + d).delete();
+            call.resolve();
+        });
+    }
+
+    /** Mở trang quyền của ứng dụng trong Cài đặt máy. */
+    @PluginMethod
+    public void caiDat(PluginCall call) {
+        getActivity().runOnUiThread(() -> {
+            try {
+                getActivity().startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", getContext().getPackageName(), null)));
+                call.resolve();
+            } catch (Exception e) {
+                call.reject("Không mở được Cài đặt", e);
+            }
+        });
+    }
+
+    /** Mở video trong thư viện bằng trình phát của máy. */
+    @PluginMethod
+    public void moV(PluginCall call) {
+        io.execute(() -> {
+            try {
+                Uri v = Uri.parse(call.getString("uri", ""));
+                if ("file".equals(v.getScheme())) v = FileProvider.getUriForFile(getContext(), getContext().getPackageName() + ".fileprovider", new File(v.getPath()));
+                // Video đã bị xóa khỏi thư viện thì báo ngay, không mở trình phát lên rồi mới lỗi
+                try (ParcelFileDescriptor p = getContext().getContentResolver().openFileDescriptor(v, "r")) {
+                    if (p == null) throw new IOException("video");
+                }
+                Intent i = new Intent(Intent.ACTION_VIEW).setDataAndType(v, "video/*").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                getActivity().runOnUiThread(() -> {
+                    try {
+                        getActivity().startActivity(i);
+                        call.resolve();
+                    } catch (Exception e) {
+                        call.reject("Máy không có trình phát video", e);
+                    }
+                });
+            } catch (Exception e) {
+                call.reject("Không mở được video", e);
+            }
+        });
     }
 
     private File tam(PluginCall call) throws IOException {
