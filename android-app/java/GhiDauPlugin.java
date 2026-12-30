@@ -416,6 +416,9 @@ public class GhiDauPlugin extends Plugin implements LocationListener {
                 for (int i = 1; o.exists(); i++) o = new File(d, cham > 0 ? ten.substring(0, cham) + "_" + i + ten.substring(cham) : ten + "_" + i);
                 try (InputStream in = new FileInputStream(f); OutputStream out = new FileOutputStream(o)) {
                     chep(in, out);
+                } catch (IOException e) {
+                    o.delete();
+                    throw e;
                 }
                 MediaScannerConnection.scanFile(getContext(), new String[] { o.getPath() }, new String[] { mime }, null);
                 uri = Uri.fromFile(o);

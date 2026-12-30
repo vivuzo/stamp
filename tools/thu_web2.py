@@ -91,6 +91,9 @@ for(const tieng of[1,0])for(const cat of[.31,.5,.77,1]){const cau={fastStart:fal
     XONG = """window.__tra={doDang:()=>({ds:[{id:'v5',n:77,so:'{"cau":{"fastStart":false,"video":{"codec":"avc","width":8,"height":8}},"d":{"t":"2026-12-30T01:00:00Z"},"snap":{"fnP":"VivuzoStamp","note":""}}\\n{"xong":{"s":4,"ky":"ABC","co":77}}\\n',bia:(()=>{const c=document.createElement('canvas');c.width=c.height=8;return c.toDataURL('image/jpeg').split(',')[1]})()}]}),save:a=>{if(window.__day)throw new Error('đầy');return{uri:'content://v/5'}}};"""
     g = mo(XONG, 2600); dung(g.evaluate("GD.mem().map(p=>[p.uri,p.v.s,p.ky])") == [["content://v/5", 4, "ABC"]] and [x["id"] for x in GOI(g, "boDo")] == ["v5"], f"video đã đủ mà không lưu nguyên {g.evaluate('GD.mem().map(p=>[p.uri,p.v.s,p.ky])')}")
     g = mo(XONG + "window.__day=1;", 2600); dung(GOI(g, "save") and not GOI(g, "boDo") and g.evaluate("GD.mem().length") == 0 and "Chưa lưu lại được" in g.locator("#toast").inner_text(), "máy đầy mà bỏ video hoặc không báo")
+    for _ in range(3): g.reload(); g.wait_for_timeout(2300)
+    dung(GOI(g, "save") and not GOI(g, "boDo"), "máy đầy, mở lại nhiều lần thì bỏ mất video")
+    g = mo(XONG.replace("bia:(()", "bia:''&&(()"), 2600); dung(g.evaluate("GD.mem().length") == 1, "thiếu ảnh bìa mà bỏ video đã đủ")
     r = g.evaluate("""async()=>{await VD.lib();const so=[];for(let i=0;i<300;i++)so.push([0,20000,i*33333,33333,i%60?0:1,...(i?[]:[{codec:'avc1.640028',codedWidth:720,codedHeight:960,mo:btoa('abcdefg')}])]);return VD.mucLuc({fastStart:false,firstTimestampBehavior:'cross-track-offset',video:{codec:'avc',width:720,height:960},audio:{codec:'aac',sampleRate:48000,numberOfChannels:1}},so,5e6)?.giay}"""); dung(r and r > 7, f"không có tiếng thì mất cả hình: {r}")
 
 
