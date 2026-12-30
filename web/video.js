@@ -53,6 +53,7 @@ async function dung(){const s=q;if(!s||s.het)return;s.het=true;const dai=(perfor
     else{await new Promise(r=>{s.rec.onstop=r;s.rec.state==="inactive"?r():s.rec.stop()});s.mic?.getTracks().forEach(t=>t.stop());if(s.loi)throw s.loi;mime=s.rec.mimeType.split(";")[0];ext=mime.endsWith("mp4")?"mp4":"webm";vb=new Blob(s.ds,{type:mime})}
     if(!s.n)throw new Error("Video không có khung hình");const d={...s.dau0,note:s.snap.note},bia=await s.bia,ten=X.nameOf(d.t,d.z,d.dc)+"."+ext;let uri="",ky="",co=vb?.size||0;
     if(NAT){if(vb)s.id=await NAT.gui1(vb);if(ext==="mp4")try{const h=await NAT.bam(s.id);co=h.n;const an=s.snap.sGps===false,g=x=>x.gps&&!an?[x.gps.lat,x.gps.lon,x.gps.acc||0]:null,ma=XT.maMoi(),dv={loai:"vd",ma,t:+d.t,t2:+cuoi.t,s:Math.round(dai*10)/10,z:d.z,xt:!!d.xt,g:g(d),g2:g(cuoi),an:!!(an&&(d.gps||cuoi.gps)),dc:s.snap.sPlace===false?"":d.dc||"",app:X.ban()},hop=await XT.hopVd(dv,h.bam,NAT.ky);if(hop){await NAT.ghi(s.id,hop,h.n);ky=ma}}catch(x){X.loi(x)}
+      /* tệp đã đủ: lỡ chưa vào được thư viện thì lần mở sau lưu nguyên như vậy */if(s.so)await NAT.ghi(s.id+"_so",new TextEncoder().encode(JSON.stringify({xong:{s:dai,ky,co}})+"\n")).catch(()=>{});
       uri=await NAT.luu1(s.id,ten,mime,st.folder);vb=null;if(s.so)await s.ghi.then(()=>NAT.boDo(s.id)).catch(()=>{})}
     await X.luuV({d,bia,uri,vb,s:dai,ten,ky,co});toast(tr("saved"))}
   catch(x){console.warn(x);X.loi(x instanceof Error?x:new Error("video: "+(x?.message||x)));toast(tr("fail"));s.mic?.getTracks().forEach(t=>t.stop())}
@@ -66,7 +67,7 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden&&q)dung()})
 function moSo(s,cau){let ds=[],dauSo=null;const snap={...s.snap,mau:undefined,places:undefined};s.so=(a,n,t,d,k,m)=>{ds.push(m?[a,n,t,d,k,m]:[a,n,t,d,k])};
   s.bia0=null;s.soGhi=()=>{if(!dauSo){dauSo={cau,d:{...s.dau0||G.luc()},snap};ds.unshift(dauSo)}if(!s.bia0&&s.bia){s.bia0=1;s.bia.then(b=>b&&b.arrayBuffer()).then(b=>b&&NAT.ghi(s.id+"_bia",new Uint8Array(b),0)).catch(()=>{})}const u=new TextEncoder().encode(ds.map(x=>JSON.stringify(x)+"\n").join(""));ds=[];return u}}
 /* so: các dòng sổ; co: độ dài tệp đang có. Trả về các đoạn cần ghi thêm {u,p} và số giây, hoặc null */
-function mucLuc(cau,so,co){const M=window.Mp4Muxer;
+function mucLuc(cau,so,co){const M=window.Mp4Muxer;if(cau.audio&&!so.some(x=>x[0]))cau={...cau,audio:undefined};/* micro không ra tiếng nào thì cứu riêng phần hình */
   /* Bộ đóng gói gom khoảng nửa giây thành một cụm rồi mới ghi xuống. Nhìn lần ghi của nó là biết cụm nào nằm ở đâu, gồm những khung nào */
   const chay=ds=>{const w=[],cum=[],cho=[[],[]],m=new M.Muxer({...cau,target:new M.StreamTarget({onData:(u,p)=>w.push({u:u.slice(),p})})}),dau=w.reduce((x,y)=>Math.max(x,y.p+y.u.length),0);w.length=0;
     ds.forEach(([a,n,t,d,k,c],i)=>{const cf=c&&{decoderConfig:{...c,mo:undefined,description:c.mo?un(c.mo):undefined}};a?m.addAudioChunkRaw(new Uint8Array(n),"key",t,d,cf):m.addVideoChunkRaw(new Uint8Array(n),k?"key":"delta",t,d,cf);for(const x of w.splice(0)){cum.push({a,p:x.p,het:x.p+x.u.length,ds:cho[a]});cho[a]=[]}cho[a].push(i)});return{m,w,cum,dau}};
@@ -78,12 +79,13 @@ function mucLuc(cau,so,co){const M=window.Mp4Muxer;
   if(!dau||ml<=cuoi)return null;/* phần thừa phía sau được bọc thành ô trống để trình phát bỏ qua */
   if(du>0){const u=new Uint8Array(8);new DataView(u.buffer).setUint32(0,Math.max(8,du));u.set([102,114,101,101],4);o.push({u,p:ml})}
   return{o,cuoi,giay:(v.at(-1)[2]+v.at(-1)[3]-v[0][2])/1e6}}
-async function cuu(){for(const x of await NAT.doDang()){if(x.id===q?.id)continue;const lan=store.get("ghidau.cuu",{}),n=(lan.id===x.id?lan.n:0)+1;store.set("ghidau.cuu",{id:x.id,n});
+const luc0=Date.now();
+async function cuu(){for(const x of await NAT.doDang()){if(+x.id.slice(1)>=luc0)continue;/* video của chính lần mở này */const lan=store.get("ghidau.cuu",{}),n=(lan.id===x.id?lan.n:0)+1;store.set("ghidau.cuu",{id:x.id,n});
     try{if(n>3)throw new Error("Đã thử cứu video 3 lần");const ds=x.so.split("\n").flatMap(l=>{try{return[JSON.parse(l)]}catch{return[]}}),h=ds.shift();if(!h?.cau||!x.bia){await NAT.boDo(x.id);continue}await lib();
-      const r=mucLuc(h.cau,ds,x.n);if(!r||r.giay<1){await NAT.boDo(x.id);continue}for(const{u,p}of r.o)await NAT.ghi(x.id,u,p);
+      const du=ds.find(y=>y.xong)?.xong,r=du?{o:[],giay:du.s}:mucLuc(h.cau,ds,x.n);if(!r||r.giay<1){await NAT.boDo(x.id);continue}for(const{u,p}of r.o)await NAT.ghi(x.id,u,p);
       const d={...h.d,t:new Date(h.d.t),note:h.snap.note},ten=X.nameOf(d.t,d.z,d.dc,h.snap)+".mp4",uri=await NAT.luu1(x.id,ten,"video/mp4",st.folder);
-      await X.luuV({d,bia:new Blob([un(x.bia)],{type:"image/jpeg"}),uri,s:r.giay,ten,ky:"",co:x.n});await NAT.boDo(x.id);toast(tr("cuuV"))}
-    catch(e){X.loi(e);if(n>=3)await NAT.boDo(x.id).catch(()=>{})}}}
+      await X.luuV({d,bia:new Blob([un(x.bia)],{type:"image/jpeg"}),uri,s:r.giay,ten,ky:du?.ky||"",co:x.n});await NAT.boDo(x.id);toast(tr("cuuV"))}
+    catch(e){X.loi(e);toast(tr("cuuL"));if(n>=3)await NAT.boDo(x.id).catch(()=>{})}}}
 if(NAT?.doDang)setTimeout(()=>cuu().catch(X.loi),1500);
 window.VD={mucLuc,lib,quay,dung,dang:()=>!!q,ban:()=>dangLuu,duoc:()=>wc()||mr()};
 }

@@ -378,6 +378,7 @@ public class GhiDauPlugin extends Plugin implements LocationListener {
 
     private void luu(PluginCall call) {
         File f = null;
+        boolean xong = false;
         try {
             f = tam(call);
             String ten = sach(call.getString("name"), "VivuzoStamp");
@@ -421,11 +422,13 @@ public class GhiDauPlugin extends Plugin implements LocationListener {
             }
             JSObject j = new JSObject();
             j.put("uri", uri.toString());
+            xong = true;
             call.resolve(j);
         } catch (Exception e) {
             call.reject("Không lưu được", e);
         } finally {
-            if (f != null) f.delete();
+            // Video chưa vào được thư viện (máy đầy bộ nhớ): giữ lại để lần mở sau lưu tiếp, xem cuu() trong video.js
+            if (f != null && (xong || !quayDo(f))) f.delete();
         }
     }
 

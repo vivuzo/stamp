@@ -456,6 +456,7 @@ koCam:["Chưa có quyền camera. Chạm vào đây để mở Cài đặt và c
 koCamQ:["Chưa có quyền camera. Hãy cấp quyền trong Cài đặt của máy.","Camera access is off. Allow it in the phone's Settings.","没有相机权限，请在手机设置中允许。","카메라 권한이 없습니다. 휴대폰 설정에서 허용하세요.","カメラが許可されていません。端末の設定で許可してください。","ไม่ได้รับอนุญาตใช้กล้อง โปรดอนุญาตในการตั้งค่าเครื่อง","Izin kamera belum ada. Izinkan di Setelan ponsel.","Sin permiso de cámara. Permítalo en los Ajustes del teléfono."],
 moNg:["Mở bằng trình phát của máy","Open in the phone's player","用手机播放器打开","휴대폰 플레이어로 열기","端末のプレーヤーで開く","เปิดด้วยเครื่องเล่นของเครื่อง","Buka dengan pemutar ponsel","Abrir con el reproductor del teléfono"],
 koPhat:["Không phát được trong ứng dụng.","Can't play it in the app.","无法在应用内播放。","앱에서 재생할 수 없습니다.","アプリ内で再生できません。","เล่นในแอปไม่ได้","Tidak bisa diputar di aplikasi.","No se puede reproducir en la app."],
+cuuL:["Chưa lưu lại được video quay dở. Hãy kiểm tra bộ nhớ máy rồi mở lại ứng dụng.","Could not save the unfinished video. Check phone storage, then reopen the app.","未能保存上次未录完的视频。请检查手机存储空间后重新打开应用。","촬영하던 동영상을 저장하지 못했습니다. 저장 공간을 확인한 뒤 앱을 다시 여세요.","録画途中の動画を保存できませんでした。空き容量を確認して、アプリを開き直してください。","บันทึกวิดีโอที่ถ่ายค้างไว้ไม่ได้ ตรวจสอบพื้นที่ว่างแล้วเปิดแอปใหม่","Video yang belum selesai gagal disimpan. Periksa ruang penyimpanan, lalu buka lagi aplikasi.","No se pudo guardar el vídeo a medias. Revisa el espacio del teléfono y vuelve a abrir la aplicación."],
 cuuV:["Đã lưu lại phần video đang quay dở lần trước.","Saved the unfinished video from last time.","已保存上次未录完的视频。","지난번에 촬영하던 동영상을 저장했습니다.","前回の録画途中の動画を保存しました。","บันทึกวิดีโอที่ถ่ายค้างไว้ครั้งก่อนแล้ว","Video yang belum selesai sebelumnya telah disimpan.","Se guardó el vídeo que quedó a medias."],
 noTime:["Không rõ giờ chụp","Capture time unknown","拍摄时间未知","촬영 시간 알 수 없음","撮影日時不明","ไม่ทราบเวลาถ่าย","Waktu foto tidak diketahui","Hora de captura desconocida"]
 };
@@ -653,8 +654,8 @@ async function camSau(){const bat=!nha&&coCam(),cu=facing;muon++;if(!stream||fac
 function stop(){lanMay++;ngatMay();if(may||mayDang){may=null;mayDang=false;document.documentElement.classList.remove("goc");const d=dongMay=Promise.race([NAT.may.dong().catch(()=>{}),nghi(9000)]).then(()=>{if(dongMay===d)dongMay=null})}
   const ts=stream?.getTracks()||[];stream=null;for(const t of ts)t.onended=null;const x=()=>ts.forEach(t=>t.stop());yen?yen.then(x):x()}
 /* Người dùng từ chối quyền camera: nói rõ ngay trên khung ngắm, chạm vào đó để mở phần cấp quyền của máy */
-let chanCam=false;const koQuyen=e=>e?.name==="NotAllowedError"||/cấp quyền camera/.test(e?.message||"");
-function hintUI(){$("hint").textContent=tr(chanCam?"koCam":"sample")}$("hint").onclick=()=>{if(chanCam)NAT?.caiDat?.().catch(()=>{})};addEventListener("ghidaucam",()=>{chanCam=false;hintUI()});
+let chanCam=false,diCD=false;const koQuyen=e=>e?.name==="NotAllowedError"||/cấp quyền camera/.test(e?.message||"");
+function hintUI(){$("hint").textContent=tr(chanCam?"koCam":"sample")}$("hint").onclick=()=>{if(chanCam&&NAT?.caiDat){diCD=true;NAT.caiDat().catch(()=>{diCD=false})}};addEventListener("ghidaucam",()=>{chanCam=false;hintUI()});
 function off(){stop();V.hidden=true;$("scene").hidden=false;$("hint").hidden=false;for(const i of["zoom","flip","torch"])$(i).hidden=true}
 /* WebView của Android không cho trang web ra lệnh zoom cho camera (đã thử 29/12/2026: getCapabilities không có zoom), nên zoom là cắt khung hình. Ảnh thì cắt từ ảnh tĩnh, xem anhTinh */
 let zMm=0,zTat=0;const ZMAX=5,soZ=z=>z.toLocaleString(LANG[st.lang]?.[1]||"vi",{maximumFractionDigits:1})+"×",mmZ=()=>zMm?Math.round(zMm*zoom):0;
@@ -675,7 +676,7 @@ async function layMm(tk){const m=/camera2? (\d+), facing/.exec(tk.label);if(!m||
 function cheDo(v,mo=true){vid=v;$("app").classList.toggle("vid",v);$("mA").setAttribute("aria-pressed",!v);$("mV").setAttribute("aria-pressed",v);draw();if(mo&&coCam())live().catch(off)}
 $("mA").onclick=()=>vid&&cheDo(false);$("mV").onclick=()=>{if(vid)return;if(!window.VD?.duoc())return toast(tr("koVd"));cheDo(true)};
 let resume=false;
-document.addEventListener("visibilitychange",()=>{if(document.hidden){if(NAT){gps=null;gia=false}if(coCam()&&(coMay()||tungMo)){resume=true;off()}}else{dongGio().then(draw);if(resume){resume=false;live().catch(off)}}});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){if(NAT){gps=null;gia=false}if(coCam()&&(coMay()||tungMo)){resume=true;off()}}else{dongGio().then(draw);/* vừa từ Cài đặt máy về thì thử mở lại camera một lần */const l=diCD&&chanCam&&$("home").hidden;diCD=false;if(resume||l){resume=false;live().catch(off)}}});
 
 /* ---------- EXIF: giờ chụp và tọa độ gốc của ảnh ---------- */
 async function exif(f){const r={};try{const v=new DataView(await f.slice(0,262144).arrayBuffer());if(v.getUint16(0)!==0xffd8)return r;let p=2;

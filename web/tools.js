@@ -255,7 +255,7 @@ async function makePdf(){await lib("lib/pdf-lib.min.js");const{PDFDocument,degre
     if(p.k==="pdf"&&!eq)for(const s of p.signs){const im=await loadImg(s.b),w=s.w*iw;await ov(pg,rot,box,s.b,s.x*iw,s.y*ih,w,w*im.height/im.width);im.close()}
     if(mark){const k=`${Math.round(vw)}x${Math.round(vh)}`;mc[k]||=await png(markCanvas(vw,vh,mark));await ov(pg,rot,box,mc[k],0,0,vw,vh)}}
   if(pass)out.encrypt({userPassword:pass,ownerPassword:crypto.randomUUID(),permissions:{printing:"highResolution",copying:true,modifying:true,annotating:true,fillingForms:true,contentAccessibility:true,documentAssembly:true}});
-  return new Blob([await out.save({objectsPerTick:500})],{type:"application/pdf"})}
+  thoi();const ra=await out.save({objectsPerTick:500});thoi();return new Blob([ra],{type:"application/pdf"})}
 $("ePdf").onclick=()=>work(async()=>{const b=await makePdf();cover();await saveFile(b,fname()+".pdf")});
 if(window.NAT)$("ePrint").onclick=()=>work(async()=>{const p=$("ePass").value;$("ePass").value="";let b;try{b=await makePdf()}finally{$("ePass").value=p}cover();await window.NAT.print(b,fname()+".pdf")});
 $("eShare").onclick=()=>work(async()=>{const b=await makePdf();cover();await shareFile(b,fname()+".pdf")});
