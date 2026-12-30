@@ -13,7 +13,7 @@ const daThu={},thuNen=c=>daThu[c.codec+c.width+"x"+c.height]||=new Promise(ok=>{
 /* Tiếng trên Android: gom PCM khoảng 1/4 giây một lần rồi nhờ bộ nén AAC của hệ điều hành */
 const b64=u=>XT.b64(u),un=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
 async function amMay(s,sr){await NAT.am({bat:true,tanSo:sr,kenh:1});let gom=[],n=0,k=0,asc=null,Q=Promise.resolve();
-  const xong=x=>{if(x.asc)asc=un(x.asc);for(const f of x.ds||[]){const u=un(f),t=Math.round(k++*1024e6/sr);s.mx.addAudioChunkRaw(u,"key",t,Math.round(1024e6/sr),asc?{decoderConfig:{codec:"mp4a.40.2",numberOfChannels:1,sampleRate:sr,description:asc}}:undefined)}};
+  const xong=x=>{if(x.asc)asc=un(x.asc);for(const f of x.ds||[]){const u=un(f),t=Math.round(k++*1024e6/sr);s.so?.(1,u.length,t,Math.round(1024e6/sr),1,asc&&{codec:"mp4a.40.2",numberOfChannels:1,sampleRate:sr,mo:b64(asc)});s.mx.addAudioChunkRaw(u,"key",t,Math.round(1024e6/sr),asc?{decoderConfig:{codec:"mp4a.40.2",numberOfChannels:1,sampleRate:sr,description:asc}}:undefined)}};
   const day=het=>{const u=new Uint8Array(n*2),v=new DataView(u.buffer);let o=0;for(const g of gom)for(let i=0;i<g.length;i++,o+=2)v.setInt16(o,Math.max(-1,Math.min(1,g[i]))*32767,true);gom=[];n=0;Q=Q.then(()=>NAT.am({data:b64(u),het})).then(xong).catch(x=>{s.loiAm||=x});return Q};
   const them=g=>{gom.push(g);n+=g.length;if(n>=sr/4)day(false)};
   return{vao(a){const P=a.format.endsWith("planar"),m=a.numberOfFrames,c=P?1:a.numberOfChannels,x=a.format.startsWith("f32")?new Float32Array(m*c):a.format.startsWith("s16")?new Int16Array(m*c):null;if(!x){a.close();throw new Error("pcm "+a.format)}a.copyTo(x,{planeIndex:0});const g=new Float32Array(m),q=x instanceof Int16Array?1/32768:1;for(let i=0;i<m;i++)g[i]=x[i*c]*q;a.close();them(g)},them,het:()=>day(true)}}
@@ -37,13 +37,13 @@ async function batWC(s,cv){const M=window.Mp4Muxer,tk=s.mic?.getAudioTracks()[0]
   if(tk&&!au&&NAT?.am&&typeof MediaStreamTrackProcessor==="undefined")try{const ac=s.ac=new AudioContext();await Promise.race([ac.resume(),new Promise(r=>setTimeout(r,1500))]);if(ac.state!=="running")throw new Error("AudioContext "+ac.state);const b=await amMay(s,ac.sampleRate),sp=s.sp=ac.createScriptProcessor(4096,1,1),im=ac.createGain();im.gain.value=0;sp.onaudioprocess=e=>{if(s.t0&&!s.het)b.them(new Float32Array(e.inputBuffer.getChannelData(0)))};ac.createMediaStreamSource(s.mic).connect(sp);sp.connect(im).connect(ac.destination);au=[{sampleRate:ac.sampleRate,numberOfChannels:1},"aac",b]}catch(x){X.loi(x);s.ac?.close().catch(()=>{});s.ac=null}
   if(tk&&!au){dau1?.close();dau1=null;rd?.cancel().catch(()=>{});rd=null;toast(tr("koMic"))}
   /* Android: ghi dần xuống máy. Web: giữ trong bộ nhớ */
-  s.dich=NAT?new M.StreamTarget({chunked:true,chunkSize:1048576,onData:(u,p)=>{const b=u.slice();s.ghi=s.ghi.then(()=>NAT.ghi(s.id,b,p)).catch(x=>{s.loi||=x})}}):new M.ArrayBufferTarget();
-  const mx=s.mx=new M.Muxer({target:s.dich,fastStart:false,firstTimestampBehavior:"cross-track-offset",video:{codec:"avc",width:cv.width,height:cv.height},...(au?{audio:{codec:au[1],sampleRate:au[0].sampleRate,numberOfChannels:au[0].numberOfChannels}}:{})});
-  s.enc=new VideoEncoder({output:(c,m)=>{s.nk=(s.nk||0)+1;try{mx.addVideoChunk(c,m)}catch(x){s.loi||=x}},error:x=>{s.loi||=x}});s.enc.configure(cv);s.t0=performance.now();
+  s.dich=NAT?new M.StreamTarget({chunked:true,chunkSize:1048576,onData:(u,p)=>{const b=u.slice(),so=s.soGhi?.();s.ghi=s.ghi.then(()=>NAT.ghi(s.id,b,p)).then(()=>so&&NAT.ghi(s.id+"_so",so).catch(()=>{})).catch(x=>{s.loi||=x})}}):new M.ArrayBufferTarget();
+  const cau={fastStart:false,firstTimestampBehavior:"cross-track-offset",video:{codec:"avc",width:cv.width,height:cv.height},...(au?{audio:{codec:au[1],sampleRate:au[0].sampleRate,numberOfChannels:au[0].numberOfChannels}}:{})};if(NAT?.doDang)moSo(s,cau);const mx=s.mx=new M.Muxer({...cau,target:s.dich});
+  s.enc=new VideoEncoder({output:(c,m)=>{s.nk=(s.nk||0)+1;try{const q=m?.decoderConfig;s.so?.(0,c.byteLength,c.timestamp,c.duration||33333,c.type==="key"?1:0,q&&{codec:q.codec,codedWidth:q.codedWidth,codedHeight:q.codedHeight,colorSpace:q.colorSpace,mo:q.description&&b64(new Uint8Array(q.description.slice?.(0)||q.description))});mx.addVideoChunk(c,m)}catch(x){s.loi||=x}},error:x=>{s.loi||=x}});s.enc.configure(cv);s.t0=performance.now();
   const doc=async f=>{for(;;){const{value,done}=await rd.read();if(done||!value)break;if(s.het){value.close();break}f(value)}};
   if(s.ac){s.amN=au[2];s.amX=Promise.resolve()}
   else if(au?.[2]){s.rd=rd;s.amN=au[2];s.amN.vao(dau1);s.amX=doc(a=>s.amN.vao(a)).catch(x=>{s.loiAm||=x})}
-  else if(au){s.am=new AudioEncoder({output:(c,m)=>{try{mx.addAudioChunk(c,m)}catch(x){s.loi||=x}},error:x=>{s.loiAm||=x}});s.am.configure(au[0]);s.rd=rd;const goc=dau1.timestamp;const gui=a=>{const ts=a.timestamp-goc,n=new AudioData({format:a.format,sampleRate:a.sampleRate,numberOfFrames:a.numberOfFrames,numberOfChannels:a.numberOfChannels,timestamp:Math.max(0,ts),data:chepAm(a)});a.close();if(s.am.state==="configured")s.am.encode(n);n.close()};
+  else if(au){s.am=new AudioEncoder({output:(c,m)=>{try{const q=m?.decoderConfig;s.so?.(1,c.byteLength,c.timestamp,c.duration||0,1,q&&{codec:q.codec,numberOfChannels:q.numberOfChannels,sampleRate:q.sampleRate,mo:q.description&&b64(new Uint8Array(q.description.slice?.(0)||q.description))});mx.addAudioChunk(c,m)}catch(x){s.loi||=x}},error:x=>{s.loiAm||=x}});s.am.configure(au[0]);s.rd=rd;const goc=dau1.timestamp;const gui=a=>{const ts=a.timestamp-goc,n=new AudioData({format:a.format,sampleRate:a.sampleRate,numberOfFrames:a.numberOfFrames,numberOfChannels:a.numberOfChannels,timestamp:Math.max(0,ts),data:chepAm(a)});a.close();if(s.am.state==="configured")s.am.encode(n);n.close()};
     gui(dau1);s.amX=doc(gui).catch(x=>{s.loiAm||=x})}}
 const chepAm=a=>{const P=a.format.endsWith("planar"),n=P?a.numberOfChannels:1,k=[];let t=0;for(let i=0;i<n;i++){const z=a.allocationSize({planeIndex:i});k.push(z);t+=z}const b=new Uint8Array(t);t=0;for(let i=0;i<n;i++){a.copyTo(b.subarray(t,t+k[i]),{planeIndex:i});t+=k[i]}return b};
 /* Máy cũ không có bộ nén trực tiếp: dùng bộ ghi có sẵn của trình duyệt */
@@ -53,11 +53,41 @@ async function dung(){const s=q;if(!s||s.het)return;s.het=true;const dai=(perfor
     else{await new Promise(r=>{s.rec.onstop=r;s.rec.state==="inactive"?r():s.rec.stop()});s.mic?.getTracks().forEach(t=>t.stop());if(s.loi)throw s.loi;mime=s.rec.mimeType.split(";")[0];ext=mime.endsWith("mp4")?"mp4":"webm";vb=new Blob(s.ds,{type:mime})}
     if(!s.n)throw new Error("Video không có khung hình");const d={...s.dau0,note:s.snap.note},bia=await s.bia,ten=X.nameOf(d.t,d.z,d.dc)+"."+ext;let uri="",ky="",co=vb?.size||0;
     if(NAT){if(vb)s.id=await NAT.gui1(vb);if(ext==="mp4")try{const h=await NAT.bam(s.id);co=h.n;const an=s.snap.sGps===false,g=x=>x.gps&&!an?[x.gps.lat,x.gps.lon,x.gps.acc||0]:null,ma=XT.maMoi(),dv={loai:"vd",ma,t:+d.t,t2:+cuoi.t,s:Math.round(dai*10)/10,z:d.z,xt:!!d.xt,g:g(d),g2:g(cuoi),an:!!(an&&(d.gps||cuoi.gps)),dc:s.snap.sPlace===false?"":d.dc||"",app:X.ban()},hop=await XT.hopVd(dv,h.bam,NAT.ky);if(hop){await NAT.ghi(s.id,hop,h.n);ky=ma}}catch(x){X.loi(x)}
-      uri=await NAT.luu1(s.id,ten,mime,st.folder);vb=null}
+      /* tệp đã đủ: lỡ chưa vào được thư viện thì lần mở sau lưu nguyên như vậy */if(s.so)await NAT.ghi(s.id+"_so",new TextEncoder().encode(JSON.stringify({xong:{s:dai,ky,co}})+"\n")).catch(()=>{});
+      uri=await NAT.luu1(s.id,ten,mime,st.folder);vb=null;if(s.so)await s.ghi.then(()=>NAT.boDo(s.id)).catch(()=>{})}
     await X.luuV({d,bia,uri,vb,s:dai,ten,ky,co});toast(tr("saved"))}
   catch(x){console.warn(x);X.loi(x instanceof Error?x:new Error("video: "+(x?.message||x)));toast(tr("fail"));s.mic?.getTracks().forEach(t=>t.stop())}
   finally{s.ac?.close().catch(()=>{});try{s.enc?.state!=="closed"&&s.enc?.close();s.am?.state!=="closed"&&s.am?.close()}catch{}s.e.width=s.dau.width=0;dangLuu=false;$("vT0").hidden=true;NAT?.sang(false).catch(()=>{})}}
 /* Rời app thì dừng và lưu phần đã quay */
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&q)dung()});
-window.VD={quay,dung,dang:()=>!!q,ban:()=>dangLuu,duoc:()=>wc()||mr()};
+/* ---------- Cứu video đang quay dở ----------
+   Bảng mục lục của tệp MP4 chỉ được ghi lúc dừng quay, nên ứng dụng bị tắt đột ngột thì tệp tạm không mở được.
+   Trong lúc quay ghi kèm một sổ: cỡ, mốc giờ từng khung. Lần mở sau, cho bộ đóng gói chạy lại theo sổ bằng dữ liệu rỗng: nó xếp y như cũ,
+   chỉ lấy phần mục lục ghi vào sau phần hình đã có. Video cứu được không có mã xác thực */
+function moSo(s,cau){let ds=[],dauSo=null;const snap={...s.snap,mau:undefined,places:undefined};s.so=(a,n,t,d,k,m)=>{ds.push(m?[a,n,t,d,k,m]:[a,n,t,d,k])};
+  s.bia0=null;s.soGhi=()=>{if(!dauSo){dauSo={cau,d:{...s.dau0||G.luc()},snap};ds.unshift(dauSo)}if(!s.bia0&&s.bia){s.bia0=1;s.bia.then(b=>b&&b.arrayBuffer()).then(b=>b&&NAT.ghi(s.id+"_bia",new Uint8Array(b),0)).catch(()=>{})}const u=new TextEncoder().encode(ds.map(x=>JSON.stringify(x)+"\n").join(""));ds=[];return u}}
+/* so: các dòng sổ; co: độ dài tệp đang có. Trả về các đoạn cần ghi thêm {u,p} và số giây, hoặc null */
+function mucLuc(cau,so,co){const M=window.Mp4Muxer;if(cau.audio&&!so.some(x=>x[0]))cau={...cau,audio:undefined};/* micro không ra tiếng nào thì cứu riêng phần hình */
+  /* Bộ đóng gói gom khoảng nửa giây thành một cụm rồi mới ghi xuống. Nhìn lần ghi của nó là biết cụm nào nằm ở đâu, gồm những khung nào */
+  const chay=ds=>{const w=[],cum=[],cho=[[],[]],m=new M.Muxer({...cau,target:new M.StreamTarget({onData:(u,p)=>w.push({u:u.slice(),p})})}),dau=w.reduce((x,y)=>Math.max(x,y.p+y.u.length),0);w.length=0;
+    ds.forEach(([a,n,t,d,k,c],i)=>{const cf=c&&{decoderConfig:{...c,mo:undefined,description:c.mo?un(c.mo):undefined}};a?m.addAudioChunkRaw(new Uint8Array(n),"key",t,d,cf):m.addVideoChunkRaw(new Uint8Array(n),k?"key":"delta",t,d,cf);for(const x of w.splice(0)){cum.push({a,p:x.p,het:x.p+x.u.length,ds:cho[a]});cho[a]=[]}cho[a].push(i)});return{m,w,cum,dau}};
+  const con=chay(so).cum.filter(c=>c.het<=co);
+  /* Lúc kết thúc, bộ đóng gói chốt cụm hình trước, cụm tiếng sau: cắt bớt đuôi cho đúng thứ tự đó */
+  while(con.length&&cau.audio&&!(con.at(-1).a===1&&con.at(-2)?.a===0))con.pop();
+  if(!con.some(c=>!c.a))return null;const giu=new Set(con.flatMap(c=>c.ds)),ds=so.filter((_,i)=>giu.has(i)),cuoi=con.at(-1).het,{m,w,dau}=chay(ds);m.finalize();
+  const o=w.filter(x=>x.p>=cuoi||x.p+x.u.length<=dau),ml=Math.max(...o.map(x=>x.p+x.u.length)),v=ds.filter(x=>!x[0]),du=co-ml;
+  if(!dau||ml<=cuoi)return null;/* phần thừa phía sau được bọc thành ô trống để trình phát bỏ qua */
+  if(du>0){const u=new Uint8Array(8);new DataView(u.buffer).setUint32(0,Math.max(8,du));u.set([102,114,101,101],4);o.push({u,p:ml})}
+  return{o,cuoi,giay:(v.at(-1)[2]+v.at(-1)[3]-v[0][2])/1e6}}
+const luc0=Date.now(),biaTrong=v=>new Promise(r=>{const c=document.createElement("canvas");c.width=v.width/4||180;c.height=v.height/4||240;c.getContext("2d").fillRect(0,0,c.width,c.height);c.toBlob(r,"image/jpeg")});
+async function cuu(){const ds0=await NAT.doDang(),lan=store.get("ghidau.cuu",{}),ghiLan=()=>store.set("ghidau.cuu",lan);for(const k in lan)if(!ds0.some(x=>x.id===k))delete lan[k];for(const x of ds0){if(+x.id.slice(1)>=luc0)continue;/* video của chính lần mở này */const n=lan[x.id]=(lan[x.id]||0)+1;ghiLan();
+    try{if(n>3)throw new Error("Đã thử cứu video 3 lần");const ds=x.so.split("\n").flatMap(l=>{try{return[JSON.parse(l)]}catch{return[]}}),h=ds.shift();if(!h?.cau){await NAT.boDo(x.id);continue}await lib();
+      const du=ds.find(y=>y.xong)?.xong,r=du?{o:[],giay:du.s}:mucLuc(h.cau,ds,x.n);if(!r||r.giay<1){await NAT.boDo(x.id);continue}for(const{u,p}of r.o)await NAT.ghi(x.id,u,p);
+      /* đã ghép xong mục lục: lần sau lưu nguyên, không ghép lại */if(!du)await NAT.ghi(x.id+"_so",new TextEncoder().encode("\n"+JSON.stringify({xong:{s:r.giay,ky:"",co:x.n}})+"\n")).catch(()=>{});
+      const d={...h.d,t:new Date(h.d.t),note:h.snap.note},ten=X.nameOf(d.t,d.z,d.dc,h.snap)+".mp4",bia=x.bia?new Blob([un(x.bia)],{type:"image/jpeg"}):await biaTrong(h.cau.video);
+      let uri;try{uri=await NAT.luu1(x.id,ten,"video/mp4",st.folder)}catch(e){/* máy đầy bộ nhớ: không tính là một lần thử */lan[x.id]=n-1;ghiLan();X.loi(e);toast(tr("cuuL"));continue}
+      await X.luuV({d,bia,uri,s:r.giay,ten,ky:du?.ky||"",co:x.n});await NAT.boDo(x.id);toast(tr("cuuV"))}
+    catch(e){X.loi(e);toast(tr("cuuL"));if(n>=3)await NAT.boDo(x.id).catch(()=>{})}}}
+if(NAT?.doDang)setTimeout(()=>cuu().catch(X.loi),1500);
+window.VD={mucLuc,lib,quay,dung,dang:()=>!!q,ban:()=>dangLuu,duoc:()=>wc()||mr()};
 }

@@ -20,6 +20,9 @@ window.NAT=on?{
   ky:du=>call("ky",{du}),gio:()=>call("gio"),batVT:hoi=>call("batVT",{hoi:!!hoi}),
   /* Camera gốc cho màn hình chụp ảnh, xem MayAnh.java */
   may:ios?null:{hang:Promise.resolve(),mo:o=>call("mayMo",o),khung:o=>call("mayKhung",o),zoom:z=>call("mayZoom",{z}),den:on=>call("mayDen",{on}),dong:()=>call("mayDong"),/* lần lượt từng tấm */chup(){return this.hang=this.hang.catch(()=>{}).then(async()=>{const r=await fetch(C.convertFileSrc((await call("mayChup")).duong));if(!r.ok)throw new Error("Không đọc được ảnh vừa chụp");return r.blob()})}},
+  /* Màu chữ thanh trạng thái theo giao diện đã chọn */
+  giaoDien:g=>C.nativePromise("SystemBars","setStyle",{style:g==="dark"?"DARK":g==="light"?"LIGHT":"DEFAULT"}),
+  ...(ios?{}:{caiDat:()=>call("caiDat"),moV:uri=>call("moV",{uri}),/* video quay dở khi ứng dụng bị tắt đột ngột */doDang:async()=>(await call("doDang")).ds||[],boDo:id=>call("boDo",{id})}),
   tieuCu:ios?null:async so=>(await call("tieuCu",{so})).mm||0,
   loi:()=>call("loi")
 }:null;
@@ -30,7 +33,7 @@ if(on){
   const doc=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},ghi=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
   let may={may:"",os:""};
   /* Bỏ mọi chữ người dùng tự nhập, địa chỉ mạng, email, tọa độ, dãy số dài */
-  const sach=s=>{s=String(s||"");const st=doc("ghidau.v1",{});for(const k of["place","job","by","note","rTitle","rBy","rSum","folder","fnP"])if(typeof st[k]==="string"&&st[k].length>2)s=s.split(st[k]).join("<nhap>");for(const p of st.places||[])if(p?.length>2)s=s.split(p).join("<nhap>");
+  const sach=s=>{s=String(s||"");const st=doc("ghidau.v1",{});for(const k of["place","job","by","note","rTitle","rBy","rSum","folder","fnP"])if(typeof st[k]==="string"&&st[k].length>2)s=s.split(st[k]).join("<nhap>");for(const p of[...st.places||[],...(st.mau||[]).flatMap(m=>Object.values(m))])if(p?.length>2)s=s.split(p).join("<nhap>");
     return s.replace(/(?:https?|capacitor|blob|content|file):[^\s)]*?([\w.-]+\.js)/g,"$1").replace(/\b(?:https?|blob|data|content|file):[^\s)]+/g,"<url>").replace(/\/(?:data|storage|sdcard)\/\S+/g,"<path>").replace(/\S+@\S+\.\S+/g,"<email>").replace(/-?\d+\.\d{3,}/g,"<so>").replace(/\d{6,}/g,"<so>").slice(0,5000)};
   const BO=["NotAllowedError","AbortError","NotFoundError","NotReadableError","QuotaExceededError"];
   const luu=async(type,where,detail)=>{if(doc(DY,"")==="khong")return;where=sach(where).slice(0,120);const goc=detail.split("\n").filter(l=>/\.js|vn\.ghidau|^\s*at /.test(l)).slice(0,3).join("|").replace(/:\d+/g,"");
