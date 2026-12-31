@@ -1,1 +1,1 @@
-- Máy đầy bộ nhớ khi đang quét thì ứng dụng báo chưa lưu được bản nháp, để bạn kịp xuất tệp.
+- Thêm nút Chính sách quyền riêng tư trong Cài đặt.
