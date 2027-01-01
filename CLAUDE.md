@@ -1,5 +1,7 @@
 # Vivuzo Stamp: chỉ dẫn cho agent
 
+Xem [AGENTS.md](AGENTS.md) để phân công, bàn giao và soát chéo với Codex.
+
 Camera đóng dấu giờ, địa điểm; quét giấy tờ, PDF. Android, Capacitor 8. Mã giao diện trong `web/`, phần gốc trong `android-app/`.
 
 ## Kiểm thử
